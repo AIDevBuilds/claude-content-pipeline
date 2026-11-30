@@ -36,14 +36,14 @@ of `scripts/render_cardgrid.py`.
 - Two accents maximum, as in palette.md. `tone` per card: `a`, `b`, or `muted` for a
   neutral case. `labels` colours a "Label:" prefix with the same tones, so the
   colour key lives on the cards themselves and no legend is needed.
-- The footer is the post's one takeaway, in a single sentence. Exception (set 6 Nov
-  2026): on a concept explainer (how something works inside, with claims taken from
+- The footer is the post's one takeaway, in a single sentence. Exception: on a concept
+  explainer (how something works inside, with claims taken from
   docs or a paper) the footer names the public source instead, for example
   "Sources: PostgreSQL docs (MVCC, vacuuming, hot standby)." The image travels
   without the post text, and a mechanism claim invites "says who?". Tradeoff and
   opinion cards keep the takeaway. A footer starting with "Source" or "Sources" is
   rendered small (12 px, like fine print) and regular weight: it is there for anyone who challenges a claim, not to be noticed, and is not the
-  takeaway (set 22 Nov 2026); a takeaway footer stays large and bold.
+  takeaway; a takeaway footer stays large and bold.
 - Every fact on a card must come from the article or a verified source; the card
   is published content, under the same no-invented-facts rule as the draft.
 - Icons are optional (`"icons": true` plus `"icon": "<name>"` per card). They are Lucide
@@ -65,13 +65,13 @@ of `scripts/render_cardgrid.py`.
      `python3 .claude/skills/blog-images/scripts/pick_icon.py approve "<concept>" <icon> "<reason>"` (downloads the icon
      from lucide-static 0.460.0 if it isn't local).
 
-## Defaults for social posts (updated 27 Nov 2026)
+## Defaults for social posts
 Every social image uses `"theme": "paper"` and `"icons": true`. Icons stay on unless one
 card has no clear match, in which case the whole image goes without. The framed light
 layout below is still available (`"theme": "light", "frame": true`) when the author asks
 for it.
 
-**Which image type, by content (set 27 Nov 2026).** Simple images stay the default for
+**Which image type, by content.** Simple images stay the default for
 X, LinkedIn and the blog: the card grid for a list, the split panel for a choice, the
 cover for an article. When the post explains a process (steps in order, a gate where
 someone signs, work that loops back), make an animated flow instead: `render_flow.py`
@@ -98,7 +98,7 @@ and the blog URL on the right.
 the brand line and blog URL from config in italics.
 - The brand line (brand name and X handle) comes from config automatically.
 
-## Split panel (`"layout": "split"`, added 27 Nov 2026)
+## Split panel (`"layout": "split"`)
 For posts about a choice between two options (local vs shared counters, FIFO vs LIFO).
 Exactly two cards side by side with a "vs" mark between them; no numbers (they are
 alternatives, not steps). Each panel: heading and icon, a first line in the accent
@@ -115,7 +115,7 @@ the lines are gains and costs; dots otherwise. Don't mix the two in one panel.
 Keep both headings to one or two words: the body of both panels starts below the taller
 heading, so a long heading on one side leaves a gap under the other.
 
-## Article cover (`"size": "cover"`, paper theme only, added 27 Nov 2026)
+## Article cover (`"size": "cover"`, paper theme only)
 1600x840 banner for the article on the blog, Medium, Dev.to and the newsletter header:
 eyebrow (series · topic), the mark top right, the title as large as fits in up to four
 lines (`title` dark, `title_accent` in the accent), an optional `subtitle`, and an

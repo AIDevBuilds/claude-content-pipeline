@@ -38,7 +38,7 @@ Apply it as a hard filter, not a tiebreaker:
 
 - **Keep the track balance (`positioning.contentMix`).** When set (for example 2
   architecture : 1 AI), classify the last few published posts (from the archive or
-  `blog-data/published-posts.md`) by track, using `architectureMeans` and `aiMeans`.
+  `<output.blogDir>/published-posts.md`, if present) by track, using `architectureMeans` and `aiMeans`.
   If the next post would push the mix past the ratio (say two AI posts in a row
   against a 2:1 target), propose only topics from the under-served track, and say
   why in one line. A trending topic does not override the mix.

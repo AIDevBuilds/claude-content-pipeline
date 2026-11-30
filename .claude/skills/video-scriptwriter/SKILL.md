@@ -39,15 +39,15 @@ files forbid, and demos built from scratch for the video. Before
 handing over the script, list anything close to the line and any technique or code
 that might be novel rather than publicly known, so the creator can clear it.
 
-## Lessons log and success targets (added 22 Nov 2026)
+## Lessons log and success targets
 **Before writing**, read `<output.blogDir>/lessons.md` if it exists and follow every
 lesson that applies. It holds process lessons from earlier work, newest first.
 
 **Every piece handed over gets one target.** End each script, Short and upload package you
 hand over with a line:
 `Target (7 days): <one number on a metric the platform reports>, because <why>`.
-Base it on the measured history (`video-data/shorts-log.md` and the weekly tracker in
-`<output.blogDir>/growth-plan.md`); for a Short the metric is usually "stayed to watch" %; with no history, write `first baseline` instead of a guess. One
+Base it on the measured history (`video-data/shorts-log.md` and the weekly tracker at
+`output.trackerFile`, if set); for a Short the metric is usually "stayed to watch" %; with no history, write `first baseline` instead of a guess. One
 number, not a wish list. The target exists to learn from, so don't inflate it.
 Append a row to `<output.blogDir>/targets.md` (date, piece, platform, metric, target,
 actual at 7 days, met?, lesson); leave actual and met blank. The weekly tracker fills them.
@@ -64,6 +64,14 @@ in config (`video-data/` by default), not the repo root: `video-data/script.md`,
 `video-data/shorts-package.md`, `video-data/sharing-posts.md`. Wherever the steps
 below say "produce `script.md`", write it to that path.
 
+The top of `video-data/` holds only the long video in progress. Once it is published
+(Step 5, when the author gives the live URL), move everything made for it, including its
+thumbnails from `video-data/images/`, into `video-data/archive/<YYYY-MM-DD>-<slug>/`
+(publish date, short slug), and delete scratch files made along the way. A script the
+author decides not to record goes to `video-data/drafts/<YYYY-MM-DD>-<slug>/` instead,
+with a line in `video-data/drafts/README.md` saying why. Shorts keep their own
+per-Short folders under `video-data/shorts/` and are not archived.
+
 ## Channel identity (the SEO/tone reference)
 Build it from `identity.brandName`, `identity.tagline`, and `identity.author.bio`
 in config.
@@ -79,7 +87,7 @@ explore," no fake enthusiasm. Sentences vary in length. Every claim sounds like 
 came from someone who has reasoned it through and could defend it; concreteness
 comes from the on-screen demo, never from the creator's job.
 
-## Hooks and packaging (added 31 Oct 2026)
+## Hooks and packaging
 A Short is shown first to a small test audience and spreads only if people watch
 instead of swiping; a full video lives or dies on whether the first 30 seconds
 deliver what the title and thumbnail promised. So the hook is written first, as its
@@ -132,7 +140,7 @@ line plus what is on screen at frame 0. Use different patterns across the option
 Send the chosen hook and the alternatives to the script gate with this rubric, so
 the reviewer judges the hook against it rather than in general.
 
-## Originality and YouTube policy (added 31 Oct 2026)
+## Originality and YouTube policy
 YouTube's inauthentic-content rule (updated 15 July 2025) covers content "made with
 a template with little to no variation across videos" or "easily replicable at
 scale", naming repetitive Shorts formats and mass-produced AI voiceovers. This

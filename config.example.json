@@ -177,7 +177,11 @@
   },
 
   "output": {
+    "_note": "Where generated and personal files go. All of these folders should be gitignored. trackerFile, brandDir and inboxDir are optional: skills skip what is not set.",
     "blogDir": "blog-data",
-    "videoDir": "video-data"
+    "videoDir": "video-data",
+    "trackerFile": "",
+    "brandDir": "",
+    "inboxDir": ""
   }
 }

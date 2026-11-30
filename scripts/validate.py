@@ -206,7 +206,7 @@ files = [p for p in public_files()
 texts = {p: (REPO / p).read_text(encoding="utf-8", errors="replace") for p in files}
 check("public file list available", bool(files), "git ls-files returned nothing")
 
-PRIVATE_PREFIXES = ("private/", "blog-data/", "video-data/", "analytics/")
+PRIVATE_PREFIXES = ("private/", "blog-data/", "video-data/")
 leaked_paths = [p for p in public_files()
                 if (p.startswith(PRIVATE_PREFIXES) and not p.endswith(".gitkeep"))
                 or p in ("config.json", "CLAUDE.local.md")]
@@ -285,7 +285,7 @@ check("no credential files at repo root beyond the ignored ones",
       not tracked_secrets, f"found: {tracked_secrets}")
 
 gitignore = (REPO / ".gitignore").read_text(encoding="utf-8") if (REPO / ".gitignore").exists() else ""
-for needed in [".env", "config.json", ".venv/", "analytics/"]:
+for needed in [".env", "config.json", ".venv/"]:
     check(f"gitignore covers {needed}",
           any(line.strip() == needed for line in gitignore.splitlines()),
           "not found as an exact line")

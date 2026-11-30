@@ -29,9 +29,6 @@ whatever the main session uses. Change a pin by editing that one line.
 | `blog-images` | skill | Deterministic SVG templates; layout work, not judgment. |
 | `video-thumbnail` | skill | Fixed HTML template render. |
 | `video-shorts` | skill | Writing the diagram spec and rendering; quality is checked by the Opus visual reviewer. |
-| Daily plan, ticking, collapsing days | session | Bookkeeping. |
-| Weekly results table from screenshots | session | Reading numbers into a table. |
-| Settings packs (YouTube, beehiiv) | session | Mechanical; copy inside them still goes to `copy-reviewer` (Opus). |
 
 ## When to switch the main session to Opus yourself (`/model`)
 

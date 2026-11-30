@@ -25,6 +25,9 @@ prints the same guidance if it hits the problem later.
 
 ## Workflow
 
+Paths below use the default output folder `blog-data/`; if `output.blogDir` in
+config names another folder, use that instead.
+
 **1. Identify image opportunities from the draft/outline.**
 Don't force a diagram where prose already does the job. Look specifically for:
 - A concept that's inherently structural (a stack, a layered model, a pipeline).
@@ -62,7 +65,7 @@ inline diagrams at the top of `images/`, and social images in `x/`, `linkedin/`,
 `newsletter/` (or `social/` if used on more than one platform), with specs in
 `specs/`. An image for a post about an already-archived article is saved straight
 into that article's platform folder. Brand images (banners, publication social
-images) go in `blog-data/channel-updates/<platform>/`. The blog-writer skill's "Output
+images) go in `<output.brandDir>/<platform>/` when `output.brandDir` is set in config. The blog-writer skill's "Output
 location" section has the full layout.
 
 **4. Wire it into the draft.** Add `![alt text](images/<slug>.png)` at the right spot

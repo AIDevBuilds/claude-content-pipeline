@@ -12,7 +12,7 @@ You don't need a long prompt or a slash command. Say what you want and give the 
 **Text pasted in the chat**
 > Make a Short from this post: <paste the text>
 
-**A screenshot** (drop it into `blog-data/inbox/` and say so)
+**A screenshot** (drop it into the folder set as `output.inboxDir` in `config.json`, and say so)
 > Make a Short from the screenshot in the inbox.
 
 **Just a topic from your own blog**

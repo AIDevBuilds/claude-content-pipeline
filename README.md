@@ -142,7 +142,9 @@ Step-by-step guides: [blog](docs/WORKFLOW.md), [video](docs/VIDEO_WORKFLOW.md),
   settings.json      permission rules and the hook
 docs/                workflow guides
 evals/               eval cases for the copy-reviewer judge
+scripts/             validate.py (CI checks), pre-commit, setup-github.sh
 config.example.json  template for your config.json
+CHANGELOG.md         what changed in each release
 blog-data/           your posts and diagrams     (gitignored)
 video-data/          your scripts, thumbnails, Shorts; .cache/ is render scratch (gitignored)
 private/             your own rule files and notes (gitignored)
@@ -177,6 +179,22 @@ The `*.example` files stay readable, so the agent can see what shape a config ta
 without seeing a real value. No API key is required. `YOUTUBE_API_KEY` is optional
 and only adds view counts to video topic suggestions; without it `video-scout` uses
 `yt-dlp`.
+
+---
+
+## Contributing and releases
+
+Issues and pull requests are welcome. The contributing guide, code of conduct and
+security policy are the account-wide ones from
+[AIDevBuilds/.github](https://github.com/AIDevBuilds/.github); report a vulnerability
+privately through the repository's Security tab, not in a public issue.
+
+Every change is listed in [CHANGELOG.md](CHANGELOG.md), and each release is tagged
+`vX.Y.Z`. CI runs `scripts/validate.py` and the secrets-hook tests on every pull request.
+
+`scripts/setup-github.sh` is a one-time helper for running your own copy: it creates
+the GitHub repo and applies branch protection. Safe to re-run; you don't need it to
+use the pipeline.
 
 ---
 
