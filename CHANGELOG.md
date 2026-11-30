@@ -7,6 +7,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-30
+
+### Added
+- `video-scriptwriter`: once a long video is published, its files move to `video-data/archive/<date>-<slug>/`; a script that won't be recorded goes to `video-data/drafts/`. Mirrors the `blog-writer` archive rule.
+- `config.example.json`: optional `output.trackerFile`, `output.brandDir` and `output.inboxDir`. Skills read the weekly tracker, brand folder and screenshot inbox from config instead of fixed paths, and skip any that is not set.
+
+### Changed
+- `blog-writer`, `blog-images`, `video-scriptwriter` and `docs/HOW_TO_MAKE_A_SHORT.md` no longer name fixed locations for the tracker, brand images or the inbox.
+- `blog-images`, `video-shorts` and `video-thumbnail` state the output-folder convention once (defaults `blog-data/` and `video-data/`, overridden by `output.blogDir` / `output.videoDir`); `topic-scout` and `blog-writer` treat `published-posts.md` and the newsletter template as optional.
+- `video-thumbnail/scripts/generate_thumbnail.py` renamed to `render_thumbnail.py`, matching the other renderers.
+- Skill and reference docs no longer carry dated "added on" notes; history lives in this changelog.
+- README: a "Contributing and releases" section (community files, changelog, tags, `scripts/setup-github.sh`).
+
+### Removed
+- The root `analytics/` entries in `.gitignore`, `scripts/pre-commit` and `scripts/validate.py` (local tooling now lives under the gitignored `private/`).
+- `openpyxl` from `requirements.txt` (no public code uses it).
+- Three author-specific rows from `docs/MODELS.md`.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

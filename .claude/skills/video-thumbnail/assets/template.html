@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  /* Every colour below comes from `brand.thumbnail` in config.json — generate_thumbnail.py
+  /* Every colour below comes from `brand.thumbnail` in config.json — render_thumbnail.py
      injects a :root block overriding these defaults before rendering. Edit config.json,
      not this file, to re-brand. --accent-rgb is the accent as "r,g,b" so it can be used
      inside rgba() for the translucent variants. */
@@ -95,7 +95,7 @@
     margin-bottom: 10px;
   }
 
-  /* Inter Black — embedded webfont (see build_font_face in generate_thumbnail.py).
+  /* Inter Black — embedded webfont (see build_font_face in render_thumbnail.py).
      Real 900 weight that stays crisp through YouTube's WebP recompression. */
   .headline-main {
     font-family: 'Inter', 'Arial Black', sans-serif;
@@ -257,7 +257,7 @@
     <div class="ep-tag">AI vs CODE</div>
   </div>
 
-  <!-- Main headline — every field below is replaced per video by generate_thumbnail.py -->
+  <!-- Main headline — every field below is replaced per video by render_thumbnail.py -->
   <div class="headline">
     <div class="headline-top">// Can AI build a</div>
     <div class="headline-main">

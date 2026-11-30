@@ -27,6 +27,9 @@ rendering: the voiceover copy, fonts and props go to `<output.videoDir>/.cache/s
 which is safe to delete.
 
 ## Workflow
+Paths below use the default output folder `video-data/`; if `output.videoDir` in
+config names another folder, use that instead.
+
 1. **Script first.** The voiceover text comes from `video-scriptwriter` (or an
    already published post, word for word). Never write new claims here. Content
    limits and honest framing apply exactly as for posts.
@@ -78,7 +81,7 @@ which is safe to delete.
    and never overlapping, chips clear of the header and inside x 920, notes at
    y <= 1250 (above the captions), caption chunks at most 19 characters. Lay the
    diagram out on rows and columns from the start. `--no-lint` exists only to
-   re-render Shorts made before the check (21 Nov 2026).
+   re-render Shorts made before the check existed.
 5. **Thumbnail** (every Short gets a custom one; YouTube's frame picker rarely offers
    the right frame, and the thumbnail is the first hook a browsing viewer sees). Add a
    `thumbnail` block to the spec and render:

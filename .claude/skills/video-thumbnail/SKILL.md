@@ -16,7 +16,7 @@ substitute an AI image generator even if one is available.
 ./setup.sh          # from the repo root — creates .venv and fetches Chromium
 ```
 Everything else is already in the skill folder: `assets/template.html` and the
-embedded Inter webfont under `assets/fonts/`. The script is `scripts/generate_thumbnail.py`;
+embedded Inter webfont under `assets/fonts/`. The script is `scripts/render_thumbnail.py`;
 `examples/example-output.png` shows what it produces.
 
 ## What is configurable, and where
@@ -27,6 +27,9 @@ template**. Layout changes (positions, sizes, which panels show) do belong in
 `assets/template.html`.
 
 ## Workflow
+
+Paths below use the default output folder `video-data/`; if `output.videoDir` in
+config names another folder, use that instead.
 
 **1. Get the text from the SEO package.** `video-scriptwriter` already decides the
 overlay text and visual direction and writes them into `video-data/youtube-seo.md`.
@@ -44,7 +47,7 @@ to fight it.
 
 **3. Render:**
 ```bash
-.venv/bin/python .claude/skills/video-thumbnail/scripts/generate_thumbnail.py \
+.venv/bin/python .claude/skills/video-thumbnail/scripts/render_thumbnail.py \
     --video 01 \
     --tag "SYSTEM DESIGN" \
     --prefix "// when the cache lies" \

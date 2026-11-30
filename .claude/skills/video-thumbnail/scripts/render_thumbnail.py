@@ -10,7 +10,7 @@ Setup:
     ./setup.sh          (from the repo root — creates .venv and fetches Chromium)
 
 Usage:
-    .venv/bin/python .claude/skills/video-thumbnail/scripts/generate_thumbnail.py \
+    .venv/bin/python .claude/skills/video-thumbnail/scripts/render_thumbnail.py \
         --video 01 \
         --tag "SYSTEM DESIGN" \
         --prefix "// when the cache lies" \
@@ -278,7 +278,7 @@ def inject(html: str, **v) -> str:
 
 # ── Render ────────────────────────────────────────────────────────────────────
 
-def generate_thumbnail(
+def render_thumbnail(
     cfg, tag, prefix, title, highlight, subtitle,
     tools, active_tool, badge_number, badge_label,
     screenshot_path, code_snippet, bug_line, output_path,
@@ -335,7 +335,7 @@ def main():
             Examples:
 
               # No screenshot — shows the code snippet in the right panel
-              .venv/bin/python .claude/skills/video-thumbnail/scripts/generate_thumbnail.py \\
+              .venv/bin/python .claude/skills/video-thumbnail/scripts/render_thumbnail.py \\
                 --video 01 \\
                 --tag "SYSTEM DESIGN" \\
                 --prefix "// when the cache lies" \\
@@ -383,7 +383,7 @@ def main():
         "# Real builds\n# Honest failures"
     )
 
-    generate_thumbnail(
+    render_thumbnail(
         cfg             = cfg,
         tag             = args.tag,
         prefix          = args.prefix,

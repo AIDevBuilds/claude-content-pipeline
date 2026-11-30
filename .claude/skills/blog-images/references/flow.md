@@ -38,7 +38,7 @@ For an occasional animated post, add `"style"` to the spec and render with `--gi
 just before it lights; loop arrows get a packet in the second accent; the dashes on
 every arrow creep forward. Columns sit further apart with motion on, so arrows are long
 enough to watch. **Glow is the
-house style for animated flows** (chosen 27 Nov 2026); track stays available when the
+house style for animated flows**; track stays available when the
 author asks for a light version. Further polish is done the first time one is posted.
 - `"style": "track"`: light paper palette. A rail runs under each row and turns at the
   sides; label pills ride it (`"moving"`: 2 to 6 short labels, such as the pieces of
@@ -65,7 +65,7 @@ author asks for a light version. Further polish is done the first time one is po
 - **Colour means one thing.** `kind`: `a` for the default actor (an agent, a service),
   `b` for the other (a person, a gate), `ok` for the end state, `muted` for a step
   that is context only. Two accents at most, as in palette.md. **No legend row by
-  default** (author's call, 27 Nov 2026): put the meaning on the card itself with a chip
+  default**: put the meaning on the card itself with a chip
   ("You approve", "You sign") and on the loop arrow's label. `legend` still works for a
   still diagram that needs one, and is then checked (every colour and the loop arrow).
   `highlight` marks one or two steps the post is about, not every step.

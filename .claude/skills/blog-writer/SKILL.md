@@ -45,14 +45,14 @@ everything above. In every case:
   contacts).
 - If unsure whether something is allowed, leave it out and ask.
 
-## Lessons log and success targets (added 22 Nov 2026)
+## Lessons log and success targets
 **Before writing**, read `<output.blogDir>/lessons.md` if it exists and follow every
 lesson that applies. It holds process lessons from earlier work, newest first.
 
 **Every piece handed over gets one target.** End each article, social post and
 newsletter issue you hand over with a line:
 `Target (7 days): <one number on a metric the platform reports>, because <why>`.
-Base it on the measured history (the weekly tracker in `<output.blogDir>/growth-plan.md`
+Base it on the measured history (the weekly tracker at `output.trackerFile`, if set,
 and the platform logs); with no history, write `first baseline` instead of a guess. One
 number, not a wish list. The target exists to learn from, so don't inflate it.
 Append a row to `<output.blogDir>/targets.md` (date, piece, platform, metric, target,
@@ -98,7 +98,7 @@ that article's platform folder, not into `blog-data/images/`. After any move,
 update every path that points at the moved files: any schedule or tracker that
 links to them, newsletter block files and `seo-and-publish.md`. Brand
 images that belong to no article (banners, profile and publication social images)
-live in `blog-data/channel-updates/<platform>/` (x, youtube, linkedin, hashnode, beehiiv), next to that platform's settings note; shared brand images are in `badge/` and `avatar/`.
+live in `<output.brandDir>/<platform>/` (one folder per channel, next to that platform's settings note) when `output.brandDir` is set; shared brand images go in its `badge/` and `avatar/`.
 
 ## Who's writing
 The author named in `identity.author` (name, role, and one-line bio). Voice is
@@ -123,8 +123,8 @@ one to fit.
 A cold reader decides in the title, the first line of a social post, or the subject
 line. Hooks are written as their own deliverable, never lifted from the middle of
 the draft, and every hook (title, opening, launch post, each drip and follow-up
-post, newsletter subject) is checked against the rubric below. (Added 31 Oct 2026
-after an independent audit; mirrors the video-scriptwriter rubric.)
+post, newsletter subject) is checked against the rubric below (the same rubric as
+`video-scriptwriter`).
 
 **Write options, pick one, show the rest.** Titles and launch hooks get 3 to 4
 options in different patterns:
@@ -240,7 +240,7 @@ present a Claude-written body as ready to post on those platforms. Medium allows
 AI-assisted articles but requires a disclosure (see the Medium section of Step 3).
 
 ### Newsletter issues are written in the template's block format
-For any newsletter issue, write the content in the order and shape of the newsletter's template, so every piece pastes straight into its block. Follow `blog-data/newsletter/TEMPLATE.md`: one fenced block per piece of text, a block-by-block paste file named `blog-data/newsletter/issue-NN-blocks.md` (subject options, preview text, send date, image paths with alt text, links, a before-you-send checklist). Render any card images as landscape cards in the paper theme via `blog-images`. The copy-reviewer loop applies to the content and again to anything added when laying it out. Never promise a schedule beyond "once a month".
+For any newsletter issue, write the content in the order and shape of the newsletter's template, so every piece pastes straight into its block. Follow the newsletter template at `<output.blogDir>/newsletter/TEMPLATE.md` if you keep one: one fenced block per piece of text, a block-by-block paste file named `blog-data/newsletter/issue-NN-blocks.md` (subject options, preview text, send date, image paths with alt text, links, a before-you-send checklist). Render any card images as landscape cards in the paper theme via `blog-images`. The copy-reviewer loop applies to the content and again to anything added when laying it out. Never promise a schedule beyond "once a month".
 
 Subject options (3) follow the hooks rubric: a claim or a decision question, never a
 contents label ("Two articles on..."), front-loaded. Preview text extends the subject
@@ -380,7 +380,7 @@ If the article has no such list, say so and skip it rather than forcing one.
 
 Platform feeds won't send readers to an account with no audience yet; communities will, when the post is written for them. Produce one ready-to-paste entry per community below, and only where the post genuinely fits:
 
-- **Reddit:** pick at most two subreddits whose audience matches the post's topic and `positioning.audienceSeniority` (for architecture and AI-systems posts, communities such as r/softwarearchitecture, r/ExperiencedDevs, r/LLMDevs, or r/ClaudeAI for Claude Code topics). For each: a plain, non-clickbait title, and a native text body of 150 to 300 words that delivers the core idea on its own, ending with the canonical link as "longer write-up, with the worked example: <url>". Add a line reminding the user to read that subreddit's self-promotion rules before posting; some ban links to your own blog outright, and a removed post costs more than a skipped one. Where the subreddit bans AI-written posts or requires disclosure (`blog-data/reddit-rules.md`), give the title, the core point and the supporting facts as notes for the user to write from, not a finished body.
+- **Reddit:** pick at most two subreddits whose audience matches the post's topic and `positioning.audienceSeniority` (for architecture and AI-systems posts, communities such as r/softwarearchitecture, r/ExperiencedDevs, r/LLMDevs, or r/ClaudeAI for Claude Code topics). For each: a plain, non-clickbait title, and a native text body of 150 to 300 words that delivers the core idea on its own, ending with the canonical link as "longer write-up, with the worked example: <url>". Add a line reminding the user to read that subreddit's self-promotion rules before posting; some ban links to your own blog outright, and a removed post costs more than a skipped one. Where the subreddit bans AI-written posts or requires disclosure (per `<output.blogDir>/reddit-rules.md`, if present), give the title, the core point and the supporting facts as notes for the user to write from, not a finished body.
 - **Hacker News:** only if the post makes a substantive, non-obvious technical argument. Give the submission title (the plain descriptive title, no clickbait, no "I"), and say "skip" with a reason when it doesn't fit. One submission per post, never resubmitted.
 - **Medium publication:** remind the user that distribution on Medium comes mostly from publications, not from an author profile with no followers. Suggest searching Medium for publications that ran similar topics in the last few months and submitting there. Do not name a specific publication as accepting submissions unless you've verified it.
 
