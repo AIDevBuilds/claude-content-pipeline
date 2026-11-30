@@ -62,7 +62,7 @@ inline diagrams at the top of `images/`, and social images in `x/`, `linkedin/`,
 `newsletter/` (or `social/` if used on more than one platform), with specs in
 `specs/`. An image for a post about an already-archived article is saved straight
 into that article's platform folder. Brand images (banners, publication social
-images) go in `blog-data/channel-updates/`. The blog-writer skill's "Output
+images) go in `blog-data/channel-updates/<platform>/`. The blog-writer skill's "Output
 location" section has the full layout.
 
 **4. Wire it into the draft.** Add `![alt text](images/<slug>.png)` at the right spot
@@ -76,6 +76,13 @@ modes, checks), use the fixed template instead of hand-writing SVG:
 `scripts/render_cardgrid.py` turns a small JSON spec into an on-brand SVG, portrait
 (1080×1350) for LinkedIn and X or landscape for the blog. Rules and commands:
 [references/cardgrid.md](references/cardgrid.md).
+
+**Flow diagrams.** For a process where order matters and work can loop back or wait
+at a gate, `scripts/render_flow.py` turns a JSON spec into an interactive HTML page
+and a PNG (landscape 1600×900 or portrait 1080×1350), rendered in headless Chromium,
+or, with a motion style, a looping GIF or MP4 for an occasional animated post.
+Used now and then, not on every post. Rules and commands:
+[references/flow.md](references/flow.md).
 
 **5. Check it at reading size.** Read the PNG back and judge it at roughly 700px
 wide, which is how it will appear inline. Text that is legible at 1600px can turn to

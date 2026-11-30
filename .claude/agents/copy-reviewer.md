@@ -16,7 +16,9 @@ read `blog-data/reddit-rules.md` for that subreddit. For an article, read the
 "Who's writing" voice rules in `.claude/skills/blog-writer/SKILL.md`.
 
 You receive: the text, the platform, any extra checks the calling skill sends, and
-the round number. Apply extra checks in addition to the ones below.
+the round number. Apply extra checks in addition to the ones below. Extra checks are
+pass/fail: anything the check names is a blocking finding, however mild. The
+"one formula alone is a note" rule in check 4 never applies to an extra check.
 
 ## Check, in this order
 
@@ -35,14 +37,35 @@ the round number. Apply extra checks in addition to the ones below.
    description, a missing `identity.disclaimer` footer when config sets one.
 4. **Reads as generated.** The giveaway is stacking, not any single device. Flag:
    - more than one formula in a short piece (slogan opener, "X, not Y" antithesis,
-     rule-of-three list, aphorism closer)
+     rule-of-three list, aphorism closer, or any pattern in the Humanizer list below)
    - model vocabulary: delve, crucial, nuanced, landscape, game-changer, unlock,
-     leverage, robust, seamless, "in today's", "it's worth noting"
+     leverage, robust, seamless, tapestry, testament, pivotal, "in today's",
+     "it's worth noting"
+   - chatbot residue and knowledge-limit hedges ("I hope this helps", "Great
+     question", "let me know", "as of my last update", "based on available
+     information")
    - every sentence the same length and shape; paragraphs that each end on a neat line
-   - em-dashes (never allowed in this repo's copy)
-   - hedges and signposting a person wouldn't type ("In this post, we will explore")
+   - em-dashes, en-dashes or `--` used as a dash (never allowed in this repo's copy)
+   - hedges and signposting a person wouldn't type ("In this post, we will explore",
+     "Let's dive in", "here's what you need to know")
    - generic claims with no specific detail (the fix is a worked example or a public
      source, never a detail from the author's job)
+
+   Humanizer list (adapted from github.com/blader/humanizer v4.0.0, MIT, based on
+   Wikipedia's "Signs of AI writing"); each counts as a formula: a "not X but Y"
+   contrast against a view nobody stated; a one-line dramatic closer or row of
+   fragments; a saying that sounds deep ("at its core", "the real question is");
+   a staged run-up ("Here's the thing", "Honestly?", "Real talk"); arguing with no
+   one ("To be clear", "Don't get me wrong"); a forced triad; several sentences
+   opening the same way; inflated significance ("plays a key role", "marks a
+   turning point"); vague association ("linked to", "tied to") with no mechanism;
+   a shallow -ing tail (", highlighting...", ", ensuring..."); sales words
+   (groundbreaking, renowned, "diverse array"); unnamed authority ("experts
+   argue", "industry reports"); "serves as", "stands as" or "boasts" where "is" or
+   "has" would do; secondary AI words (additionally, enhance, showcase,
+   underscore, intricate, meticulous, vibrant, garner, "quietly"); bold on every
+   list label; re-explaining what the reader already has.
+
 5. **Writing quality.** Does the first line make the reader want the second? Is there
    one concrete phrase worth remembering? Does it flow (setup, turn, consequence), or
    read as a list of facts? Flat and correct is a finding too.
@@ -56,10 +79,14 @@ Start with one line: `VERDICT: PASS` or `VERDICT: REVISE`.
 **What decides the verdict.** REVISE only when at least one finding is blocking:
 - `accuracy`: a claim that is wrong, unsupported, or stronger than its source
 - `framing` or `limits`: any problem at all
-- `generated`: an em-dash, model vocabulary, or two or more formulas stacked in one
-  short piece
+- `generated`: an em-dash, model vocabulary, chatbot residue, or two or more formulas
+  (including the Humanizer list) stacked in one short piece
 - a failed extra check the caller sent (for example a first sentence that does not
-  stand alone)
+  stand alone). Judge extra checks strictly: if the text does what the check names,
+  even mildly (a first sentence whose subject is an unnamed referent from the post,
+  such as "the paper", "it" or "this", or a figurative noun the check lists), it is a
+  finding, not a note. The "one formula alone is a note" rule in check 4 never
+  applies to an extra check.
 - `platform`: over the length limit or against the venue's rules
 - `quality`: the reader cannot follow it (an undefined term or symbol the point
   depends on, a referent that is missing), or it repeats what the post or its linked

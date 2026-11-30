@@ -35,7 +35,7 @@ ALWAYS_PRIVATE = [
     ".env", ".env.*", "*.pem", "*.key",
     "*.xlsx", "*.xls", "*.csv", "*.mp3", "*.wav", "*.m4a", "*.mp4", "*.mov",
 ]
-DATA_DIRS = ("blog-data/", "video-data/")
+DATA_DIRS = ("blog-data/", "video-data/", "analytics/")
 ALLOWED = {".env.example", "blog-data/.gitkeep", "video-data/.gitkeep"}
 TEXT_SUFFIXES = {"", ".md", ".json", ".py", ".sh", ".ts", ".tsx", ".js", ".html",
                  ".css", ".txt", ".yml", ".yaml", ".toml", ".svg"}

@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Shorts thumbnail template (1080x1920). Filled by scripts/render_thumbnail.py from
+     spec.js (window.THUMB) in the render cache. Layout lives here; colours come from
+     config.json brand.diagram.light. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url("fonts/Inter-latin.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Inter,-apple-system,Helvetica,Arial,sans-serif;
+ background:var(--canvas);color:var(--ink);
+ background-image:radial-gradient(var(--stroke) 3px,transparent 3.5px);background-size:44px 44px;background-position:20px 20px}
+.band{position:absolute;left:0;top:0;width:1080px;height:120px;background:var(--ink)}
+#text{position:absolute;left:90px;top:215px;width:900px}
+.tag{font-size:44px;font-weight:800;letter-spacing:8px;color:var(--muted);text-transform:uppercase;margin-bottom:30px}
+.line{font-size:170px;line-height:1.02;font-weight:900;letter-spacing:-4px;white-space:nowrap}
+.hero{font-weight:900;line-height:1;letter-spacing:-0.035em;white-space:nowrap;margin:50px 0 10px 0}
+.after{font-size:120px;font-weight:900;letter-spacing:-2px;white-space:nowrap;margin-top:30px}
+.a{color:var(--accentA)} .b{color:var(--accentB)}
+#figure{position:absolute;left:90px;width:900px;bottom:120px}
+.chips,.chain{display:flex;justify-content:space-between;align-items:center}
+.chip{text-align:center;background:var(--accentA);color:#fff;font-size:34px;font-weight:900;border-radius:40px;padding:6px 0;margin-bottom:18px}
+.chip.b{background:var(--accentB)}
+.node{color:var(--ink);border:7px solid var(--accentA);border-radius:30px;background:var(--canvas);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;text-align:center;line-height:1.05}
+.node.b{border-color:var(--accentB)} .node.dark{border-color:var(--ink)}
+.node svg{stroke:var(--accentA);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.node.b svg{stroke:var(--accentB)} .node.dark svg{stroke:var(--ink)}
+.arr{font-size:60px;font-weight:900;line-height:1}
+.down{text-align:center;font-size:90px;font-weight:900;line-height:1;margin:26px 0}
+.target{margin:0 auto;flex-direction:row;gap:28px;padding:0 50px;height:140px;font-size:70px;width:max-content}
+.target svg{width:78px;height:78px;margin:0}
+.cmp{display:flex;justify-content:space-between;align-items:center}
+.cmp .node{width:390px;height:330px;font-size:58px;padding:20px}
+.cmp .node svg{width:110px;height:110px;margin-bottom:16px}
+.cmp .note{font-size:38px;font-weight:800;margin-top:12px;color:var(--muted)}
+.cmp .node.b .note{color:var(--accentB)}
+.vs{font-size:56px;font-weight:900;color:var(--muted)}
+.grid{display:grid;gap:20px;justify-content:center}
+.tile{border:5px solid var(--stroke);border-radius:22px;background:var(--canvas);display:flex;align-items:center;justify-content:center}
+.tile.red{border:8px solid var(--accentB);background:color-mix(in srgb,var(--accentB) 14%,var(--canvas))}
+.stamp{font-weight:900;color:var(--accentA);border:4px solid var(--accentA);border-radius:10px;padding:2px 8px;transform:rotate(-8deg)}
+</style></head><body>
+<div class="band"></div>
+<div id="text"></div>
+<div id="figure"></div>
+<script src="spec.js"></script>
+<script>
+const T = window.THUMB, C = T.colors, root = document.documentElement.style;
+for (const [k, v] of Object.entries({canvas: C.canvas, ink: C.textPrimary, muted: C.textMuted, stroke: C.stroke, accentA: C.accentA, accentB: C.accentB})) root.setProperty('--' + k, v);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const icon = (name, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}">${T.icons[name] || ''}</svg>`;
+const tone = t => (t === 'b' ? 'b' : t === 'dark' ? 'dark' : '');
+
+const text = document.getElementById('text');
+if (T.tag) text.appendChild(el('div', 'tag', T.tag));
+for (const l of T.lines || []) text.appendChild(el('div', 'line', l));
+let hero = null;
+if (T.hero) { hero = el('div', 'hero ' + (T.heroTone === 'a' ? 'a' : 'b'), T.hero); text.appendChild(hero); }
+if (T.after) text.appendChild(el('div', 'after' + (T.afterTone === 'b' ? ' b' : T.afterTone === 'a' ? ' a' : ''), T.after));
+
+// fit: shrink any line wider than the 900px text column
+const fit = (e, start, min) => { let s = start; e.style.fontSize = s + 'px'; while (e.scrollWidth > e.clientWidth && s > min) { s -= 4; e.style.fontSize = s + 'px'; } return s; };
+document.querySelectorAll('.line').forEach(e => fit(e, T.lineSize || 170, 90));
+if (hero) fit(hero, T.heroSize || 340, 160);
+document.querySelectorAll('.after').forEach(e => fit(e, 120, 70));
+
+const fig = document.getElementById('figure'), F = T.figure || {};
+if (T.figureBottom) fig.style.bottom = T.figureBottom + 'px';  // lift the figure out of the shelf overlay zone
+if (F.type === 'chain') {
+  const n = F.nodes.length, w = Math.min(170, Math.floor((900 - (n - 1) * 46) / n));
+  if (F.nodes.some(x => x.chip)) {
+    const chips = el('div', 'chips');
+    F.nodes.forEach(x => { const c = el('div', 'chip ' + tone(x.chipTone), x.chip || ''); c.style.width = w + 'px'; if (!x.chip) c.style.visibility = 'hidden'; chips.appendChild(c); });
+    fig.appendChild(chips);
+  }
+  const chain = el('div', 'chain');
+  F.nodes.forEach((x, i) => {
+    const node = el('div', 'node ' + tone(x.tone), icon(x.icon, Math.round(w * 0.42)) + x.label);
+    node.style.width = node.style.height = w + 'px'; node.style.fontSize = Math.round(w * 0.33) + 'px';
+    chain.appendChild(node);
+    if (i < n - 1) chain.appendChild(el('div', 'arr', '›'));
+  });
+  fig.appendChild(chain);
+  if (F.target) {
+    fig.appendChild(el('div', 'down', '↓'));
+    fig.appendChild(el('div', 'node target ' + tone(F.target.tone || 'b'), icon(F.target.icon, 78) + F.target.label));
+  }
+} else if (F.type === 'grid') {
+  // a tile grid (this Short's own figure): {cols, count, red: [indices], stamp?: "PASS", size?: px}
+  const size = F.size || 130, g = el('div', 'grid');
+  g.style.gridTemplateColumns = `repeat(${F.cols}, ${size}px)`;
+  for (let i = 0; i < F.count; i++) {
+    const tile = el('div', 'tile' + ((F.red || []).includes(i) ? ' red' : ''), F.stamp ? `<span class="stamp">${F.stamp}</span>` : '');
+    tile.style.width = tile.style.height = size + 'px';
+    if (F.stamp) tile.firstChild.style.fontSize = Math.round(size * 0.24) + 'px';
+    g.appendChild(tile);
+  }
+  fig.appendChild(g);
+} else if (F.type === 'compare') {
+  const row = el('div', 'cmp');
+  const card = s => el('div', 'node ' + tone(s.tone), icon(s.icon, 110) + s.label + (s.note ? `<div class="note">${s.note}</div>` : ''));
+  row.appendChild(card(F.left)); row.appendChild(el('div', 'vs', F.vs || 'vs')); row.appendChild(card(F.right));
+  fig.appendChild(row);
+}
+// report overlaps so the renderer can fail loudly instead of shipping a clipped thumbnail
+const t = text.getBoundingClientRect(), f = fig.getBoundingClientRect();
+window.LAYOUT = {textBottom: t.bottom, figureTop: fig.childElementCount ? f.top : 1920, figureBottom: f.bottom};
+</script>
+</body></html>

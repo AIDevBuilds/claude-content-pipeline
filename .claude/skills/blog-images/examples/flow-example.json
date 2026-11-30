@@ -1,0 +1,96 @@
+{
+  "size": "landscape",
+  "columns": 4,
+  "eyebrow_left": "Pipeline",
+  "eyebrow_right": "From topic to post",
+  "title": "Nothing reaches you unreviewed.",
+  "title_accent": "Every draft passes a cold reader first.",
+  "steps": [
+    {
+      "id": "scout",
+      "title": "Scout",
+      "icon": "file-search",
+      "kind": "a",
+      "text": "topic-scout checks gaps and gathers sources",
+      "check": "brief with sources",
+      "detail": "Runs as an isolated agent, so its search noise never reaches the writer."
+    },
+    {
+      "id": "outline",
+      "title": "Outline",
+      "icon": "file-text",
+      "kind": "b",
+      "text": "Title options, sections, one anchor example",
+      "chip": {
+        "text": "You approve",
+        "icon": "user"
+      },
+      "detail": "Nothing is drafted until you approve the outline."
+    },
+    {
+      "id": "draft",
+      "title": "Draft",
+      "icon": "file-pen-line",
+      "kind": "a",
+      "text": "blog-writer applies the voice rules",
+      "check": "[NEEDS] for unknowns",
+      "detail": "Facts only you know stay as [NEEDS] markers; nothing is guessed."
+    },
+    {
+      "id": "review",
+      "title": "Review",
+      "icon": "list-checks",
+      "kind": "a",
+      "highlight": true,
+      "text": "copy-reviewer, a fresh agent each round",
+      "check": "PASS within 5 rounds",
+      "chip": {
+        "text": "Cold read",
+        "tone": "a"
+      },
+      "detail": "The reviewer never sees the writer's reasoning. After 5 rounds without PASS, the open findings go to you."
+    },
+    {
+      "id": "images",
+      "title": "Images",
+      "icon": "image",
+      "kind": "a",
+      "text": "Fixed templates, same style every run",
+      "check": "PNG + alt text"
+    },
+    {
+      "id": "edit",
+      "title": "Your edit",
+      "icon": "user",
+      "kind": "b",
+      "text": "Fill every [NEEDS] marker yourself",
+      "chip": {
+        "text": "You sign",
+        "icon": "user"
+      }
+    },
+    {
+      "id": "package",
+      "title": "Package",
+      "icon": "send",
+      "kind": "a",
+      "text": "SEO, social copy and Medium HTML",
+      "check": "reviewed again"
+    },
+    {
+      "id": "publish",
+      "title": "Publish",
+      "icon": "flag",
+      "kind": "ok",
+      "text": "Then archive it and delete the temp files"
+    }
+  ],
+  "edges": [
+    {
+      "from": "review",
+      "to": "draft",
+      "label": "REVISE"
+    }
+  ],
+  "note": "The reviewer never sees how a draft was written, only the draft."
+}

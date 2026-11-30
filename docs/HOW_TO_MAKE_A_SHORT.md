@@ -60,13 +60,18 @@ The reviewers are separate agents that read the work cold. Every Short gets its 
 
 ## 5. Where the files land
 
+Each Short gets its own folder, numbered in publishing order: `video-data/shorts/<NN>-<slug>/`
+(for example `04-mcp-or-skill/`).
+
 | File | Where |
 |---|---|
-| Script | `video-data/script.md` |
-| Voiceover takes | `video-data/voice-tests/` |
-| Word timings | `video-data/shorts/<slug>.words.json` |
-| Diagram spec | `video-data/shorts/<slug>.json` |
-| **Finished video** | `video-data/shorts/<slug>.mp4` |
+| Script | `video-data/shorts/<NN>-<slug>/<slug>.script.md` |
+| Voiceover (chosen take) | `video-data/shorts/<NN>-<slug>/<slug>.mp3` (other takes in `video-data/.cache/`) |
+| Word timings | `video-data/shorts/<NN>-<slug>/<slug>.words.json` |
+| Diagram spec | `video-data/shorts/<NN>-<slug>/<slug>.json` |
+| **Finished video** | `video-data/shorts/<NN>-<slug>/<slug>.mp4` |
+| Thumbnail | `video-data/shorts/<NN>-<slug>/<slug>-thumb.png` |
+| Title, description, tags, pinned comment | `video-data/shorts/<NN>-<slug>/<slug>.upload.md` |
 
 A worked example: `.claude/skills/video-shorts/examples/example.json`.
 
@@ -78,9 +83,9 @@ A worked example: `.claude/skills/video-shorts/examples/example.json`.
 - [ ] Credit any source that isn't yours.
 - [ ] Add it to the **Shorts** playlist and to its series playlist.
 - [ ] Set the **related video** and post the **pinned comment** from the Shorts package.
-- [ ] Pick the hook frame (full headline visible) as the thumbnail.
+- [ ] Upload the custom thumbnail `video-data/shorts/<NN>-<slug>/<slug>-thumb.png` (Claude renders it with the Short and has it reviewed).
 - [ ] Publish on the day your schedule says. Never delete and re-upload a Short that underperforms.
-- [ ] After 7 days, send Claude the viewed vs swiped away, average % viewed and subscribers for the log (`video-data/shorts-log.md`).
+- [ ] After 7 days, read the Short's numbers in YouTube Studio (views, stayed to watch vs swiped away, average view duration, likes, comments, subscribers) and add them to the log (`video-data/shorts-log.md`).
 
 ## 7. Costs and limits
 

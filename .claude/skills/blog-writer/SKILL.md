@@ -45,6 +45,24 @@ everything above. In every case:
   contacts).
 - If unsure whether something is allowed, leave it out and ask.
 
+## Lessons log and success targets (added 22 Nov 2026)
+**Before writing**, read `<output.blogDir>/lessons.md` if it exists and follow every
+lesson that applies. It holds process lessons from earlier work, newest first.
+
+**Every piece handed over gets one target.** End each article, social post and
+newsletter issue you hand over with a line:
+`Target (7 days): <one number on a metric the platform reports>, because <why>`.
+Base it on the measured history (the weekly tracker in `<output.blogDir>/growth-plan.md`
+and the platform logs); with no history, write `first baseline` instead of a guess. One
+number, not a wish list. The target exists to learn from, so don't inflate it.
+Append a row to `<output.blogDir>/targets.md` (date, piece, platform, metric, target,
+actual at 7 days, met?, lesson); leave actual and met blank. The weekly tracker fills them.
+
+**Write lessons down.** When the author corrects the process, a review or eval reveals
+a failure, or a target misses or beats for a reason you can name, add a dated line to
+`lessons.md`: what happened, and the rule from now on. Two lines at most per lesson,
+no detail from the author's job, no names from private conversations.
+
 ## Output location
 Every file this skill produces goes under the directory named by `output.blogDir`
 in config (`blog-data/` by default), not the repo root: `blog-data/outline.md`,
@@ -59,6 +77,7 @@ is published, archive everything that belongs to it in
 ```
 archive/<date>-<slug>/
   outline.md  draft.md  research-brief.md  seo-and-publish.md  medium.html
+  review-log.md       the review-loop record, author-notes.md and any other file made for this article
   images/             inline diagrams the article itself uses (draft paths stay images/<file>)
   images/x/           images made for X posts about the article (launch, drip)
   images/linkedin/    images made for LinkedIn posts about the article
@@ -67,12 +86,19 @@ archive/<date>-<slug>/
   images/specs/       the JSON specs the card-grid images were rendered from
 ```
 
+**Nothing of a published article stays loose in `blog-data/`.** Archiving means moving
+(not copying): the working files (outline, draft, research brief, review log, author notes,
+`seo-and-publish.md`, `medium.html`) and the images leave the `blog-data/` root, so it
+holds only the article in progress. Temporary files made along the way (scratch notes, test
+renders, one-off lists) are deleted at the same time. Do this at the finalize step, as soon
+as the article is live.
+
 Images made later for posts about an already-archived article go straight into
 that article's platform folder, not into `blog-data/images/`. After any move,
 update every path that points at the moved files: any schedule or tracker that
 links to them, newsletter block files and `seo-and-publish.md`. Brand
 images that belong to no article (banners, profile and publication social images)
-live in `blog-data/channel-updates/`, next to that platform's settings note.
+live in `blog-data/channel-updates/<platform>/` (x, youtube, linkedin, hashnode, beehiiv), next to that platform's settings note; shared brand images are in `badge/` and `avatar/`.
 
 ## Who's writing
 The author named in `identity.author` (name, role, and one-line bio). Voice is
@@ -214,7 +240,7 @@ present a Claude-written body as ready to post on those platforms. Medium allows
 AI-assisted articles but requires a disclosure (see the Medium section of Step 3).
 
 ### Newsletter issues are written in the template's block format
-For any newsletter issue, write the content in the order and shape of the newsletter's template, so every piece pastes straight into its block. Follow `blog-data/newsletter/TEMPLATE.md`: one fenced block per piece of text, a block-by-block paste file named `blog-data/newsletter/issue-NN-blocks.md` (subject options, preview text, send date, image paths with alt text, links, a before-you-send checklist). Render any card images as landscape, light, framed via `blog-images`. The copy-reviewer loop applies to the content and again to anything added when laying it out. Never promise a schedule beyond "once a month".
+For any newsletter issue, write the content in the order and shape of the newsletter's template, so every piece pastes straight into its block. Follow `blog-data/newsletter/TEMPLATE.md`: one fenced block per piece of text, a block-by-block paste file named `blog-data/newsletter/issue-NN-blocks.md` (subject options, preview text, send date, image paths with alt text, links, a before-you-send checklist). Render any card images as landscape cards in the paper theme via `blog-images`. The copy-reviewer loop applies to the content and again to anything added when laying it out. Never promise a schedule beyond "once a month".
 
 Subject options (3) follow the hooks rubric: a claim or a decision question, never a
 contents label ("Two articles on..."), front-loaded. Preview text extends the subject
@@ -345,7 +371,7 @@ If the article has no such list, say so and skip it rather than forcing one.
 - **Frequency:** at most about one card-grid post a week across the accounts, mixed
   with other formats (two-panel comparison, code before/after, flow diagram), so the
   format doesn't stop registering. A weekly review of results decides whether to use it more.
-- Use the framed light layout and, where every card has a clear match, icons picked by
+- Use the paper theme (`"theme": "paper"`, see `cardgrid.md`) and, where every card has a clear match, icons picked by
   the rules in `cardgrid.md` (approved map first, card -> icon -> reason shown to the author).
 - List the image in `seo-and-publish.md` with its spec path, PNG path, title, target
   post and alt text.

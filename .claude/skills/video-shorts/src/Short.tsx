@@ -27,10 +27,13 @@ export type NodeState = {
   opacity?: number; tone?: Tone; label?: string; sub?: string; glow?: boolean;
   row?: boolean; h?: number;                 // row = wide card, icon left (for vertical stacks)
 };
-export type EdgeStyle = {tone?: Tone; glow?: boolean; width?: number};
+// route 'elbow': a right-angled connector (out horizontally, along a vertical spine, in horizontally),
+// for fan-out or fan-in between cards that are not on one row.
+export type EdgeStyle = {tone?: Tone; glow?: boolean; width?: number; route?: 'elbow'};
 export type Edge = [string, string] | [string, string, EdgeStyle];
 export type State = {at: number; nodes: Record<string, NodeState>; edges?: Edge[]};
-export type Packet = {path: string[]; start: number; end: number; blocked?: boolean};
+// until: optional; the packet (and a blocked packet's stop mark) fades out at this time.
+export type Packet = {path: string[]; start: number; end: number; blocked?: boolean; until?: number};
 // between: centre the chip in the gap between two nodes (it follows them as they move).
 // toneAt: the chip turns accentB (the problem colour) at this time.
 export type Chip = {node: string; text: string; at: number; until?: number; dx?: number; dy?: number;
@@ -38,8 +41,18 @@ export type Chip = {node: string; text: string; at: number; until?: number; dx?:
 // A dashed vertical boundary line (e.g. between two modules).
 export type Divider = {at: number; until?: number; x: number; y1: number; y2: number};
 export type Badge = {node: string; icon: string; at: number; until?: number; tone?: Tone};
+// x and w (both optional): a compact meter of width w centred on x, with the value drawn as a
+// percent beside its label; without them the meter spans the full width (the original style).
 export type Meter = {at: number; until?: number; y: number; value: number; threshold?: number;
-  label: string; caption: string};
+  label: string; caption: string; x?: number; w?: number; tone?: Tone; percent?: boolean};
+// A grid of tiles (e.g. 20 outputs, one of them a failure). Tiles are numbered from 0, row by row.
+// Tile selections: a list of indices, or "all", "red" (the red tiles) or "rest" (all but red).
+export type TileSel = number[] | 'all' | 'red' | 'rest';
+export type Grid = {at: number; until?: number; x: number; y: number; cols: number; count: number;
+  size: number; gap: number; red?: number[];
+  stamps?: {at: number; until?: number; text: string; tiles?: TileSel; stagger?: number; tone?: Tone}[];
+  marks?: {at: number; until?: number; icon: string; tiles: TileSel; stagger?: number; tone?: Tone}[];
+  glows?: {at: number; until?: number; tiles: TileSel; tone?: Tone; pulse?: boolean}[]};
 export type Note = {at: number; until?: number; y: number; text: string; mono?: boolean; flipAt?: number};
 export type Header = {at: number; title: string; accent?: string; accentAt?: number};
 
@@ -62,6 +75,7 @@ export type ShortProps = {
   meters: Meter[];
   notes: Note[];
   dividers?: Divider[];
+  grids?: Grid[];
   icons: Record<string, string>;
 };
 
@@ -97,6 +111,7 @@ export const Short: React.FC<ShortProps> = (p) => {
   const {brand, eyebrow, audio, durationSec, phrases, emphasis, headers, nodes, states,
     packets, chips, badges, meters, notes, icons} = p;
   const dividers = p.dividers ?? [];
+  const grids = p.grids ?? [];
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -147,7 +162,7 @@ export const Short: React.FC<ShortProps> = (p) => {
     const gap = (vertical ? hOf(B) / 2 : B.w / 2) + (pk.blocked ? 44 : 18);
     const stopShort = seg === pts.length - 2 ? gap / Math.max(1, vertical ? Math.abs(B.y - A.y) : Math.abs(B.x - A.x)) : 0;
     const l = Math.min(local, 1 - stopShort);
-    return {x: lerp(A.x, B.x, l), y: lerp(A.y, B.y, l), done: prog >= 1, blocked: pk.blocked};
+    return {x: lerp(A.x, B.x, l), y: lerp(A.y, B.y, l), done: prog >= 1, blocked: pk.blocked, vertical};
   };
 
   const header = [...headers].reverse().find((h) => t >= h.at) ?? headers[0];
@@ -190,6 +205,9 @@ export const Short: React.FC<ShortProps> = (p) => {
           <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill={brand.textPrimary} />
           </marker>
+          <marker id="arrow-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill={brand.accentA} />
+          </marker>
           <marker id="arrow-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill={brand.accentB} />
           </marker>
@@ -209,18 +227,37 @@ export const Short: React.FC<ShortProps> = (p) => {
           if (!A || !B) return null;
           const draw = Math.min(A.appear, B.appear);
           const vertical = Math.abs(B.y - A.y) > Math.abs(B.x - A.x);
-          const x1 = vertical ? A.x : A.x + A.w / 2, y1 = vertical ? A.y + hOf(A) / 2 : A.y;
-          const x2 = vertical ? B.x : B.x - B.w / 2 - 6, y2 = vertical ? B.y - hOf(B) / 2 - 6 : B.y;
+          // Edges may run in any direction (left and up too, e.g. a chain around a centre node).
+          const sx = B.x >= A.x ? 1 : -1, sy = B.y >= A.y ? 1 : -1;
+          const x1 = vertical ? A.x : A.x + sx * A.w / 2, y1 = vertical ? A.y + sy * hOf(A) / 2 : A.y;
+          const x2 = vertical ? B.x : B.x - sx * (B.w / 2 + 6), y2 = vertical ? B.y - sy * (hOf(B) / 2 + 6) : B.y;
           const sw = style.width ?? (vertical ? 9 : 7);
+          if (style.route === 'elbow') {
+            // Out of A's side, along a vertical spine halfway across the gap, into B's side.
+            const ex1 = A.x + sx * A.w / 2, ex2 = B.x - sx * (B.w / 2 + 6), mid = (ex1 + ex2) / 2;
+            const d = `M ${ex1} ${A.y} H ${mid} V ${B.y} H ${ex2}`;
+            const op = Math.min(A.opacity, B.opacity) * Math.min(1, draw);
+            return (
+              <React.Fragment key={i}>
+                {style.glow ? (
+                  <path d={d} fill="none" stroke={style.tone ? ec : brand.accentA} strokeWidth={sw + 14 + 10 * ep}
+                    strokeLinejoin="round" opacity={0.25 * op} />
+                ) : null}
+                <path d={d} fill="none" stroke={ec} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round"
+                  markerEnd={style.tone === 'b' ? 'url(#arrow-b)' : style.tone === 'a' ? 'url(#arrow-a)' : 'url(#arrow)'}
+                  opacity={op} />
+              </React.Fragment>
+            );
+          }
           return (
             <React.Fragment key={i}>
               {style.glow ? (
-                <line x1={x1} y1={y1} x2={lerp(x1, x2, draw)} y2={lerp(y1, y2, draw)} stroke={ec}
+                <line x1={x1} y1={y1} x2={lerp(x1, x2, draw)} y2={lerp(y1, y2, draw)} stroke={style.tone ? ec : brand.accentA}
                   strokeWidth={sw + 14 + 10 * ep} strokeLinecap="round" opacity={0.25 * Math.min(A.opacity, B.opacity)} />
               ) : null}
               <line x1={x1} y1={y1} x2={lerp(x1, x2, draw)} y2={lerp(y1, y2, draw)}
                 stroke={ec} strokeWidth={sw} strokeLinecap="round"
-                markerEnd={style.tone === 'b' ? 'url(#arrow-b)' : 'url(#arrow)'}
+                markerEnd={style.tone === 'b' ? 'url(#arrow-b)' : style.tone === 'a' ? 'url(#arrow-a)' : 'url(#arrow)'}
                 opacity={Math.min(A.opacity, B.opacity)} />
             </React.Fragment>
           );
@@ -235,14 +272,18 @@ export const Short: React.FC<ShortProps> = (p) => {
         const shake = hit ? Math.sin(t * 60) * Math.max(0, 1 - (t - pk.end) * 3) * 10 : 0;
         const fade = pos.done && !pk.blocked ? Math.max(0, 1 - (t - pk.end) * 2) : 1;
         const color = hit ? brand.accentB : brand.accentA;
+        if (pk.until !== undefined && t >= pk.until) return null;
+        const gone = pk.until === undefined ? 1 : fadeWin(t, pk.start, pk.until);
         return (
           <React.Fragment key={i}>
           {hit ? (
-            <div style={{position: 'absolute', left: pos.x - 60, top: pos.y + 10, width: 120, height: 8, borderRadius: 4,
-              backgroundColor: brand.accentB, transform: `scaleX(${pop(pk.end)})`}} />
+            // The stop mark sits across the edge: a bar under a vertical edge, an upright bar in front of a horizontal one.
+            <div style={{position: 'absolute', borderRadius: 4,
+              ...(pos.vertical ? {left: pos.x - 60, top: pos.y + 10, width: 120, height: 8} : {left: pos.x + 18, top: pos.y - 50, width: 8, height: 100}),
+              backgroundColor: brand.accentB, transform: `${pos.vertical ? 'scaleX' : 'scaleY'}(${pop(pk.end)})`, opacity: gone}} />
           ) : null}
           <div style={{position: 'absolute', left: pos.x - 14 + shake, top: pos.y - 14, width: 28, height: 28,
-            borderRadius: 14, backgroundColor: color, boxShadow: `0 0 0 10px ${color}40`, opacity: fade}} />
+            borderRadius: 14, backgroundColor: color, boxShadow: `0 0 0 10px ${color}40`, opacity: Math.min(fade, gone)}} />
           </React.Fragment>
         );
       })}
@@ -258,7 +299,7 @@ export const Short: React.FC<ShortProps> = (p) => {
         const frame0 = {position: 'absolute' as const, left: n.x - n.w / 2, top: n.y - h / 2, width: n.w, height: h,
           opacity: n.opacity, transform: `scale(${0.85 + 0.15 * Math.min(1, n.appear)})`,
           backgroundColor: brand.canvas, boxSizing: 'border-box' as const,
-          boxShadow: `0 16px 36px rgba(17,26,46,0.12)${glow ? `, 0 0 0 ${8 + 10 * glow}px ${brand.accentB}40` : ''}`};
+          boxShadow: `0 16px 36px rgba(17,26,46,0.12)${glow ? `, 0 0 0 ${8 + 10 * glow}px ${tone === 'b' ? brand.accentB : brand.accentA}40` : ''}`};
         if (n.row) {
           const icon = Math.min(64, h * 0.46);
           return (
@@ -283,7 +324,10 @@ export const Short: React.FC<ShortProps> = (p) => {
               display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <Icon svg={icons[def.icon]} size={iconSize} color={color} />
             </div>
-            <div style={{fontSize: n.w * 0.175, fontWeight: 900, color: brand.textPrimary, lineHeight: 1.05, textAlign: 'center'}}>
+            {/* long single-word labels (file names) shrink to fit the card instead of spilling past it */}
+            <div style={{fontSize: Math.min(n.w * 0.175, (n.w * 0.86) / (Math.max(...String(n.label ?? def.label).split(' ').map((w) => w.length)) * 0.7)),
+              fontWeight: 900, color: brand.textPrimary, lineHeight: 1.05, textAlign: 'center',
+              fontFamily: def.mono ? MONO : FONT}}>
               {n.label ?? def.label}
             </div>
             {sub ? (
@@ -304,11 +348,12 @@ export const Short: React.FC<ShortProps> = (p) => {
         const cx = A0 && B ? (A0.x + A0.w / 2 + B.x - B.w / 2) / 2 : n.x;
         const bad = c.toneAt !== undefined && t >= c.toneAt;
         return (
-          <div key={i} style={{position: 'absolute', left: cx + (c.dx ?? 0) - 90, top: n.y - hOf(n) / 2 + (c.dy ?? -86),
-            width: 180, textAlign: 'center', opacity: Math.min(fadeWin(t, c.at, c.until), a * 1.4),
-            transform: `scale(${0.7 + 0.3 * a})`}}>
-            <span style={{fontSize: 40, fontWeight: 900, color: '#FFFFFF', backgroundColor: bad ? brand.accentB : brand.accentA,
-              padding: '8px 22px', borderRadius: 40}}>{c.text}</span>
+          <div key={i} style={{position: 'absolute', left: cx + (c.dx ?? 0), top: n.y - hOf(n) / 2 + (c.dy ?? -86),
+            whiteSpace: 'nowrap', opacity: Math.min(fadeWin(t, c.at, c.until), a * 1.4),
+            transform: `translateX(-50%) scale(${0.7 + 0.3 * a})`}}>
+            {/* nowrap and centred on its anchor: a fixed-width box wrapped two-word chips and clipped them */}
+            <span style={{display: 'inline-block', fontSize: 40, fontWeight: 900, lineHeight: 1.2, color: '#FFFFFF',
+              backgroundColor: bad ? brand.accentB : brand.accentA, padding: '8px 22px', borderRadius: 40}}>{c.text}</span>
           </div>
         );
       })}
@@ -333,6 +378,22 @@ export const Short: React.FC<ShortProps> = (p) => {
       {meters.filter((m) => within(t, m.at, m.until)).map((m, i) => {
         const fill = m.at <= 0 ? m.value : interpolate(t, [m.at + 0.15, m.at + 1.2], [0, m.value], {
           extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+        if (m.w !== undefined) {
+          const col = toneColor(m.tone);
+          const left = (m.x ?? SAFE.left + W / 2) - m.w / 2;
+          const shown = m.percent === false ? fill.toFixed(2) : `${Math.round(fill * 100)}%`;
+          return (
+            <div key={i} style={{position: 'absolute', top: m.y, left, width: m.w, opacity: fadeWin(t, m.at, m.until),
+              transform: `translateY(${(1 - pop(m.at)) * 16}px)`}}>
+              <div style={{fontSize: 76, fontWeight: 900, color: col, lineHeight: 1}}>{shown}</div>
+              <div style={{marginTop: 6, fontSize: 32, fontWeight: 800, color: brand.textPrimary, whiteSpace: 'nowrap'}}>{m.label}</div>
+              <div style={{marginTop: 10, height: 36, borderRadius: 18, backgroundColor: brand.surface, border: `3px solid ${brand.stroke}`}}>
+                <div style={{width: `${fill * 100}%`, height: '100%', backgroundColor: col, borderRadius: 18}} />
+              </div>
+              <div style={{marginTop: 8, fontSize: 28, fontWeight: 700, color: brand.textMuted, whiteSpace: 'nowrap'}}>{m.caption}</div>
+            </div>
+          );
+        }
         const trackW = W - 20;
         return (
           <div key={i} style={{position: 'absolute', top: m.y, left: SAFE.left + 10, width: trackW, opacity: fadeWin(t, m.at, m.until)}}>
@@ -351,6 +412,67 @@ export const Short: React.FC<ShortProps> = (p) => {
               ) : null}
             </div>
             <div style={{marginTop: 64, fontSize: 40, fontWeight: 700, color: brand.textMuted, textAlign: 'center'}}>{m.caption}</div>
+          </div>
+        );
+      })}
+
+      {/* Tile grids: tiles, stamps swept across them, corner marks, glows */}
+      {grids.filter((g) => within(t, g.at, g.until)).map((g, gi) => {
+        const red = new Set(g.red ?? []);
+        const pick = (sel: TileSel | undefined, i: number) =>
+          sel === undefined || sel === 'all' ? true : sel === 'red' ? red.has(i) : sel === 'rest' ? !red.has(i) : sel.includes(i);
+        const order = (sel: TileSel | undefined, i: number) => {
+          let n = 0;
+          for (let j = 0; j < i; j++) if (pick(sel, j)) n++;
+          return n;
+        };
+        const gw = g.cols * g.size + (g.cols - 1) * g.gap;
+        const left0 = g.x - gw / 2;
+        return (
+          <div key={gi} style={{position: 'absolute', left: 0, top: 0, opacity: fadeWin(t, g.at, g.until)}}>
+            {Array.from({length: g.count}, (_, i) => {
+              const cx = left0 + (i % g.cols) * (g.size + g.gap);
+              const cy = g.y + Math.floor(i / g.cols) * (g.size + g.gap);
+              const isRed = red.has(i);
+              const glow = (g.glows ?? []).find((x) => within(t, x.at, x.until) && pick(x.tiles, i));
+              const gk = glow ? Math.min(fadeWin(t, glow.at, glow.until), glow.pulse ? 0.55 + 0.45 * Math.sin((t - glow.at) * 7) : 1) : 0;
+              const gcol = glow ? toneColor(glow.tone ?? (isRed ? 'b' : 'a')) : brand.accentA;
+              const border = isRed ? brand.accentB : brand.stroke;
+              const stamp = (g.stamps ?? []).filter((x) => pick(x.tiles, i)).find((x) => {
+                const st = x.at + order(x.tiles, i) * (x.stagger ?? 0);
+                return within(t, st, x.until);
+              });
+              const marks = (g.marks ?? []).filter((x) => pick(x.tiles, i) && within(t, x.at + order(x.tiles, i) * (x.stagger ?? 0), x.until));
+              return (
+                <div key={i} style={{position: 'absolute', left: cx, top: cy, width: g.size, height: g.size, borderRadius: 18,
+                  backgroundColor: isRed ? `${brand.accentB}1F` : brand.surface, border: `${isRed ? 5 : 3}px solid ${border}`,
+                  boxShadow: gk > 0 ? `0 0 ${Math.round(28 * gk)}px ${Math.round(6 * gk)}px ${gcol}` : 'none',
+                  transform: `scale(${1 + 0.05 * gk})`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                  {stamp ? (() => {
+                    const st = stamp.at + order(stamp.tiles, i) * (stamp.stagger ?? 0);
+                    const a = st <= 0 ? 1 : spring({frame: frame - st * fps, fps, config: {damping: 12, stiffness: 220, mass: 0.5}});
+                    const col = toneColor(stamp.tone);
+                    return (
+                      <span style={{fontSize: g.size * 0.22, fontWeight: 900, letterSpacing: 1, color: col, border: `3px solid ${col}`,
+                        borderRadius: 8, padding: '2px 6px', opacity: Math.min(1, a * 1.3) * fadeWin(t, st, stamp.until),
+                        transform: `rotate(-8deg) scale(${lerp(1.8, 1, Math.min(1, a))})`}}>{stamp.text}</span>
+                    );
+                  })() : null}
+                  {marks.map((mk, mi) => {
+                    const st = mk.at + order(mk.tiles, i) * (mk.stagger ?? 0);
+                    const a = pop(st);
+                    const ms = g.size * 0.42;
+                    const col = toneColor(mk.tone);
+                    return (
+                      <div key={mi} style={{position: 'absolute', right: -ms * 0.3, top: -ms * 0.3, width: ms, height: ms, borderRadius: ms / 2,
+                        backgroundColor: col, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${a})`}}>
+                        <Icon svg={icons[mk.icon]} size={ms * 0.7} color="#FFFFFF" stroke={3.2} />
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
           </div>
         );
       })}
