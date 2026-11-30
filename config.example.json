@@ -133,10 +133,23 @@
         "textPrimary": "#18181B",
         "textMuted": "#63636E",
         "accentA": "#4F46E5",
-        "accentB": "#DC2626"
+        "accentB": "#DC2626",
+        "accentSuccess": "#15803D",
+        "accentDanger": "#BE123C"
+      },
+      "paper": {
+        "_note": "Card theme 'paper' (default for social cards): builds on 'light' with a tinted canvas, a serif title, brand.mark top right and no dark bands.",
+        "canvas": "#F5EFE4",
+        "surface": "#FBF8F1",
+        "stroke": "#E4D9C6",
+        "eyebrow": "#8A7B66",
+        "titleFont": "Georgia, serif"
       },
       "fontStack": "-apple-system, \"Helvetica Neue\", Helvetica, Arial, sans-serif"
     },
+    "_markNote": "Path from the repo root to a square PNG, SVG or JPEG (your logo), ideally with a transparent background. Card theme 'paper' places it top right; leave empty for no mark.",
+    "mark": "",
+    "markDark": "",
     "thumbnail": {
       "_note": "Tuned for maximum contrast at roughly 320px wide in the YouTube sidebar.",
       "background": "#0B1020",

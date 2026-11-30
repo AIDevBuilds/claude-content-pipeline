@@ -26,6 +26,8 @@ blog-data/*
 !blog-data/.gitkeep
 video-data/*
 !video-data/.gitkeep
+# Local analytics scripts, dashboards and saved stats (GitHub, YouTube). Never commit.
+analytics/
 # Render scratch anywhere (e.g. video-data/.cache/shorts/). Safe to delete.
 **/.cache/
 

@@ -28,7 +28,10 @@
       "Read(./**/.git-credentials)",
       "Read(./**/credentials.json)",
       "Read(./**/service-account*.json)",
-      "Read(./**/secrets/**)"
+      "Read(./**/secrets/**)",
+      "Read(./**/client_secret*.json)",
+      "Read(~/.config/youtube-stats/**)",
+      "Edit(~/.config/youtube-stats/**)"
     ],
 
     "allow": [

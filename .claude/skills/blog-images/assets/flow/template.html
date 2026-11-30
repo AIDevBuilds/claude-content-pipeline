@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/* Flow diagram template (blog-images). Colours, fonts, mark and footer come from
+   config.json through render_flow.py; nothing about the brand is written here. */
+:root { /*__THEME__*/ }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--canvas); }
+body {
+  font-family: var(--font); color: var(--text);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.page { position: relative; display: flex; flex-direction: column; padding: 44px 52px 26px; }
+body.static .page { width: var(--w); height: var(--h); overflow: hidden; }
+body.live .page { max-width: 1600px; margin: 0 auto; min-height: 100vh; }
+
+/* Header: eyebrow, serif two-tone title, subtitle; mark top right */
+header { display: flex; justify-content: space-between; gap: 32px; }
+.eyebrow { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--eyebrow); }
+h1 { font-family: var(--title-font); font-size: var(--title-size); line-height: 1.08; margin-top: 18px; font-weight: 700; }
+h1 .accent { display: block; color: var(--a); }
+.subtitle { margin-top: 12px; font-size: 21px; color: var(--muted); line-height: 1.35; }
+.mark { width: var(--mark); height: var(--mark); flex: none; margin: -30px -30px 0 0; }
+
+/* Legend strip */
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 22px; padding: 12px 0; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); font-size: 15px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend .sw { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid; }
+.legend .ln { width: 26px; height: 0; border-top: 2.5px dashed; }
+.legend .ln.solid { border-top-style: solid; }
+
+/* The flow */
+.flow { position: relative; flex: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        grid-auto-rows: 1fr; column-gap: var(--cgap); row-gap: var(--rgap); padding: var(--ftop) 0 14px; }
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  background: var(--surface); border: 1.5px solid var(--stroke); border-radius: 14px;
+  padding: 20px 20px 18px; outline: none; transition: box-shadow .15s, transform .15s;
+}
+.card.hl { border-width: 3px; padding: 18.5px 18.5px 16.5px; }
+.card[data-kind="a"].hl { border-color: var(--a); background: linear-gradient(var(--a-soft), var(--a-soft)), var(--surface); }
+.card[data-kind="b"].hl { border-color: var(--b); background: linear-gradient(var(--b-soft), var(--b-soft)), var(--surface); }
+.card[data-kind="ok"] { border-color: var(--ok-line); background: linear-gradient(var(--ok-soft), var(--ok-soft)), var(--surface); }
+.head { display: flex; align-items: center; gap: 14px; }
+.tile { width: 50px; height: 50px; flex: none; border-radius: 12px; display: grid; place-items: center; border: 1.5px solid; }
+.tile svg { width: 26px; height: 26px; }
+.card[data-kind="a"] .tile { color: var(--a); background: var(--a-soft); border-color: var(--a-line); }
+.card[data-kind="b"] .tile { color: var(--b); background: var(--b-soft); border-color: var(--b-line); }
+.card[data-kind="ok"] .tile { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-line); }
+.card[data-kind="muted"] .tile { color: var(--muted); background: var(--muted-soft); border-color: var(--stroke); }
+.num { font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.title { font-size: var(--step-size); font-weight: 700; line-height: 1.15; }
+.sub { font-size: var(--body-size); color: var(--muted); line-height: 1.38; }
+.check { margin-top: auto; align-self: flex-start; display: inline-flex; gap: 7px; align-items: center;
+         font-size: calc(var(--body-size) - 1px); font-weight: 600; color: var(--ok); background: var(--ok-soft);
+         border-radius: 7px; padding: 5px 10px; }
+.check svg { width: 15px; height: 15px; flex: none; }
+.chip { position: absolute; z-index: 2; top: -14px; right: 16px; display: inline-flex; align-items: center; gap: 6px;
+        font-size: 14px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1.5px solid;
+        background: var(--canvas); white-space: nowrap; }
+.chip svg { width: 14px; height: 14px; }
+.chip.b { color: var(--b); border-color: var(--b-line); background: linear-gradient(var(--chip-b), var(--chip-b)), var(--canvas); }
+.chip.a { color: var(--a); border-color: var(--a-line); background: linear-gradient(var(--chip-a), var(--chip-a)), var(--canvas); }
+.chip.solid { color: var(--canvas); background: var(--b); border-color: var(--b); }
+.wire-label { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 14px; font-weight: 700;
+              padding: 3px 10px; border-radius: 999px; background: var(--canvas); white-space: nowrap; }
+
+footer { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--stroke);
+         font-size: 17px; font-style: italic; color: var(--muted); }
+.note { font-size: 19px; font-weight: 700; padding: 6px 0 16px; }
+.note.source { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+/* Motion styles: "track" (light, label pills on a rail) and "glow" (dark, dots on a lit line) */
+body.track .flow, body.glow .flow { padding-bottom: 66px; }
+.mover { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
+         font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+         color: var(--a); border: 1.5px solid var(--a-line); background: linear-gradient(var(--chip-a), var(--chip-a)), var(--canvas); }
+body.glow h1 { font-family: var(--font); font-weight: 800; letter-spacing: -.015em; }
+body.glow .card { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 60%), var(--surface); }
+body.glow .card[data-kind="a"] { border-color: var(--a-line); }
+body.glow .card[data-kind="b"] { border-color: var(--b-line); }
+body.glow .card[data-kind="a"].hl { box-shadow: 0 0 26px var(--a-line); }
+body.glow .card[data-kind="b"].hl { box-shadow: 0 0 26px var(--b-line); }
+body.glow .card[data-kind="ok"] { box-shadow: 0 0 26px var(--ok-line); }
+/* The pulse: the step the flow has reached lights up (opacity set frame by frame) */
+.ring { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
+.card[data-kind="a"] .ring, .card[data-kind="muted"] .ring { box-shadow: 0 0 0 2px var(--a), 0 0 28px var(--a-line), inset 0 0 18px var(--a-soft); }
+.card[data-kind="b"] .ring { box-shadow: 0 0 0 2px var(--b), 0 0 28px var(--b-line), inset 0 0 18px var(--b-soft); }
+.card[data-kind="ok"] .ring { box-shadow: 0 0 0 2px var(--ok), 0 0 28px var(--ok-line), inset 0 0 18px var(--ok-soft); }
+
+/* Live (interactive) page only */
+.detail { display: none; }
+body.live .flow { grid-auto-rows: auto; }
+body.live .card { cursor: pointer; }
+body.live .card:hover, body.live .card:focus-visible { box-shadow: 0 0 0 3px var(--focus); }
+body.live .card.open .detail { display: block; font-size: var(--body-size); line-height: 1.45; padding-top: 10px; border-top: 1px dashed var(--stroke); }
+body.live .card.has-detail .title::after { content: " +"; color: var(--muted); font-weight: 400; }
+body.live .card.has-detail.open .title::after { content: " \2212"; }
+body.live.dim .card:not(.lit) { opacity: .45; }
+body.live.dim svg.wires path.wire:not(.lit) { opacity: .2; }
+@media (max-width: 760px) {
+  body.live .page { padding: 28px 18px 18px; }
+  body.live .flow { grid-template-columns: 1fr !important; }
+  body.live .card { grid-column: 1 !important; grid-row: auto !important; }
+  body.live .mark { width: 72px; height: 72px; margin: -10px -6px 0 0; }
+  body.live h1 { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body class="__MODE__ __STYLE__">
+<div class="page">
+  <header>
+    <div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="title"></h1>
+      <p class="subtitle" id="subtitle"></p>
+    </div>
+    <img class="mark" id="mark" alt="">
+  </header>
+  <div class="legend" id="legend"></div>
+  <div class="flow" id="flow"><svg class="wires" id="wires"></svg></div>
+  <div class="note" id="note"></div>
+  <footer><span id="handle"></span><span id="site"></span></footer>
+</div>
+<script id="flow-data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("flow-data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const svgIcon = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  const errors = [];
+
+  // Header
+  $("eyebrow").textContent = D.eyebrow || "";
+  $("title").textContent = D.title;
+  if (D.title_accent) $("title").appendChild(el("span", "accent", D.title_accent));
+  if (D.subtitle) $("subtitle").textContent = D.subtitle; else $("subtitle").remove();
+  if (D.mark) { $("mark").src = D.mark; $("mark").alt = D.brand || ""; } else $("mark").remove();
+  $("handle").textContent = D.handle || ""; $("site").textContent = D.site || "";
+  if (D.note) { $("note").textContent = D.note; if (/^sources?\b/i.test(D.note)) $("note").classList.add("source"); } else $("note").remove();
+
+  // Legend
+  const lg = $("legend");
+  (D.legend || []).forEach((item) => {
+    const s = el("span");
+    if (item.kind) { const sw = el("i", "sw"); sw.style.borderColor = `var(--${item.kind}-line)`; sw.style.background = `var(--${item.kind}-soft)`; s.appendChild(sw); }
+    else { const ln = el("i", "ln" + (item.line === "next" ? "" : "")); ln.style.borderTopColor = item.line === "loop" ? "var(--b)" : "var(--wire)"; s.appendChild(ln); }
+    s.appendChild(document.createTextNode(item.label));
+    lg.appendChild(s);
+  });
+  if (!lg.children.length) lg.remove();
+
+  // Cards, in a snake: odd rows run right to left so each row ends where the next begins
+  const flow = $("flow"), cols = D.columns, byId = {};
+  flow.style.setProperty("--cols", cols);
+  D.steps.forEach((st, i) => {
+    const row = Math.floor(i / cols), pos = i % cols;
+    const col = D.snake && row % 2 === 1 ? cols - 1 - pos : pos;
+    const c = el("div", "card" + (st.highlight ? " hl" : ""));
+    c.dataset.kind = st.kind; c.dataset.id = st.id; c.style.gridRow = row + 1; c.style.gridColumn = col + 1;
+    c.tabIndex = D.mode === "live" ? 0 : -1;
+    const head = el("div", "head");
+    const tile = el("div", "tile"); tile.innerHTML = svgIcon(st.icon_svg); head.appendChild(tile);
+    const t = el("div"); if (D.numbers) t.appendChild(el("div", "num", String(i + 1).padStart(2, "0")));
+    t.appendChild(el("div", "title", st.title)); head.appendChild(t); c.appendChild(head);
+    if (st.text) c.appendChild(el("p", "sub", st.text));
+    if (st.check) { const k = el("div", "check"); k.innerHTML = svgIcon(D.check_svg); k.appendChild(document.createTextNode(st.check)); c.appendChild(k); }
+    if (st.chip) {
+      const tone = st.chip.tone || "b";
+      const ch = el("div", "chip " + (st.chip.solid ? "solid" : tone));
+      if (st.chip.icon_svg) ch.innerHTML = svgIcon(st.chip.icon_svg);
+      ch.appendChild(document.createTextNode(st.chip.text)); c.appendChild(ch);
+    }
+    if (st.detail) { c.classList.add("has-detail"); c.appendChild(el("div", "detail", st.detail)); c.setAttribute("aria-expanded", "false"); c.setAttribute("role", "button"); }
+    if (D.motion) { c._ring = el("div", "ring"); c.appendChild(c._ring); }
+    flow.appendChild(c); byId[st.id] = c;
+  });
+
+  // Wires: every step joins the next one; extra edges ("loop") curve around the cards
+  const NS = "http://www.w3.org/2000/svg", wires = $("wires");
+  const defs = document.createElementNS(NS, "defs"); wires.appendChild(defs);
+  const marker = (id, color) => {
+    const m = document.createElementNS(NS, "marker");
+    m.setAttribute("id", id); m.setAttribute("viewBox", "0 0 10 10"); m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
+    m.setAttribute("markerWidth", "7"); m.setAttribute("markerHeight", "7"); m.setAttribute("orient", "auto-start-reverse");
+    m.innerHTML = `<path d="M1,1 L9,5 L1,9 z" fill="${color}"/>`; defs.appendChild(m);
+  };
+  const cs = getComputedStyle(document.documentElement);
+  marker("arr-next", cs.getPropertyValue("--wire").trim());
+  marker("arr-loop", cs.getPropertyValue("--b").trim());
+
+  const edges = [];
+  for (let i = 0; i + 1 < D.steps.length; i++) edges.push({ from: D.steps[i].id, to: D.steps[i + 1].id, kind: "next" });
+  (D.edges || []).forEach((e) => edges.push(Object.assign({}, e, { kind: "loop" })));
+  const index = {}; D.steps.forEach((st, i) => { index[st.id] = i; });
+  // the same breakpoint as the CSS one-column rule, so script and layout always agree
+  const narrow = () => D.mode === "live" && matchMedia("(max-width: 760px)").matches;
+
+  let nextPaths = [], loopPaths = [];
+  function draw() {
+    [...wires.querySelectorAll("path.wire, .packet")].forEach((p) => p.remove());
+    nextPaths = []; loopPaths = [];
+    [...flow.querySelectorAll(".wire-label")].forEach((p) => p.remove());
+    const fr = flow.getBoundingClientRect();
+    const box = (id) => { const r = byId[id].getBoundingClientRect(); return { l: r.left - fr.left, r: r.right - fr.left, t: r.top - fr.top, b: r.bottom - fr.top, cx: (r.left + r.right) / 2 - fr.left, cy: (r.top + r.bottom) / 2 - fr.top }; };
+    const G = 6; // gap between a wire end and the card border
+    edges.forEach((e) => {
+      const a = box(e.from), b = box(e.to);
+      let d, mid;
+      if (e.kind === "next") {
+        if (Math.abs(a.cy - b.cy) < 4) {               // same row
+          const fwd = b.cx > a.cx, x1 = fwd ? a.r + G : a.l - G, x2 = fwd ? b.l - G : b.r + G;
+          d = `M${x1},${a.cy} L${x2},${b.cy}`;
+        } else if (Math.abs(a.cx - b.cx) < 4) {        // straight down
+          d = `M${a.cx},${a.b + G} L${b.cx},${b.t - G}`;
+        } else {                                        // elbow through the row gap
+          const y = (a.b + b.t) / 2;
+          d = `M${a.cx},${a.b + G} L${a.cx},${y} L${b.cx},${y} L${b.cx},${b.t - G}`;
+        }
+      } else {
+        let p0, p1, p2, p3;
+        // The script has already checked the route stays off the cards. On the phone page
+        // (one column) the grid is gone, so neighbours stack and anything else rounds the side.
+        let route = e.route;
+        if (narrow()) route = Math.abs(index[e.from] - index[e.to]) === 1 ? "stacked" : "right";
+        const stacked = route === "stacked";
+        if (stacked) {                                  // one card above the other: a straight line beside the "next" arrow
+          const up = a.cy > b.cy, x = a.cx + 36;
+          const y1 = up ? a.t - G : a.b + G, y2 = up ? b.b + G : b.t - G;
+          p0 = [x, y1]; p3 = [x, y2]; p1 = [x, (2 * y1 + y2) / 3]; p2 = [x, (y1 + 2 * y2) / 3];
+        } else if (route === "arc") {                   // same row: arc over the top
+          const lift = 52;
+          const sg = b.cx > a.cx ? 1 : -1, ax = a.cx + 30 * sg, bx = b.cx - 30 * sg;
+          p0 = [ax, a.t - G]; p3 = [bx, b.t - G]; p1 = [ax, a.t - lift]; p2 = [bx, b.t - lift];
+        } else {                                        // different rows: round the outer side
+          const left = route === "left";
+          const room = left ? fr.left - 4 : document.documentElement.clientWidth - fr.right - 4;
+          const out = Math.max(14, Math.min(44, room + (left ? Math.min(a.l, b.l) : fr.width - Math.max(a.r, b.r)) - G));
+          const ax = left ? a.l - G : a.r + G, bx = left ? b.l - G : b.r + G, s = left ? -1 : 1;
+          p0 = [ax, a.cy]; p3 = [bx, b.cy]; p1 = [ax + s * out, a.cy]; p2 = [bx + s * out, b.cy];
+        }
+        d = `M${p0} C${p1} ${p2} ${p3}`;
+        mid = [(p0[0] + 3 * p1[0] + 3 * p2[0] + p3[0]) / 8, (p0[1] + 3 * p1[1] + 3 * p2[1] + p3[1]) / 8];
+        // a side loop: label in the gap between the two cards, not over a card's chip
+        if (stacked) { mid = [p0[0] + 10, (p0[1] + p3[1]) / 2 - (D.motion ? 22 : 0)]; e._side = true; }
+        if (Math.abs(a.cy - b.cy) >= 4 && !stacked) { const up = a.cy < b.cy ? a : b, lo = a.cy < b.cy ? b : a; mid[1] = (up.b + lo.t) / 2 - (D.motion ? 22 : 0); }
+      }
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("class", "wire"); p.setAttribute("d", d); p.setAttribute("fill", "none");
+      p.setAttribute("stroke", e.kind === "loop" ? "var(--b)" : "var(--wire)");
+      p.setAttribute("stroke-width", e.kind === "loop" ? "2.5" : "2.2");
+      p.setAttribute("stroke-dasharray", e.solid ? "none" : "7 6");
+      p.setAttribute("marker-end", `url(#arr-${e.kind})`);
+      p.dataset.from = e.from; p.dataset.to = e.to;
+      wires.appendChild(p);
+      if (D.motion) {
+        // a glowing packet (head and fading tail) that runs this arrow when the flow passes
+        const g = document.createElementNS(NS, "g"); g.setAttribute("class", "packet");
+        const col = e.kind === "loop" ? "var(--b)" : "var(--a)", dots = [];
+        for (let j = 6; j >= 0; j--) { const c = document.createElementNS(NS, "circle"); c.setAttribute("fill", col); c.setAttribute("r", j ? (4.2 * (1 - j / 8)).toFixed(2) : "5"); if (!j) c.setAttribute("filter", "url(#glow)"); c.setAttribute("opacity", "0"); g.appendChild(c); dots.unshift(c); }
+        wires.appendChild(g);
+        const rec = { p, dots, len: p.getTotalLength() };
+        if (e.kind === "next") nextPaths[index[e.from]] = rec; else loopPaths.push(Object.assign(rec, { at: index[e.from] }));
+      }
+      if (e.label) {
+        const lb = el("div", "wire-label", e.label);
+        lb.style.color = e.kind === "loop" ? "var(--b)" : "var(--muted)";
+        if (e._side) lb.style.transform = "translate(0, -50%)";
+        if (!mid) { const m = d.match(/-?[\d.]+/g).map(Number); mid = [(m[0] + m[m.length - 2]) / 2, (m[1] + m[m.length - 1]) / 2]; }
+        lb.style.left = mid[0] + "px"; lb.style.top = mid[1] + "px"; flow.appendChild(lb);
+        // keep the label on screen: pull it inward if it would cross the page edge
+        const lr = lb.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+        if (lr.right > vw - 4) lb.style.left = (mid[0] - (lr.right - vw + 4)) + "px";
+        if (lr.left < 4) lb.style.left = (mid[0] + (4 - lr.left)) + "px";
+      }
+    });
+  }
+
+  // Motion: one lane under each row, joined by rounded turns at the sides; movers run along it.
+  // Every mover covers the whole lane once per loop, so the last frame meets the first.
+  const M = D.motion; let lane = null, laneLen = 0; const movers = [];
+  if (M) {   // the glow filter, used by glow dots and by the packets in both styles
+    const f = document.createElementNS(NS, "filter");
+    f.setAttribute("id", "glow"); f.setAttribute("x", "-200%"); f.setAttribute("y", "-200%"); f.setAttribute("width", "500%"); f.setAttribute("height", "500%");
+    f.innerHTML = '<feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>';
+    defs.appendChild(f);
+  }
+  function drawTrack() {
+    lane = null; wires.querySelectorAll(".lane, .comet").forEach((n) => n.remove());
+    movers.forEach((m) => { if (m.el) m.el.remove(); }); movers.length = 0;
+    if (M) window.__loopSeconds = Math.min(16, Math.max(8, D.steps.length * 1.4));
+    if (!M || narrow()) return;
+    const fr = flow.getBoundingClientRect(), rows = {};
+    Object.values(byId).forEach((c) => { const r = c.getBoundingClientRect(); const k = Math.round(r.top - fr.top); (rows[k] = rows[k] || []).push(r.bottom - fr.top); });
+    const tops = Object.keys(rows).map(Number).sort((x, y) => x - y);
+    const ys = tops.map((t, i) => { const b = Math.max(...rows[t]); return i + 1 < tops.length ? (b + tops[i + 1]) / 2 : b + 36; });
+    const R = 24, xR = fr.width; let d = `M0,${ys[0]}`;
+    ys.forEach((y, i) => {
+      const right = i % 2 === 0, xe = right ? xR : 0;
+      d += ` H${xe}`;
+      if (i + 1 < ys.length) { const xo = right ? xe + R : xe - R, yn = ys[i + 1]; d += ` Q${xo},${y} ${xo},${y + R} V${yn - R} Q${xo},${yn} ${xe},${yn}`; }
+    });
+    const path = (attrs) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", "lane"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke-linecap", "round"); for (const k in attrs) p.setAttribute(k, attrs[k]); wires.insertBefore(p, defs.nextSibling); return p; };
+    if (M.style === "track") {
+      path({ "stroke": "var(--rail-dot)", "stroke-width": "3", "stroke-dasharray": "0 11" });
+      lane = path({ "stroke": "var(--rail)", "stroke-width": "18" });
+      wires.insertBefore(lane, defs.nextSibling);
+    } else {
+      lane = path({ "stroke": "var(--a-line)", "stroke-width": "2", "opacity": ".55" });
+      path({ "stroke": "var(--a)", "stroke-width": "8", "opacity": ".07" });
+    }
+    laneLen = lane.getTotalLength();
+    const n = M.style === "track" ? M.items.length : M.count;
+    for (let i = 0; i < n; i++) {
+      if (M.style === "track") { const e = el("div", "mover", M.items[i]); flow.appendChild(e); movers.push({ el: e }); }
+      else {
+        const g = document.createElementNS(NS, "g"); g.setAttribute("class", "comet");
+        const col = i % 2 && M.two_tone ? "var(--b)" : "var(--a)", dots = [];
+        for (let j = 12; j >= 0; j--) { const c = document.createElementNS(NS, "circle"); c.setAttribute("fill", col); c.setAttribute("r", j ? (4.6 * (1 - j / 14)).toFixed(2) : "5.5"); if (!j) c.setAttribute("filter", "url(#glow)"); g.appendChild(c); dots.unshift(c); }
+        wires.appendChild(g); movers.push({ el: g, dots });
+      }
+    }
+  }
+  // One pass of the flow per loop: step i is brightest at x = i + 0.5, and a packet runs the
+  // arrow to the next step just before that step lights. Everything is periodic in x, so the
+  // last frame meets the first.
+  function pulse(t) {
+    const N = D.steps.length, T = window.__loopSeconds, f = (((t % T) + T) % T) / T, x = f * N;
+    Object.values(byId).forEach((c) => {
+      if (!c._ring) return;
+      let d = Math.abs(x - (index[c.dataset.id] + 0.5)); d = Math.min(d, N - d);
+      c._ring.style.opacity = Math.max(0, 1 - d / 0.8).toFixed(3);
+    });
+    const run = (rec, i) => {
+      const q = (x - (i + 0.55)) / 0.45;
+      rec.dots.forEach((c, j) => {
+        const s = q * rec.len - j * 6;
+        if (q < 0 || q > 1 || s < 0) { c.setAttribute("opacity", "0"); return; }
+        const pt = rec.p.getPointAtLength(Math.min(s, rec.len));
+        c.setAttribute("cx", pt.x.toFixed(1)); c.setAttribute("cy", pt.y.toFixed(1));
+        c.setAttribute("opacity", (Math.sin(Math.PI * q) ** 0.4 * (j ? 0.7 * (1 - j / 7) : 1)).toFixed(3));
+      });
+    };
+    nextPaths.forEach((rec, i) => rec && run(rec, i));
+    loopPaths.forEach((rec) => run(rec, rec.at));
+    // dashes creep forward; a whole number of dash periods per loop keeps it seamless
+    const m = Math.max(1, Math.round(T * 2));
+    wires.querySelectorAll("path.wire").forEach((w) => { w.style.strokeDashoffset = (-f * 13 * m).toFixed(2); });
+  }
+  // A still frame (the PNG, or a reader who asked for reduced motion): no ring, no packet.
+  function quiet() {
+    Object.values(byId).forEach((c) => { if (c._ring) c._ring.style.opacity = "0"; });
+    wires.querySelectorAll(".packet circle").forEach((c) => c.setAttribute("opacity", "0"));
+  }
+  const still = () => D.mode === "static" ? !window.__capturing : matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setTime(t) {
+    if (M && window.__loopSeconds) { if (still()) quiet(); else pulse(t); }
+    if (!lane) return;
+    const L = laneLen, n = movers.length, f = (t % window.__loopSeconds) / window.__loopSeconds;
+    const fade = (pos) => Math.max(0, Math.min(1, pos / 50, (L - pos) / 50));
+    movers.forEach((m, i) => {
+      const pos = ((((i + 0.5) / n + f) % 1) + 1) % 1 * L;
+      if (M.style === "track") {
+        const pt = lane.getPointAtLength(pos);
+        // fade out through the U-turns, where a pill would hang past the page edge
+        const out = Math.max(0, pt.x - flow.clientWidth, -pt.x);
+        m.el.style.left = pt.x + "px"; m.el.style.top = pt.y + "px"; m.el.style.opacity = fade(pos) * Math.max(0, 1 - out / 10);
+      } else {
+        m.dots.forEach((c, j) => {
+          const q = pos - j * 7;
+          if (q < 0) { c.setAttribute("opacity", "0"); return; }
+          const pt = lane.getPointAtLength(q);
+          c.setAttribute("cx", pt.x.toFixed(1)); c.setAttribute("cy", pt.y.toFixed(1));
+          c.setAttribute("opacity", (Math.min(fade(q), fade(pos)) * (j ? 0.75 * (1 - j / 13) : 1)).toFixed(3));
+        });
+      }
+    });
+  }
+  window.__setTime = setTime;
+
+  // Interactive page: click or Enter opens a step's detail; hover lights its wires
+  if (D.mode === "live") {
+    const light = (id) => {
+      document.body.classList.toggle("dim", !!id);
+      flow.querySelectorAll(".lit").forEach((n) => n.classList.remove("lit"));
+      if (!id) return;
+      byId[id].classList.add("lit");
+      wires.querySelectorAll("path.wire").forEach((p) => { if (p.dataset.from === id || p.dataset.to === id) { p.classList.add("lit"); byId[p.dataset.from === id ? p.dataset.to : p.dataset.from].classList.add("lit"); } });
+    };
+    Object.values(byId).forEach((c) => {
+      const toggle = () => { if (!c.classList.contains("has-detail")) return; const o = c.classList.toggle("open"); c.setAttribute("aria-expanded", String(o)); draw(); drawTrack(); };
+      c.addEventListener("click", toggle);
+      c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
+      if (matchMedia("(hover: hover)").matches) { c.addEventListener("mouseenter", () => light(c.dataset.id)); c.addEventListener("mouseleave", () => light(null)); }
+      c.addEventListener("focus", () => { if (c.matches(":focus-visible")) light(c.dataset.id); }); c.addEventListener("blur", () => light(null));
+    });
+    new ResizeObserver(() => { draw(); drawTrack(); setTime(still() ? 0 : performance.now() / 1000); }).observe(flow);
+  }
+
+  const finish = () => {
+    draw(); drawTrack(); setTime(0);
+    if (D.mode === "live" && M && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const loop = (now) => { setTime(now / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    }
+    if (D.mode === "static") {
+      // Anything cut off is an error, never a silent crop
+      const page = document.querySelector(".page");
+      movers.forEach((m) => { if (m.el && m.el.style) m.el.style.display = "none"; });  // pills move; judge the still layout
+      if (page.scrollHeight > page.clientHeight + 1) errors.push(`content is ${page.scrollHeight - page.clientHeight}px taller than the canvas: shorten text or use fewer steps`);
+      Object.values(byId).forEach((c) => { if (c.scrollHeight > c.clientHeight + 1) errors.push(`step '${c.dataset.id}' text overflows its card`); });
+      // ...and so is anything that runs sideways: a long word, title, chip or label
+      const pr = page.getBoundingClientRect();
+      const wide = (n) => n && n.scrollWidth > n.clientWidth + 1;
+      const outside = (r, box) => r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1;
+      if (wide(page)) errors.push("content is wider than the canvas");
+      ["eyebrow", "subtitle", "legend", "note", "title"].forEach((id) => { if (wide($(id))) errors.push(`the ${id} is wider than its space (a very long word?)`); });
+      const h1 = $("title"), mk = $("mark");
+      const range = document.createRange(); range.selectNodeContents(h1);
+      const tr = range.getBoundingClientRect();
+      if (outside(tr, pr)) errors.push("the title runs off the canvas");
+      if (mk) {
+        const mr = mk.getBoundingClientRect();
+        if (tr.right > mr.left - 8 && tr.top < mr.bottom) errors.push("the title runs under the mark");
+        if (outside(mr, { left: pr.left, right: pr.right, top: pr.top - 40, bottom: pr.bottom })) errors.push("the mark is pushed off the canvas: shorten the title");
+      }
+      const cardRects = Object.values(byId).map((c) => c.getBoundingClientRect());
+      Object.values(byId).forEach((c) => {
+        const id = c.dataset.id, cr = c.getBoundingClientRect();
+        if (wide(c) || [...c.querySelectorAll(".title, .sub, .check")].some(wide)) errors.push(`step '${id}' has text wider than its card (a very long word?)`);
+        const chip = c.querySelector(".chip");
+        if (chip) { const r = chip.getBoundingClientRect(); if (r.left < cr.left - 1 || r.right > cr.right + 1) errors.push(`step '${id}' chip is wider than its card: shorten it`); }
+      });
+      const fr0 = flow.getBoundingClientRect();
+      const chips = [...flow.querySelectorAll(".chip")].map((c) => c.getBoundingClientRect());
+      const hit = (r, x, y) => x > r.left && x < r.right && y > r.top && y < r.bottom;
+      wires.querySelectorAll("path.wire").forEach((w) => {
+        if (w.getAttribute("stroke") !== "var(--b)") return;
+        const len = w.getTotalLength();
+        for (let k = 0; k <= len; k += 4) {
+          const pt = w.getPointAtLength(k);
+          if (chips.some((r) => hit(r, pt.x + fr0.left, pt.y + fr0.top))) { errors.push(`the loop arrow ${w.dataset.from} -> ${w.dataset.to} runs under a chip: shorten the chip`); break; }
+        }
+      });
+      const labels = [...flow.querySelectorAll(".wire-label")].map((lb) => lb.getBoundingClientRect());
+      const meet = (r, c) => r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top;
+      labels.forEach((r, i) => { if (chips.some((c) => meet(r, c))) errors.push("a loop label sits on a chip"); if (labels.slice(i + 1).some((c) => meet(r, c))) errors.push("two loop labels overlap"); });
+      flow.querySelectorAll(".wire-label").forEach((lb) => {
+        const r = lb.getBoundingClientRect();
+        if (outside(r, pr)) errors.push(`loop label '${lb.textContent}' runs off the canvas`);
+        if (cardRects.some((c) => r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top)) errors.push(`loop label '${lb.textContent}' sits on a card: shorten it`);
+      });
+    }
+    movers.forEach((m) => { if (m.el && m.el.style) m.el.style.display = ""; });
+    window.__flowErrors = errors; window.__flowReady = true;
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(finish));
+})();
+</script>
+</body>
+</html>

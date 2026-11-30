@@ -49,6 +49,9 @@ SECRET_PATTERNS = [
     (r"\bservice-account[\w-]*\.json\b", "a service-account key"),
     (r"(?<![\w-])secrets?/",             "a secrets directory"),
     (r"\bid_rsa\b|\bprivate[_-]?key\b",  "a private key"),
+    (r"\bclient_secret[\w.-]*\.json\b",  "an OAuth client secret"),
+    (r"(?<![\w-])youtube-stats/",        "the YouTube OAuth folder (client secret and token)"),
+    (r"\bYOUTUBE_STATS_DIR\b",           "the YouTube OAuth folder (client secret and token)"),
 ]
 
 # Commands that only *write* or *list* are not exfiltration. Reading is the risk.

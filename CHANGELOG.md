@@ -7,6 +7,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
+### Added
+- `blog-images` flow diagrams (`scripts/render_flow.py`, `references/flow.md`, `assets/flow/template.html`, `examples/flow-example.json`): a process with ordered steps, gates and loops, rendered as an interactive HTML page and a PNG, or with a motion style (`glow`) as a looping GIF or MP4 for an occasional animated post.
+- `blog-images` card layouts: `"theme": "paper"` (tinted canvas, serif title, brand mark top right; the default for social cards), `"layout": "split"` (two options side by side, with tick and cross markers per line) and `"size": "cover"` (1600x840 article banner with an optional row of icon tiles).
+- `video-shorts` custom thumbnail (`scripts/render_thumbnail.py`, `assets/thumbnail.html`).
+- Lucide icons (ISC licence) for the new cards, flows and Shorts, with their approved uses in `icon-map.json`.
+- `config.example.json`: `brand.diagram.paper`, `accentSuccess` and `accentDanger` in the light palette, and `brand.mark` / `brand.markDark` (path to your logo for the paper theme).
+- `video-scout`: an optional demand check with the vidIQ MCP tools (read-only, at most 4 calls per run), used only when the tools are available.
+- `blog-writer` and `video-scriptwriter`: a lessons log read before writing, a 7-day target on every piece handed over, and an archive-and-clean-up rule once an article is published.
+
+### Changed
+- `copy-reviewer` (v4): AI-writing patterns from Humanizer (MIT) added to the generated-text check, counted toward the existing "more than one formula" rule; chatbot residue blocks on its own; a caller's extra checks are strictly pass or fail. Passed the eval set with zero false PASS.
+- `render_cardgrid.py`: text is measured from the installed fonts (with a deliberately wide fallback), so titles and tags no longer overrun; a footer starting with "Source" renders as small fine print.
+- Secrets guard and permission rules also cover OAuth client-secret files and the local YouTube stats folder.
+- `.gitignore`, `scripts/pre-commit` and `scripts/validate.py` treat `analytics/` (local dashboards and saved stats) as private.
+- `docs/HOW_TO_MAKE_A_SHORT.md` and the `video-shorts` skill follow the new thumbnail and spec.
+
 ## [0.2.0] - 2026-11-14
 
 ### Added

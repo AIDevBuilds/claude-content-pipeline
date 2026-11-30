@@ -7,6 +7,18 @@
     "icon": "circle-check",
     "why": "a tick in a circle reads as allowed"
   },
+  "boots alone / starts on its own": {
+    "icon": "power",
+    "why": "a power button: the module starting up on its own"
+  },
+  "changelog / text file in the repo": {
+    "icon": "file-text",
+    "why": "a page with text lines reads as a document such as CHANGELOG.md"
+  },
+  "check mark (passed)": {
+    "icon": "check",
+    "why": "a tick: the check this step must pass"
+  },
   "control (guardrail family)": {
     "icon": "shield-check",
     "why": "an enforced yes/no: the request is allowed or blocked"
@@ -14,6 +26,10 @@
   "cross-module read / coupled to another module's data": {
     "icon": "link",
     "why": "a view on another module's tables ties you to its columns; provisional, swap if a better fit turns up"
+  },
+  "database (shared backend)": {
+    "icon": "database",
+    "why": "the database at the bottom of the stack; same icon as data store"
   },
   "database table": {
     "icon": "table",
@@ -26,6 +42,14 @@
   "detector (guardrail family)": {
     "icon": "radar",
     "why": "a scanner: estimates whether something looks like an attack, can miss"
+  },
+  "downtime per year": {
+    "icon": "clock",
+    "why": "a clock: hours of interruption a year"
+  },
+  "drafting": {
+    "icon": "file-pen-line",
+    "why": "a page being written"
   },
   "estimate / probability": {
     "icon": "percent",
@@ -43,6 +67,10 @@
     "icon": "badge-check",
     "why": "a verified mark: the answer is checked against sources"
   },
+  "foreign key across modules": {
+    "icon": "key-round",
+    "why": "a key: a foreign key between tables"
+  },
   "hook (must happen)": {
     "icon": "webhook",
     "why": "a webhook is the event-triggered callback a hook is"
@@ -51,9 +79,25 @@
     "icon": "users",
     "why": "a group of people: the humans whose labels are ground truth"
   },
+  "image rendering": {
+    "icon": "image",
+    "why": "a picture: the image a template produces"
+  },
+  "incoming user request": {
+    "icon": "user",
+    "why": "one person: the user whose request needs the services"
+  },
+  "independent review": {
+    "icon": "list-checks",
+    "why": "a checklist: each item passes or is flagged"
+  },
   "input guardrail": {
     "icon": "log-in",
     "why": "an arrow entering: what the user sends in"
+  },
+  "isolated tests / test suite": {
+    "icon": "test-tube",
+    "why": "a test tube: running the module's own tests"
   },
   "judge validation (human labels)": {
     "icon": "user-check",
@@ -62,6 +106,14 @@
   "mcp (reach)": {
     "icon": "plug",
     "why": "a plug reads as a connection to something outside"
+  },
+  "message broker": {
+    "icon": "radio-tower",
+    "why": "a broadcast tower: the broker fans events out to subscribers"
+  },
+  "message queue": {
+    "icon": "list-end",
+    "why": "a list with an arrow into its end: work waiting in line"
   },
   "module (bounded context in a monolith)": {
     "icon": "package",
@@ -79,6 +131,10 @@
     "icon": "gauge",
     "why": "a dial: budgets, rate limits, timeouts"
   },
+  "outbox relay / publisher": {
+    "icon": "send",
+    "why": "a paper plane: picks up a stored message and sends it on"
+  },
   "output guardrail": {
     "icon": "message-square-text",
     "why": "a reply bubble: what the model says back"
@@ -90,6 +146,10 @@
   "prompt (what i want now)": {
     "icon": "message-circle",
     "why": "a speech bubble reads as a request typed to the model"
+  },
+  "publish / go live": {
+    "icon": "flag",
+    "why": "a flag planted: the piece is out"
   },
   "re-validation / re-check": {
     "icon": "refresh-cw",
@@ -139,6 +199,14 @@
     "icon": "circle-alert",
     "why": "a warning mark: AI's failure modes"
   },
+  "service in a call chain": {
+    "icon": "server",
+    "why": "one hop in a stack of service calls"
+  },
+  "short video": {
+    "icon": "film",
+    "why": "a film strip: a rendered video"
+  },
   "skill (judgment)": {
     "icon": "graduation-cap",
     "why": "a graduation cap reads as learned know-how"
@@ -147,6 +215,18 @@
     "icon": "wrench",
     "why": "a tool being used: the agent acting"
   },
+  "topic research": {
+    "icon": "file-search",
+    "why": "a document with a magnifier: finding and checking sources"
+  },
+  "transaction spanning two modules": {
+    "icon": "arrow-right-left",
+    "why": "two-way arrows: one transaction writing on both sides"
+  },
+  "voiceover": {
+    "icon": "mic",
+    "why": "a microphone: the recorded voice track"
+  },
   "warning / should not happen": {
     "icon": "triangle-alert",
     "why": "a warning triangle flags the refund that shouldn't have gone through"
@@ -154,5 +234,9 @@
   "workflow / state machine": {
     "icon": "workflow",
     "why": "steps connected in an order"
+  },
+  "wrong / missed (mark on a tile)": {
+    "icon": "x",
+    "why": "a plain cross: a verdict that is wrong"
   }
 }

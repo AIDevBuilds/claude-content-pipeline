@@ -39,6 +39,24 @@ files forbid, and demos built from scratch for the video. Before
 handing over the script, list anything close to the line and any technique or code
 that might be novel rather than publicly known, so the creator can clear it.
 
+## Lessons log and success targets (added 22 Nov 2026)
+**Before writing**, read `<output.blogDir>/lessons.md` if it exists and follow every
+lesson that applies. It holds process lessons from earlier work, newest first.
+
+**Every piece handed over gets one target.** End each script, Short and upload package you
+hand over with a line:
+`Target (7 days): <one number on a metric the platform reports>, because <why>`.
+Base it on the measured history (`video-data/shorts-log.md` and the weekly tracker in
+`<output.blogDir>/growth-plan.md`); for a Short the metric is usually "stayed to watch" %; with no history, write `first baseline` instead of a guess. One
+number, not a wish list. The target exists to learn from, so don't inflate it.
+Append a row to `<output.blogDir>/targets.md` (date, piece, platform, metric, target,
+actual at 7 days, met?, lesson); leave actual and met blank. The weekly tracker fills them.
+
+**Write lessons down.** When the author corrects the process, a review or eval reveals
+a failure, or a target misses or beats for a reason you can name, add a dated line to
+`lessons.md`: what happened, and the rule from now on. Two lines at most per lesson,
+no detail from the author's job, no names from private conversations.
+
 ## Output location
 Every file this skill produces goes under the directory named by `output.videoDir`
 in config (`video-data/` by default), not the repo root: `video-data/script.md`,

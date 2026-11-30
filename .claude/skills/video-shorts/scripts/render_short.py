@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a branded vertical Short from a voiceover and a spec.
 
-    .venv/bin/python .claude/skills/video-shorts/scripts/render_short.py video-data/shorts/<slug>.json
+    .venv/bin/python .claude/skills/video-shorts/scripts/render_short.py video-data/shorts/<NN>-<slug>/<slug>.json
 
 Spec (JSON):
     eyebrow       series name shown in the top band, e.g. "What AI Gets Wrong"
@@ -9,7 +9,7 @@ Spec (JSON):
     title_accent  second title line, drawn in the accent colour
     audio         voiceover mp3, path relative to the repo root
     text          the exact text the voiceover speaks
-    out           output mp4, relative to the repo root (default video-data/shorts/<slug>.mp4)
+    out           output mp4, relative to the repo root (default: next to the spec, <slug>.mp4)
     timings       optional: JSON list of {"text","start","end"} word timings from a
                   transcription; without it, timings are estimated from the text
 
@@ -122,6 +122,7 @@ def align(text: str, timed: list[dict]) -> list[dict]:
 def icon_markup(spec: dict) -> dict:
     """Inline the inner SVG of every Lucide icon the diagram uses, so colour is styleable."""
     names = {n["icon"] for n in spec.get("nodes", {}).values()} | {b["icon"] for b in spec.get("badges", [])}
+    names |= {m["icon"] for g in spec.get("grids", []) for m in g.get("marks", [])}
     out = {}
     for n in names:
         f = SKILL / "assets" / "icons" / f"{n}.svg"
@@ -146,9 +147,130 @@ def chunk_by_spec(words: list[dict], chunks: list[str]) -> list[dict]:
     return out
 
 
+SAFE_X = (72, 920)       # YouTube's action rail covers the right edge
+SAFE_Y = (290, 1440)     # top band and the bottom ~20% are covered
+HEADER_BOTTOM = 470      # nothing overlaid may reach up into the two-line header
+CAPTION_TOP = 1250       # notes must end above the captions
+CAPTION_ROW = 1330       # top of the caption row (compact meters end above it)
+MAX_CHUNK_CHARS = 19     # longer caption chunks run past x 920 at caption size
+MAX_HEADER_CHARS = 26    # a longer header line wraps and runs into the diagram
+MAX_NOTE_CHARS = 34      # a longer note wraps onto the captions
+MIN_ARROW = 70           # shorter arrows read as stubs under their arrowheads
+CHIP_LIFT = 84           # a chip's centre sits this far above node.y + dy (measured)
+
+
+def lint(spec: dict) -> list[str]:
+    """Layout rules that reviewers kept catching by eye, checked before rendering.
+
+    Edges are straight lines between card centres, so a diagonal edge lands at an odd
+    angle on a card's corner: every edge must be horizontal or vertical. Cards stay
+    inside the safe zone and never overlap; arrows are long enough to read; chips stay
+    clear of the header and inside x 920; notes sit above the captions; caption chunks
+    are short enough to fit the caption width."""
+    errs = []
+    for st in spec.get("states", []):
+        at, nodes = st["at"], st.get("nodes", {})
+        box = {}
+        for nid, n in nodes.items():
+            h = n.get("h", n["w"] * 1.18)
+            l, r, t, b = n["x"] - n["w"] / 2, n["x"] + n["w"] / 2, n["y"] - h / 2, n["y"] + h / 2
+            box[nid] = (l, r, t, b)
+            if l < SAFE_X[0] or r > SAFE_X[1] or t < SAFE_Y[0] or b > SAFE_Y[1]:
+                errs.append(f"{at}s: card {nid} ({l:.0f}-{r:.0f} x, {t:.0f}-{b:.0f} y) leaves the safe zone")
+        ids = list(box)
+        for i, a in enumerate(ids):
+            for b_ in ids[i + 1:]:
+                A, B = box[a], box[b_]
+                if A[0] < B[1] and B[0] < A[1] and A[2] < B[3] and B[2] < A[3]:
+                    errs.append(f"{at}s: cards {a} and {b_} overlap")
+        for e in st.get("edges", []):
+            a, b_ = e[0], e[1]
+            if a not in nodes or b_ not in nodes:
+                continue
+            A, B = nodes[a], nodes[b_]
+            dx, dy = abs(B["x"] - A["x"]), abs(B["y"] - A["y"])
+            style = e[2] if len(e) > 2 and isinstance(e[2], dict) else {}
+            if style.get("route") == "elbow":
+                if dx - (A["w"] + B["w"]) / 2 < MIN_ARROW:
+                    errs.append(f"{at}s: elbow edge {a}->{b_} needs at least {MIN_ARROW}px between the cards")
+                continue
+            if min(dx, dy) > 40:
+                errs.append(f"{at}s: edge {a}->{b_} is diagonal (dx {dx:.0f}, dy {dy:.0f}); line the cards up, or use route 'elbow' for a fan-out")
+            elif dx >= dy and dx - (A["w"] + B["w"]) / 2 < MIN_ARROW:
+                errs.append(f"{at}s: edge {a}->{b_} arrow is shorter than {MIN_ARROW}px")
+            elif dy > dx and dy - (A.get("h", A["w"] * 1.18) + B.get("h", B["w"] * 1.18)) / 2 < MIN_ARROW:
+                errs.append(f"{at}s: edge {a}->{b_} arrow is shorter than {MIN_ARROW}px")
+
+    def node_at(nid: str, t: float):
+        cur = None
+        for st in spec.get("states", []):
+            if st["at"] <= t and nid in st.get("nodes", {}):
+                cur = st["nodes"][nid]
+            elif st["at"] <= t:
+                cur = None
+        return cur
+
+    for c in spec.get("chips", []):
+        n = node_at(c["node"], c["at"])
+        if not n:
+            continue
+        if c.get("between"):
+            pair = [node_at(x, c["at"]) for x in c["between"]]
+            if all(pair):
+                n = {"x": (pair[0]["x"] + pair[1]["x"]) / 2, "y": (pair[0]["y"] + pair[1]["y"]) / 2}
+        cx, cy = n["x"] + c.get("dx", 0), n["y"] - CHIP_LIFT + c.get("dy", 0)
+        half = 9 * len(c["text"]) + 30
+        if cy - 30 < HEADER_BOTTOM:
+            errs.append(f"chip {c['text']!r} at {c['at']}s reaches up into the header (y ~{cy - 30:.0f})")
+        if cx - half < SAFE_X[0] or cx + half > SAFE_X[1]:
+            errs.append(f"chip {c['text']!r} at {c['at']}s runs outside x {SAFE_X[0]}-{SAFE_X[1]}")
+    for nt in spec.get("notes", []):
+        if nt["y"] > CAPTION_TOP:
+            errs.append(f"note {nt['text']!r} at y {nt['y']} sits on the captions (keep y <= {CAPTION_TOP})")
+    for h in spec.get("headers", []):
+        for part in ("title", "accent"):
+            if len(h.get(part, "")) > MAX_HEADER_CHARS:
+                errs.append(f"header {part} {h[part]!r} at {h['at']}s is {len(h[part])} characters (max {MAX_HEADER_CHARS}); it wraps into the diagram")
+    for st in spec.get("states", []):
+        for nid, n in st.get("nodes", {}).items():
+            sub = n.get("sub", spec.get("nodes", {}).get(nid, {}).get("sub", ""))
+            if sub and len(sub) > n["w"] / 18:
+                errs.append(f"{st['at']}s: card {nid} sub {sub!r} is too long for a {n['w']}px card (max {int(n['w'] / 18)} characters)")
+    for nt in spec.get("notes", []):
+        if len(nt["text"]) > MAX_NOTE_CHARS:
+            errs.append(f"note {nt['text']!r} is {len(nt['text'])} characters (max {MAX_NOTE_CHARS}); it wraps onto the captions")
+    for g in spec.get("grids", []):
+        rows = -(-g["count"] // g["cols"])
+        gw = g["cols"] * g["size"] + (g["cols"] - 1) * g["gap"]
+        gh = rows * g["size"] + (rows - 1) * g["gap"]
+        l, r, t, b = g["x"] - gw / 2, g["x"] + gw / 2, g["y"], g["y"] + gh
+        if l < SAFE_X[0] or r > SAFE_X[1] or t < HEADER_BOTTOM or b > CAPTION_TOP:
+            errs.append(f"grid at {g['at']}s ({l:.0f}-{r:.0f} x, {t:.0f}-{b:.0f} y) leaves x {SAFE_X[0]}-{SAFE_X[1]}, y {HEADER_BOTTOM}-{CAPTION_TOP}")
+    for m in spec.get("meters", []):
+        if "w" in m:
+            cx = m.get("x", (SAFE_X[0] + SAFE_X[1]) / 2)
+            # a compact meter is about 200px tall (value, label, track, caption); the caption row starts at y 1330
+            if cx - m["w"] / 2 < SAFE_X[0] or cx + m["w"] / 2 > SAFE_X[1] or m["y"] + 200 > CAPTION_ROW:
+                errs.append(f"meter {m['label']!r} at {m['at']}s leaves the safe zone (compact meters are about 200px tall, above y {CAPTION_ROW})")
+            if len(m["label"]) * 19 > m["w"] or len(m["caption"]) * 16 > m["w"]:
+                errs.append(f"meter {m['label']!r}: label or caption too long for a {m['w']}px meter")
+    for ch in spec.get("chunks", []):
+        if len(ch) > MAX_CHUNK_CHARS:
+            errs.append(f"caption chunk {ch!r} is {len(ch)} characters (max {MAX_CHUNK_CHARS}); split it")
+    return errs
+
+
 def main() -> None:
-    spec_path = Path(sys.argv[1]).resolve()
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    spec_path = Path(args[0]).resolve()
     spec = json.loads(spec_path.read_text())
+    problems = lint(spec)
+    if problems:
+        print("Layout check failed (fix the spec; --no-lint skips this for old specs):", file=sys.stderr)
+        for p in problems:
+            print("  - " + p, file=sys.stderr)
+        if "--no-lint" not in sys.argv:
+            sys.exit(1)
     config = json.loads((REPO / "config.json").read_text())
     light = config["brand"]["diagram"]["light"]
 
@@ -185,6 +307,7 @@ def main() -> None:
         "meters": spec.get("meters", []),
         "notes": spec.get("notes", []),
         "dividers": spec.get("dividers", []),
+        "grids": spec.get("grids", []),
         "icons": icon_markup(spec),
     }
     work = cache / "props"
@@ -192,7 +315,7 @@ def main() -> None:
     props_path = work / f"{spec_path.stem}.props.json"
     props_path.write_text(json.dumps(props, indent=1))
 
-    out = REPO / spec.get("out", f"video-data/shorts/{spec_path.stem}.mp4")
+    out = REPO / spec["out"] if "out" in spec else spec_path.with_suffix(".mp4")  # next to the spec, in the Short's own folder
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["npx", "remotion", "render", "src/index.ts", "Short", str(out),
            f"--props={props_path}", f"--public-dir={public}", "--codec=h264", "--log=error"]
