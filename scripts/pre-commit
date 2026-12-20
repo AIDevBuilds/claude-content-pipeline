@@ -15,7 +15,9 @@ What it refuses, all read from the STAGED version of each file:
   2. Personal terms in staged text: values from your config.json (author name,
      role, bio, tagline, channel URLs and handles, newsletter name) plus any line
      in private/public-denylist.txt. The brand name is allowed; it is public.
-  3. A failing scripts/validate.py.
+  3. A staged agent file without a full model ID or a fresh eval result
+     (scripts/agent_checks.py, guards G13 and G14).
+  4. A failing scripts/validate.py.
 
 Bypass on purpose only: git commit --no-verify
 Standard library only, so it runs with any python3.
@@ -116,6 +118,13 @@ def main() -> int:
         if email and pat.search(email):
             problems.append(f"commit author email <{email}> contains personal term '{term}'"
                             " (use a noreply address: git config user.email ...)")
+
+    agents = REPO / "scripts" / "agent_checks.py"
+    if agents.is_file():
+        run = subprocess.run([sys.executable, str(agents), "staged"], capture_output=True, text=True, cwd=REPO)
+        if run.stderr:
+            print(run.stderr.rstrip(), file=sys.stderr)
+        problems += [l for l in run.stdout.splitlines() if l.strip()]
 
     validator = REPO / "scripts" / "validate.py"
     if validator.is_file():

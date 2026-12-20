@@ -23,9 +23,7 @@ OWNER="$(gh api user --jq .login)"
 ok "authenticated as $OWNER"
 
 python3 scripts/validate.py >/dev/null || { echo "validate.py failed, fix before publishing"; exit 1; }
-python3 .claude/hooks/test_guard_secrets.py >/dev/null || { echo "guard tests failed"; exit 1; }
-python3 .claude/hooks/test_guard_plugin_cache.py >/dev/null || { echo "plugin guard tests failed"; exit 1; }
-python3 .claude/hooks/test_stop_switch.py >/dev/null || { echo "STOP switch tests failed"; exit 1; }
+for t in .claude/hooks/test_*.py; do python3 "$t" >/dev/null || { echo "$t failed"; exit 1; }; done
 ok "local checks pass"
 
 # Refuse to publish if anything secret would be committed.

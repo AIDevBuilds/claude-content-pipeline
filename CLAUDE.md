@@ -60,8 +60,13 @@ writing it well at the wrong level.
   hooks/            guard_secrets.py — blocks shell commands that name credential files;
                     guard_plugin_cache.py — blocks edits to installed plugin copies
                     stop_switch.py — halts agents while private/team/STOP exists (/stop, /go)
-  settings.json     committed: permission rules + the hook
-docs/               workflow guides (blog, video, Shorts, models)
+                    owner_map.py — one writer per file for subagents (map: private/team/owners.json)
+                    git_safety.py — agents only read git; nobody skips hooks or force-pushes main
+                    no_delete.py — no hard deletes outside scratch; scripts/trash.py moves to private/trash/
+                    log_run.py — one start and one finish line per agent run (private/team/runs.jsonl)
+  settings.json     committed: permission rules + the guard hooks (docs/TEAM_GUARDS.md lists them)
+docs/               workflow guides (blog, video, Shorts, models); TEAM_GUARDS.md (every team rule
+                    and what enforces it)
 evals/              eval cases for the copy-reviewer judge
 config.json         local identity and brand values (gitignored)
 config.example.json committed template
@@ -70,6 +75,9 @@ video-data/         generated scripts, SEO, thumbnails, Shorts; .cache/ = scratc
 private/            your rule files, analytics, notes (gitignored)
 scripts/            validate.py (CI checks), setup-github.sh, publish-skills.py (copies shared
                     skills to the plugin marketplace; dry run by default)
+                    trash.py (moves files to private/trash/<date>/; nothing is hard-deleted)
+                    team_log.py (run log lines and per-piece decisions.tsv rows)
+                    checks.py (content-limit scan before review), agent_checks.py (pre-commit)
 .claude-plugin/     plugin.json, so a marketplace can list this repo as the content-pipeline plugin
 .venv/              one shared venv for every skill
 ```

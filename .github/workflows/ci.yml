@@ -32,14 +32,8 @@ jobs:
         run: python3 scripts/validate.py
 
       # The credential guard is a security control, so it gets real tests.
-      - name: Test the secret-access guard hook
-        run: python3 .claude/hooks/test_guard_secrets.py
-
-      - name: Test the plugin-copy guard hook
-        run: python3 .claude/hooks/test_guard_plugin_cache.py
-
-      - name: Test the STOP switch hook
-        run: python3 .claude/hooks/test_stop_switch.py
+      - name: Test every guard hook
+        run: for t in .claude/hooks/test_*.py; do echo "== $t"; python3 "$t" || exit 1; done
 
   secrets:
     name: Scan for committed secrets

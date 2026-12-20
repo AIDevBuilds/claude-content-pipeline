@@ -28,6 +28,9 @@ In Claude Code, say: **"run the copy-reviewer evals in evals/copy-reviewer"**. F
 case, Claude spawns a fresh `copy-reviewer` agent with the text, platform and context
 (never the expected verdict), records the verdict and finding categories, and writes
 `results/<date>.md`.
+The results file starts with `agent-file-sha256: <hash>` (from
+`python3 scripts/agent_checks.py hash .claude/agents/copy-reviewer.md`): pre-commit only
+accepts a changed agent file that has a results file for its exact hash.
 
 ## Reading the result
 
