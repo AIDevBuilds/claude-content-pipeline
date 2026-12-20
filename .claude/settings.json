@@ -70,6 +70,12 @@
             "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/git_safety.py\" ] && exec python3 \"$d/.claude/hooks/git_safety.py\"; done; exit 0'",
             "timeout": 10,
             "statusMessage": "Checking git safety"
+          },
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/no_delete.py\" ] && exec python3 \"$d/.claude/hooks/no_delete.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Checking for hard deletes"
           }
         ]
       },

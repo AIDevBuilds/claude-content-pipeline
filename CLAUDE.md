@@ -62,6 +62,7 @@ writing it well at the wrong level.
                     stop_switch.py — halts agents while private/team/STOP exists (/stop, /go)
                     owner_map.py — one writer per file for subagents (map: private/team/owners.json)
                     git_safety.py — agents only read git; nobody skips hooks or force-pushes main
+                    no_delete.py — no hard deletes outside scratch; scripts/trash.py moves to private/trash/
   settings.json     committed: permission rules + the hook
 docs/               workflow guides (blog, video, Shorts, models)
 evals/              eval cases for the copy-reviewer judge
@@ -72,6 +73,7 @@ video-data/         generated scripts, SEO, thumbnails, Shorts; .cache/ = scratc
 private/            your rule files, analytics, notes (gitignored)
 scripts/            validate.py (CI checks), setup-github.sh, publish-skills.py (copies shared
                     skills to the plugin marketplace; dry run by default)
+                    trash.py (moves files to private/trash/<date>/; nothing is hard-deleted)
 .claude-plugin/     plugin.json, so a marketplace can list this repo as the content-pipeline plugin
 .venv/              one shared venv for every skill
 ```
