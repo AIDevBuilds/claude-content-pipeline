@@ -49,6 +49,17 @@
   "hooks": {
     "PreToolUse": [
       {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/stop_switch.py\" ] && exec python3 \"$d/.claude/hooks/stop_switch.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Checking the STOP switch"
+          }
+        ]
+      },
+      {
         "matcher": "Bash",
         "hooks": [
           {

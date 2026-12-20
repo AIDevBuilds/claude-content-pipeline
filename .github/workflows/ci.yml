@@ -38,6 +38,9 @@ jobs:
       - name: Test the plugin-copy guard hook
         run: python3 .claude/hooks/test_guard_plugin_cache.py
 
+      - name: Test the STOP switch hook
+        run: python3 .claude/hooks/test_stop_switch.py
+
   secrets:
     name: Scan for committed secrets
     runs-on: ubuntu-latest

@@ -59,6 +59,7 @@ writing it well at the wrong level.
                     video-shorts (Remotion)
   hooks/            guard_secrets.py — blocks shell commands that name credential files;
                     guard_plugin_cache.py — blocks edits to installed plugin copies
+                    stop_switch.py — halts agents while private/team/STOP exists (/stop, /go)
   settings.json     committed: permission rules + the hook
 docs/               workflow guides (blog, video, Shorts, models)
 evals/              eval cases for the copy-reviewer judge
