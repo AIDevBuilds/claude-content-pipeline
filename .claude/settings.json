@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-
   "permissions": {
     "deny": [
       "Read(./.env)",
@@ -33,7 +32,6 @@
       "Read(~/.config/youtube-stats/**)",
       "Edit(~/.config/youtube-stats/**)"
     ],
-
     "allow": [
       "Read(./config.json)",
       "Read(./config.example.json)",
@@ -45,7 +43,6 @@
       "Bash(.venv/bin/yt-dlp:*)"
     ]
   },
-
   "hooks": {
     "PreToolUse": [
       {
@@ -78,6 +75,17 @@
             "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/guard_plugin_cache.py\" ] && exec python3 \"$d/.claude/hooks/guard_plugin_cache.py\"; done; exit 0'",
             "timeout": 10,
             "statusMessage": "Checking for edits to installed plugin copies"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/owner_map.py\" ] && exec python3 \"$d/.claude/hooks/owner_map.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Checking who owns this file"
           }
         ]
       }

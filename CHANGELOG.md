@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `.claude/hooks/owner_map.py` (G10, one writer per file): refuses a subagent's write to a record file another agent owns, using `private/team/owners.json` (shape in `.claude/hooks/owners.example.json`). Covers the file tools and shell writes. No map, no opinion; the main session is not limited. Shared helpers in `hooklib.py`. CI and `setup-github.sh` now run every `.claude/hooks/test_*.py`.
 - `.claude/team-rules.md`: one shared rules file every agent reads first (stop switch, hard rules, approval gates, one job and one writer per file, readers can't act, git and delete safety, hand-over format), with each rule's enforcer named. Owner-specific additions go in `private/team/rules-local.md`.
 - `.claude/hooks/stop_switch.py` (PreToolUse, every tool): while `private/team/STOP` exists, subagents are refused every tool call and the main session may only read and remove the file. `/stop` and `/go` commands create and remove it. Tests in `test_stop_switch.py`, run by CI and `setup-github.sh`.
 - `.claude-plugin/plugin.json`: the repo can be listed in a plugin marketplace as `content-pipeline` (skills and agents from `.claude/`). It still needs a clone, `./setup.sh` and your own `config.json`.

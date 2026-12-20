@@ -60,6 +60,7 @@ writing it well at the wrong level.
   hooks/            guard_secrets.py — blocks shell commands that name credential files;
                     guard_plugin_cache.py — blocks edits to installed plugin copies
                     stop_switch.py — halts agents while private/team/STOP exists (/stop, /go)
+                    owner_map.py — one writer per file for subagents (map: private/team/owners.json)
   settings.json     committed: permission rules + the hook
 docs/               workflow guides (blog, video, Shorts, models)
 evals/              eval cases for the copy-reviewer judge
