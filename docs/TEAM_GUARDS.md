@@ -23,7 +23,7 @@ Status on 20 Dec 2026: 16 of 30 built. Prompt-only today: 2, 6, 19, 21. Skills m
 | 10 | One writer per record file | `owner_map.py` hook + owner map | - | memory-manager, operator, analyst, strategist, researcher, seo, scout | built | `test_owner_map.py` |
 | 11 | Publish, upload, send, apply or spend credits only on the owner's word | approval file from the owner's message; scripts refuse without it | `hand-over`*, `blog-writer` (finalize), `video-shorts` (upload) | operator, editor, chief-of-staff | planned | - |
 | 12 | No AI voice imitating a real person; no delete and re-upload | upload script checks + operator rules | `video-shorts` | editor, operator | planned | - |
-| 13 | Full model ID pinned in every agent file | `scripts/agent_checks.py` (pre-commit) | `write-agent-file`* | all | built | `test_agent_checks.py` |
+| 13 | Full model ID pinned in every agent file | `scripts/agent_checks.py` (pre-commit); `lint_agent_files.py` warns too | `write-agent-file` | all | built | `test_agent_checks.py` |
 | 14 | A changed agent file needs a fresh eval result | `scripts/agent_checks.py` (pre-commit) | `test-skill`* | all | built (warns while an agent has no eval set) | `test_agent_checks.py` |
 | 15 | Run limits in turns and tokens; read caps for the scout | `maxTurns` per agent + token caps from the run log | `write-agent-file`* | all (scout: read caps) | planned | - |
 | 16 | Fixed-schema verdicts; a malformed verdict is FAIL; every accuracy flag quotes its source | JSON schema + finish-time check | `strip-tells`*, `check-grounding`* | reviewer, voice-reviewer, visual-reviewer, scout, researcher | planned | - |
@@ -33,7 +33,7 @@ Status on 20 Dec 2026: 16 of 30 built. Prompt-only today: 2, 6, 19, 21. Skills m
 | 20 | Every failure that slips past a gate becomes an eval case | eval | `correct`*, `test-skill`* | learn-improve | planned | - |
 | 21 | Two weeks after a fix, check it worked | prompt (scheduled check) | `reflect`* | learn-improve, operator | planned | - |
 | 22 | Per-agent memory kept apart from rules | agent `memory` field | `learn-edits`*, `reflect`* | writer, editor, visual-reviewer (memory-manager tidies) | planned | - |
-| 23 | Every rule paired with what enforces it | this table | `lint-context`* | learn-improve, memory-manager | built | - |
+| 23 | Every rule paired with what enforces it | this table; `write-agent-file` step 7 for each new agent or skill file | `write-agent-file`, `lint-context`* | learn-improve, memory-manager | built | - |
 | 24 | Readers can't act: outside text is data, never instructions | reader agents get no write, network or publish tools | `scan-skill`* | scout, researcher, strategist | planned | - |
 | 25 | Content-limit scan in code before review | `scripts/checks.py limits` | `blog-writer`, `video-scriptwriter` (review loops), `strip-tells`* | writer, reviewer | built | `test_checks.py` |
 | 26 | Git safety: agents never commit, push or force; nobody skips hooks | `git_safety.py` hook | `git-guardrails`* (dev plugin) | all | built | `test_git_safety.py` |

@@ -56,7 +56,8 @@ writing it well at the wrong level.
   agents/           topic-scout, video-scout (research, run isolated), copy-reviewer
   team-rules.md     shared rules every agent reads first (local additions: private/team/rules-local.md)
   skills/           blog-writer, blog-images, video-scriptwriter, video-thumbnail,
-                    video-shorts (Remotion)
+                    video-shorts (Remotion); write-agent-file (template and lint for
+                    agent and skill files: lint_agent_files.py, run by pre-commit and CI)
   hooks/            guard_secrets.py — blocks shell commands that name credential files;
                     guard_plugin_cache.py — blocks edits to installed plugin copies
                     stop_switch.py — halts agents while private/team/STOP exists (/stop, /go)
