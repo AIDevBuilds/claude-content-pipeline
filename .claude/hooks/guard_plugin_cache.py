@@ -26,12 +26,26 @@ FILE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 # directory is spelled ($HOME, ~, or an absolute home path) and whatever CLAUDE_CONFIG_DIR says.
 PLUGIN_COPY = re.compile(r"\.claude/plugins/(cache|marketplaces)(/|\b)")
 
-# Shell commands that change files. Matched as whole words so `catalog` is not `cat`.
-WRITERS = re.compile(
-    r"(^|[\s;&|(`])(sed\s+(-[a-zA-Z]*i|--in-place)|perl\s+-[a-zA-Z]*i|tee|cp|mv|rm|rmdir|"
-    r"touch|truncate|ln|install|rsync|chmod|chown|patch|git\s+(apply|checkout|restore))\b"
-    r"|>>?|\bopen\([^)]*['\"][wa]"
+# A command segment (split on newlines, ;, &&, ||, |) that starts with a file-changing
+# command. Only segments that also name a plugin copy count, so text that merely mentions
+# the path (a PR body, a commit message) next to an unrelated redirect is not blocked.
+SEGMENTS = re.compile(r"\n|;|&&|\|\||\|")
+WRITER_START = re.compile(
+    r"^\s*(sudo\s+)?(\w+=\S*\s+)*(sed\s+(-[a-zA-Z]*i|--in-place)|perl\s+-[a-zA-Z]*i|tee|cp|mv|rm|"
+    r"rmdir|touch|truncate|ln|install|rsync|chmod|chown|patch|git\s+(apply|checkout|restore))\b"
 )
+# A redirect straight into a plugin copy, or an interpreter opening one for writing.
+REDIRECT_INTO = re.compile(r">>?\s*['\"]?[^\s'\"]*\.claude/plugins/(cache|marketplaces)")
+OPEN_FOR_WRITE = re.compile(
+    r"open\(\s*['\"][^'\"]*\.claude/plugins/(cache|marketplaces)[^'\"]*['\"]\s*,\s*['\"][wax]"
+)
+
+
+def bash_writes_copy(cmd: str) -> bool:
+    cmd = cmd.replace("\\", "/")
+    if REDIRECT_INTO.search(cmd) or OPEN_FOR_WRITE.search(cmd):
+        return True
+    return any(PLUGIN_COPY.search(seg) and WRITER_START.search(seg) for seg in SEGMENTS.split(cmd))
 
 SOURCES = (
     "Edit the plugin's source instead and reinstall or update it: for the aidevbuilds "
@@ -72,7 +86,7 @@ def decide(payload: dict) -> str | None:
         return None
     if tool == "Bash":
         cmd = tin.get("command", "")
-        if PLUGIN_COPY.search(cmd.replace("\\", "/")) and WRITERS.search(cmd):
+        if bash_writes_copy(cmd):
             return f"This command writes into an installed plugin copy under .claude/plugins/; changes there are lost on the next update. {SOURCES}"
     return None
 

@@ -22,6 +22,8 @@ MUST_BLOCK = [
     tool("Bash", command=f"sed -i '' 's/a/b/' {CACHE}"),
     tool("Bash", command=f"echo hi >> {CACHE}"),
     tool("Bash", command=f"cp fixed.md {CACHE}"),
+    tool("Bash", command=f"cd /tmp && mv x.md {CACHE}"),
+    tool("Bash", command=f"echo x | tee {CACHE}"),
     tool("Bash", command="rm -rf ~/.claude/plugins/cache/aidevbuilds"),
     tool("Bash", command=f"python3 -c \"open('{CACHE}','w').write('x')\""),
 ]
@@ -35,6 +37,9 @@ MUST_PASS = [
     tool("Bash", command="ls ~/.claude/plugins/cache/aidevbuilds/dev"),
     tool("Bash", command=f"diff {CACHE} ~/code/skills/plugins/dev/skills/create-pr/SKILL.md"),
     tool("Bash", command="cp a.md b.md"),
+    tool("Bash", command="gh pr create --body 'refuses edits on ~/.claude/plugins/cache' 2>&1 | grep -v x"),
+    tool("Bash", command="git commit -m 'guard for .claude/plugins/marketplaces' > /dev/null"),
+    tool("Bash", command=f"cat {CACHE} > /tmp/copy.md"),
 ]
 
 
