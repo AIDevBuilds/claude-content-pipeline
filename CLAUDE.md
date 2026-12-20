@@ -54,6 +54,7 @@ writing it well at the wrong level.
 ```
 .claude/
   agents/           topic-scout, video-scout (research, run isolated), copy-reviewer
+  team-rules.md     shared rules every agent reads first (local additions: private/team/rules-local.md)
   skills/           blog-writer, blog-images, video-scriptwriter, video-thumbnail,
                     video-shorts (Remotion)
   hooks/            guard_secrets.py — blocks shell commands that name credential files;
