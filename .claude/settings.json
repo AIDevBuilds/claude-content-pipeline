@@ -58,6 +58,17 @@
             "statusMessage": "Checking for credential access"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/guard_plugin_cache.py\" ] && exec python3 \"$d/.claude/hooks/guard_plugin_cache.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Checking for edits to installed plugin copies"
+          }
+        ]
       }
     ]
   }

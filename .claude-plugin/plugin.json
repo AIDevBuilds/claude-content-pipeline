@@ -1,0 +1,24 @@
+{
+  "name": "content-pipeline",
+  "version": "0.4.0",
+  "description": "A content pipeline for a technical blog and YouTube channel: research scouts, a blog writer with an independent review loop, diagram and thumbnail renderers, a video scriptwriter and a Shorts renderer. Needs a clone, ./setup.sh and your own config.json.",
+  "author": {
+    "name": "AIDevBuilds"
+  },
+  "repository": "https://github.com/AIDevBuilds/claude-content-pipeline",
+  "license": "MIT",
+  "keywords": [
+    "blog",
+    "youtube",
+    "content",
+    "writing",
+    "diagrams",
+    "remotion"
+  ],
+  "skills": "./.claude/skills/",
+  "agents": [
+    "./.claude/agents/copy-reviewer.md",
+    "./.claude/agents/topic-scout.md",
+    "./.claude/agents/video-scout.md"
+  ]
+}
