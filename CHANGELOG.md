@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `.claude-plugin/plugin.json`: the repo can be listed in a plugin marketplace as `content-pipeline` (skills and agents from `.claude/`). It still needs a clone, `./setup.sh` and your own `config.json`.
+- `scripts/publish-skills.py` and `scripts/publish-skills.json`: one-way copy of shared skills to the plugin marketplace repo. Stamps each `SKILL.md` with its source, writes a hash manifest, and opens a pull request there. Dry run by default; `--check` lets the marketplace's CI reject hand-edits to the copies.
+- `.claude/hooks/guard_plugin_cache.py` (PreToolUse): refuses edits to installed plugin copies under `~/.claude/plugins/`, which are lost on the next update, and points to the source repo. Tests in `test_guard_plugin_cache.py`, run by CI and `setup-github.sh`.
+
 ## [0.3.1] - 2026-11-30
 
 ### Added

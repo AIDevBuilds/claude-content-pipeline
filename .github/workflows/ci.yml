@@ -35,6 +35,9 @@ jobs:
       - name: Test the secret-access guard hook
         run: python3 .claude/hooks/test_guard_secrets.py
 
+      - name: Test the plugin-copy guard hook
+        run: python3 .claude/hooks/test_guard_plugin_cache.py
+
   secrets:
     name: Scan for committed secrets
     runs-on: ubuntu-latest

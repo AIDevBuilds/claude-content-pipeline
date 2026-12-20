@@ -56,7 +56,8 @@ writing it well at the wrong level.
   agents/           topic-scout, video-scout (research, run isolated), copy-reviewer
   skills/           blog-writer, blog-images, video-scriptwriter, video-thumbnail,
                     video-shorts (Remotion)
-  hooks/            guard_secrets.py — blocks shell commands that name credential files
+  hooks/            guard_secrets.py — blocks shell commands that name credential files;
+                    guard_plugin_cache.py — blocks edits to installed plugin copies
   settings.json     committed: permission rules + the hook
 docs/               workflow guides (blog, video, Shorts, models)
 evals/              eval cases for the copy-reviewer judge
@@ -65,7 +66,9 @@ config.example.json committed template
 blog-data/          generated posts and diagrams (gitignored)
 video-data/         generated scripts, SEO, thumbnails, Shorts; .cache/ = scratch (gitignored)
 private/            your rule files, analytics, notes (gitignored)
-scripts/            validate.py (CI checks), setup-github.sh
+scripts/            validate.py (CI checks), setup-github.sh, publish-skills.py (copies shared
+                    skills to the plugin marketplace; dry run by default)
+.claude-plugin/     plugin.json, so a marketplace can list this repo as the content-pipeline plugin
 .venv/              one shared venv for every skill
 ```
 
