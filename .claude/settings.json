@@ -100,6 +100,29 @@
             "statusMessage": "Checking who owns this file"
           }
         ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/log_run.py\" ] && exec python3 \"$d/.claude/hooks/log_run.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Logging the agent start"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/log_run.py\" ] && exec python3 \"$d/.claude/hooks/log_run.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Logging the agent run"
+          }
+        ]
       }
     ]
   }
