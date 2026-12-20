@@ -64,8 +64,9 @@ writing it well at the wrong level.
                     git_safety.py — agents only read git; nobody skips hooks or force-pushes main
                     no_delete.py — no hard deletes outside scratch; scripts/trash.py moves to private/trash/
                     log_run.py — one start and one finish line per agent run (private/team/runs.jsonl)
-  settings.json     committed: permission rules + the hook
-docs/               workflow guides (blog, video, Shorts, models)
+  settings.json     committed: permission rules + the guard hooks (docs/TEAM_GUARDS.md lists them)
+docs/               workflow guides (blog, video, Shorts, models); TEAM_GUARDS.md (every team rule
+                    and what enforces it)
 evals/              eval cases for the copy-reviewer judge
 config.json         local identity and brand values (gitignored)
 config.example.json committed template
