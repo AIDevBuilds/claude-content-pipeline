@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- `docs/TEAM_GUARDS.md` (G23): every team guard paired with what enforces it (tool limit, hook, code check, eval or prompt), its status and its test. 16 of 30 built; the prompt-only ones are the list to harden next.
+- `docs/TEAM_GUARDS.md` (G23): every team guard, numbered 1 to 30, with what it does, what enforces it (tool limit, hook, code check, eval or prompt), the skills that use it, the agents that need it, its status and its test. 16 of 30 built; the prompt-only ones are the list to harden next.
 - `scripts/checks.py limits` (G25): scans drafts, scripts, card text and replies against the private terms list (`private/public-denylist.txt`) before review, with file and line for each hit. Case-insensitive; short terms match whole words only.
 - `scripts/agent_checks.py`, run by pre-commit (G13, G14): a staged agent file must name a full model ID (no `opus`/`sonnet` aliases, no `inherit`) and have an eval results file holding its exact `agent-file-sha256`. An agent without an eval set yet gets a warning. The current agents are unchanged and still use aliases: the check applies the next time each file changes.
 - `.claude/hooks/log_run.py` and `scripts/team_log.py` (G17): every agent run adds a start line (agent type, task) and a finish line (agent id, a 200-character summary) to `private/team/runs.jsonl`; no transcript is read. `team_log.py` adds manual run lines (result, tokens, minutes) and decision rows to a piece's `decisions.tsv`, and shows the last runs.

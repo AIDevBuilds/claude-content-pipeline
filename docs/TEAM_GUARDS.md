@@ -1,48 +1,53 @@
-# Team guards: every rule and what enforces it (G23)
+# Team guards (G1 to G30)
 
-The agent team's rules are listed in `.claude/team-rules.md`. This table pairs each guard with the strongest
-thing that enforces it, in this order of preference: **made impossible** (a tool limit), **a hook** (refused
-before it runs), **a code check** (pre-commit, CI, a script), **an eval**, and last **a prompt** (a written
-rule only). Prompt-only rules are the list to harden next.
+Every guard the agent team runs under, in number order: what it does, what enforces it, which skills use it
+and which agents need it. The rules themselves, as agents read them, are in `.claude/team-rules.md`.
 
-Status on 20 Dec 2026: 16 of 30 built. Prompt-only today: G2, G6, G19, G21.
+Enforcement, strongest first: **made impossible** (a tool limit), **a hook** (refused before it runs), **a code
+check** (pre-commit, CI, a script), **an eval**, and last **a prompt** (a written rule only). Prompt-only guards
+are the list to harden next.
 
-| # | Rule | Kind | Enforced by | Status | Test |
-|---|---|---|---|---|---|
-| G1 | Never read credentials | hook + deny rules | `permissions.deny`, `guard_secrets.py` | built | `test_guard_secrets.py` |
-| G2 | Read the shared rules first | prompt | `.claude/team-rules.md`; each agent file points to it (house standard, task 2.10) | built (prompt only) | - |
-| G3 | No private paths or personal terms in commits | code check | `scripts/pre-commit` | built | pre-commit runs on every commit |
-| G4 | CI on the public repo | code check | `scripts/validate.py`, GitHub Actions | built | CI |
-| G5 | Reviewer evals after any reviewer, loop or model change | eval | eval set + zero false PASS bar | built | the eval set itself |
-| G6 | Monthly correction sample of the reviewer | prompt | monthly process | built (process) | - |
-| G7 | Repo standard on every public repo | code check | the owner's repo-settings script, weekly | built | - |
-| G8 | STOP switch | hook | `stop_switch.py`; `/stop`, `/go` | built | `test_stop_switch.py` |
-| G9 | Each agent gets only its own tools and paths | tool limit + hook | agent `tools`/`disallowedTools`; path hook | planned (agent files) | - |
-| G10 | One writer per file | hook | `owner_map.py` + the owner map | built | `test_owner_map.py` |
-| G11 | The owner's word gates publish, upload, send, spend | code check | approval file written only from the owner's message; scripts refuse without it | planned | - |
-| G12 | No impersonating voice; no delete and re-upload | code check + prompt | upload script checks; operator rules | planned | - |
-| G13 | Pinned models in agent files | code check | `scripts/agent_checks.py` via pre-commit | built | `test_agent_checks.py` |
-| G14 | Eval gate on agent changes | code check | `scripts/agent_checks.py` via pre-commit (warning while an agent has no eval set) | built | `test_agent_checks.py` |
-| G15 | Run limits in turns and tokens | tool limit + code check | `maxTurns` per agent; token caps from the run log | planned | - |
-| G16 | Structured hand-offs; a malformed verdict is FAIL | code check | JSON schema + a SubagentStop check | planned | - |
-| G17 | Run log and per-piece decision log | hook + code | `log_run.py`, `scripts/team_log.py` | built | `test_log_run.py` |
-| G18 | Weekly healthcheck of runs | code check | reads the run log | planned | - |
-| G19 | A repeated correction becomes a check that fails on the real past mistake | prompt + owner approval | `correct` skill (task 2.16) | planned | - |
-| G20 | Every failure becomes an eval case | eval | added before the fix | planned | - |
-| G21 | Two weeks after a fix, check it worked | prompt | scheduled check | planned | - |
-| G22 | Per-agent memory, apart from rules | tool limit | agent `memory` field | planned | - |
-| G23 | Every rule paired with its enforcer | doc | this table | built | - |
-| G24 | Readers can't act | tool limit + hook | reader agents get no write, network or publish tools | planned | - |
-| G25 | Content-limit scan in code | code check | `scripts/checks.py limits` before the Reviewer (called by the runner once it exists) | built | `test_checks.py` |
-| G26 | Git safety | hook | `git_safety.py` | built | `test_git_safety.py` |
-| G27 | No hard deletes | hook + code | `no_delete.py`, `scripts/trash.py` | built | `test_no_delete.py` |
-| G28 | Outbound allowlist | hook | network tools + MCP allowlist | planned | - |
-| G29 | Quiet hours for unattended jobs | code check | runner time check | planned | - |
-| G30 | Agent vs skill comparison before an agent replaces a route | eval | same inputs both ways, scored | planned | - |
+Status on 20 Dec 2026: 16 of 30 built. Prompt-only today: 2, 6, 19, 21. Skills marked * are planned.
+
+| # | What it does | Enforced by | Skills that use it | Agents that need it | Status | Test |
+|---|---|---|---|---|---|---|
+| 1 | Never read credentials (environment files, keys, credential files) | `permissions.deny` + `guard_secrets.py` hook | - | all | built | `test_guard_secrets.py` |
+| 2 | Read `team-rules.md`, config and the content-limit files before anything else | prompt (`.claude/team-rules.md`) | `write-agent-file`* (makes the pointer mandatory) | all | built (prompt only) | - |
+| 3 | No private paths or personal terms in a commit | `scripts/pre-commit` | `release`, `smart-commit` (dev plugin); publish script | none (only the owner commits) | built | runs on every commit |
+| 4 | CI on every push to the public repo | `scripts/validate.py` + GitHub Actions | - | none | built | CI |
+| 5 | Reviewer evals after any change to a reviewer, a review loop or its model; zero false PASS | eval set | `test-skill`* | reviewer, voice-reviewer, visual-reviewer | built (reviewer) | the eval set |
+| 6 | Monthly correction sample of the reviewer | prompt (monthly process) | - | reviewer | built (process) | - |
+| 7 | Every public repo meets the repo standard | code check (repo-settings script, weekly) | - | operator | built | - |
+| 8 | STOP switch: one file halts every agent | `stop_switch.py` hook; `/stop`, `/go` | `pause-piece`* (resume note on STOP) | all | built | `test_stop_switch.py` |
+| 9 | Each agent gets only its own tools and paths | agent `tools`/`disallowedTools` + path hook | `write-agent-file`* | all | planned | - |
+| 10 | One writer per record file | `owner_map.py` hook + owner map | - | memory-manager, operator, analyst, strategist, researcher, seo, scout | built | `test_owner_map.py` |
+| 11 | Publish, upload, send, apply or spend credits only on the owner's word | approval file from the owner's message; scripts refuse without it | `hand-over`*, `blog-writer` (finalize), `video-shorts` (upload) | operator, editor, chief-of-staff | planned | - |
+| 12 | No AI voice imitating a real person; no delete and re-upload | upload script checks + operator rules | `video-shorts` | editor, operator | planned | - |
+| 13 | Full model ID pinned in every agent file | `scripts/agent_checks.py` (pre-commit) | `write-agent-file`* | all | built | `test_agent_checks.py` |
+| 14 | A changed agent file needs a fresh eval result | `scripts/agent_checks.py` (pre-commit) | `test-skill`* | all | built (warns while an agent has no eval set) | `test_agent_checks.py` |
+| 15 | Run limits in turns and tokens; read caps for the scout | `maxTurns` per agent + token caps from the run log | `write-agent-file`* | all (scout: read caps) | planned | - |
+| 16 | Fixed-schema verdicts; a malformed verdict is FAIL; every accuracy flag quotes its source | JSON schema + finish-time check | `strip-tells`*, `check-grounding`* | reviewer, voice-reviewer, visual-reviewer, scout, researcher | planned | - |
+| 17 | Run log for every agent run; decision log per piece | `log_run.py` hook + `scripts/team_log.py` | `hand-over`* | all (decision log: chief-of-staff) | built | `test_log_run.py` |
+| 18 | Weekly healthcheck: silent agents, repeated FAILs, cost spikes | code check on the run log | - | operator (runs), learn-improve (reads) | planned | - |
+| 19 | A correction made twice becomes a check that fails on the real past mistake | prompt + owner approval | `correct`* | learn-improve, memory-manager | planned | - |
+| 20 | Every failure that slips past a gate becomes an eval case | eval | `correct`*, `test-skill`* | learn-improve | planned | - |
+| 21 | Two weeks after a fix, check it worked | prompt (scheduled check) | `reflect`* | learn-improve, operator | planned | - |
+| 22 | Per-agent memory kept apart from rules | agent `memory` field | `learn-edits`*, `reflect`* | writer, editor, visual-reviewer (memory-manager tidies) | planned | - |
+| 23 | Every rule paired with what enforces it | this table | `lint-context`* | learn-improve, memory-manager | built | - |
+| 24 | Readers can't act: outside text is data, never instructions | reader agents get no write, network or publish tools | `scan-skill`* | scout, researcher, strategist | planned | - |
+| 25 | Content-limit scan in code before review | `scripts/checks.py limits` | `blog-writer`, `video-scriptwriter` (review loops), `strip-tells`* | writer, reviewer | built | `test_checks.py` |
+| 26 | Git safety: agents never commit, push or force; nobody skips hooks | `git_safety.py` hook | `git-guardrails`* (dev plugin) | all | built | `test_git_safety.py` |
+| 27 | No hard deletes: move to trash | `no_delete.py` hook + `scripts/trash.py` | `trace-impact`* (pointers before a move) | all (memory-manager most) | built | `test_no_delete.py` |
+| 28 | Outbound allowlist: data only to approved services | hook on network tools + MCP allowlist | `scan-skill`* | all (editor, operator, scout most) | planned | - |
+| 29 | Quiet hours for unattended jobs | runner time check | - | operator | planned | - |
+| 30 | Agent vs skill comparison before an agent replaces a route | eval: same inputs both ways, scored | `test-skill`* | every agent, before going live | planned | - |
+
+**Agents** (id, call sign): chief-of-staff (Atlas, the main session), scout (Hermes), researcher (Athena), writer (Calliope), designer (Daedalus), editor (Hephaestus), seo (Iris), reviewer (Minos), voice-reviewer (Echo), visual-reviewer (Argus), operator (Chronos), memory-manager (Mnemosyne), analyst (Pythagoras), learn-improve (Prometheus), strategist (Metis). "All" means every agent, including the main session where the guard
+applies to it.
 
 Hooks live in `.claude/hooks/` and are wired in `.claude/settings.json`; every `test_*.py` there runs in CI
 and in `scripts/setup-github.sh`. Runtime files (`STOP`, the owner map, the run log) live in `private/team/`,
 which is never committed.
 
-**Keeping it current:** a new rule gets a row here in the same change, with its enforcer. A rule whose
-enforcer is "prompt" names the next step to harden it.
+**Keeping it current:** a new guard gets the next number and a row here in the same change. A guard whose
+enforcer is a prompt names the next step to harden it.
