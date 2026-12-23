@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -41,6 +42,8 @@ class RunnerTest(unittest.TestCase):
         (skill / "SKILL.md").write_text(SKILL)
         (skill / "tests/rushed.md").write_text(BEHAVIOUR)
         (skill / "tests/pick-me.md").write_text(TRIGGER)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        (self.root / ".gitignore").write_text("private/\n")
         (self.root / ".claude/skills/draft-post").mkdir(parents=True)
         (self.root / ".claude/skills/draft-post/SKILL.md").write_text(OTHER)
 
@@ -130,6 +133,23 @@ class RunnerTest(unittest.TestCase):
         self.run_cli("new", "tidy-notes", "secret-case", "--private", "--kind", "trigger")
         self.assertIn("kind: trigger",
                       (self.root / "private/evals/tidy-notes/scenarios/secret-case.md").read_text())
+
+    def test_private_refused_when_not_ignored(self):
+        (self.root / ".gitignore").write_text("")
+        with self.assertRaises(SystemExit):
+            self.run_cli("new", "tidy-notes", "secret-two", "--private")
+        self.assertFalse((self.root / "private").exists())
+
+    def test_skills_in_another_folder(self):
+        other = self.root / "plugins/kit/skills/tidy-notes"
+        (other / "tests").mkdir(parents=True)
+        (other / "SKILL.md").write_text(SKILL)
+        (other / "tests/rushed.md").write_text(BEHAVIOUR)
+        suite = rst.Suite(self.root, "tidy-notes", skills_dir="plugins/kit/skills/")
+        self.assertEqual(list(suite.scenarios()), ["rushed"])
+        for mode in ("baseline", "with"):
+            self.assertIn("plugins/kit/skills/tidy-notes/", rst.build_prompt(suite, "rushed", mode, None))
+        self.assertNotIn("draft-post", rst.skill_list(self.root, "plugins/kit/skills"))
 
     def test_report_write_and_results_override(self):
         custom = self.root / "private/out"

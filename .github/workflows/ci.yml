@@ -40,7 +40,7 @@ jobs:
 
       # Errors fail; size and style findings on existing files are warnings.
       - name: Lint agent and skill files
-        run: python3 .claude/skills/write-agent-file/scripts/lint_agent_files.py
+        run: python3 .claude/skills/agent-forge/scripts/lint_agent_files.py
 
   secrets:
     name: Scan for committed secrets

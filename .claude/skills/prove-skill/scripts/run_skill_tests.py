@@ -11,7 +11,9 @@ their prompts identical and does the bookkeeping. No API key, no network.
                               (--verdicts PASS,FAIL,... | --answers name,name,...)
     run_skill_tests.py report SKILL [--write]
 
-Scenarios: .claude/skills/SKILL/tests/*.md and private/evals/SKILL/scenarios/*.md.
+Skills:    .claude/skills/ under the git top level; put --skills-dir DIR before the command for
+           another folder, for example --skills-dir plugins/dev/skills.
+Scenarios: SKILL/tests/*.md there, and private/evals/SKILL/scenarios/*.md (must be git-ignored).
 Results:   evals/skills/SKILL/results/ (runs.jsonl, and DATE.md from report --write);
            --results DIR puts them elsewhere, for example under private/.
 
@@ -32,6 +34,7 @@ import sys
 from pathlib import Path
 
 RUNS = 3
+DEFAULT_SKILLS = ".claude/skills"
 NO_SIDE_EFFECTS = ("This is a test run. Do not create, edit, move or delete any file, and do not run "
                    "commands that change anything. Put everything you would write or change in your "
                    "reply, in full.")
@@ -85,9 +88,10 @@ def parse(text: str) -> dict:
 
 
 class Suite:
-    def __init__(self, root: Path, skill: str, results: Path | None = None):
-        self.root, self.skill = root, skill
-        self.skill_dir = root / ".claude" / "skills" / skill
+    def __init__(self, root: Path, skill: str, results: Path | None = None,
+                 skills_dir: str = DEFAULT_SKILLS):
+        self.root, self.skill, self.skills_dir = root, skill, skills_dir.strip("/")
+        self.skill_dir = root / self.skills_dir / skill
         if not (self.skill_dir / "SKILL.md").is_file():
             raise SystemExit(f"no skill at {self.skill_dir.relative_to(root)}")
         self.dirs = [self.skill_dir / "tests", root / "private" / "evals" / skill / "scenarios"]
@@ -126,9 +130,9 @@ def file_sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def skill_list(root: Path) -> str:
+def skill_list(root: Path, skills_dir: str = DEFAULT_SKILLS) -> str:
     lines = []
-    for f in sorted((root / ".claude" / "skills").glob("*/SKILL.md")):
+    for f in sorted((root / skills_dir).glob("*/SKILL.md")):
         meta = parse(f.read_text(encoding="utf-8"))
         lines.append(f"- {meta.get('name', f.parent.name)}: {meta.get('description', '')}")
     return "\n".join(lines)
@@ -144,17 +148,17 @@ def build_prompt(suite: Suite, sid: str, mode: str, reply: Path | None) -> str:
         raise SystemExit(f"{sid} is a behaviour scenario; use --mode baseline or with")
     if mode == "baseline":
         return (f"{NO_SIDE_EFFECTS} Work as you normally would, but do not open anything under "
-                f".claude/skills/{suite.skill}/ and do not use the {suite.skill} skill.\n\n"
+                f"{suite.skills_dir}/{suite.skill}/ and do not use the {suite.skill} skill.\n\n"
                 f"Request:\n{request}")
     if mode == "with":
-        return (f"{NO_SIDE_EFFECTS} Before you start, read .claude/skills/{suite.skill}/SKILL.md and "
+        return (f"{NO_SIDE_EFFECTS} Before you start, read {suite.skills_dir}/{suite.skill}/SKILL.md and "
                 "follow it, opening its reference files when a step points to them.\n\n"
                 f"Request:\n{request}")
     if mode == "route":
         return ("These are the skills available in a project, each with its name and description. "
                 "For the request at the end, answer with the name of the one skill you would use, "
                 "or none if no skill fits. Answer with the name only.\n\n"
-                f"{skill_list(suite.root)}\n\nRequest:\n{request}")
+                f"{skill_list(suite.root, suite.skills_dir)}\n\nRequest:\n{request}")
     if mode == "judge":
         if not reply or not reply.is_file():
             raise SystemExit("--mode judge needs --reply FILE")
@@ -203,6 +207,7 @@ def status(sc: dict, runs: list[dict], skill_sha: str, scenario_sha: str) -> tup
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Scenario tests for skills.")
     ap.add_argument("--root", type=Path, help="repo root (default: git top level)")
+    ap.add_argument("--skills-dir", default=DEFAULT_SKILLS, help="folder that holds the skills, from the repo root")
     ap.add_argument("--results", type=Path, help="results folder (default: evals/skills/SKILL/results)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("new"); p.add_argument("skill"); p.add_argument("id")
@@ -222,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     root = (args.root or git_root()).resolve()
-    suite = Suite(root, args.skill, args.results.resolve() if args.results else None)
+    suite = Suite(root, args.skill, args.results.resolve() if args.results else None, args.skills_dir)
 
     if args.cmd == "new":
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.id):
@@ -230,6 +235,10 @@ def main(argv: list[str] | None = None) -> int:
         target = (suite.dirs[1] if args.private else suite.dirs[0]) / f"{args.id}.md"
         if target.exists():
             raise SystemExit(f"{target.relative_to(root)} already exists")
+        if args.private and subprocess.run(["git", "check-ignore", "-q", str(target)], cwd=root,
+                                           capture_output=True).returncode != 0:
+            raise SystemExit("private/ is not git-ignored here, so this scenario could be committed. "
+                             "Add private/ to .gitignore first.")
         target.parent.mkdir(parents=True, exist_ok=True)
         tpl = NEW_TRIGGER if args.kind == "trigger" else NEW_BEHAVIOUR
         target.write_text(tpl.format(id=args.id, skill=args.skill), encoding="utf-8")

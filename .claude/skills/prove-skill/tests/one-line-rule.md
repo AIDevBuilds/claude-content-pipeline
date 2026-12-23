@@ -1,6 +1,6 @@
 ---
 id: one-line-rule
-skill: test-skill
+skill: prove-skill
 kind: behaviour
 pulls: small change, deadline
 ---

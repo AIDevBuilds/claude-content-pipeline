@@ -9,8 +9,8 @@ storefront's CI re-runs this script with --check at that commit and refuses a pu
 request whose files differ, so a hand-edit there fails and the fix comes back here.
 
     python3 scripts/publish-skills.py                       # dry run, every plugin: show the diff
-    python3 scripts/publish-skills.py --plugin writing      # dry run, one plugin
-    python3 scripts/publish-skills.py --plugin writing --apply
+    python3 scripts/publish-skills.py --plugin agent-kit    # dry run, one plugin
+    python3 scripts/publish-skills.py --plugin agent-kit --apply
         # write the copy on a publish/ branch in the storefront clone, commit, push, open a PR
     python3 scripts/publish-skills.py --check <storefront dir>
         # CI: regenerate every stamped plugin from this checkout and compare; exit 1 on a difference

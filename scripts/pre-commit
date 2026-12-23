@@ -157,7 +157,7 @@ def main() -> int:
             print(run.stderr.rstrip(), file=sys.stderr)
         problems += [l for l in run.stdout.splitlines() if l.strip()]
 
-    lint = REPO / ".claude" / "skills" / "write-agent-file" / "scripts" / "lint_agent_files.py"
+    lint = REPO / ".claude" / "skills" / "agent-forge" / "scripts" / "lint_agent_files.py"
     if lint.is_file():
         problems += lint_staged(lint)
 

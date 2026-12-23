@@ -25,8 +25,8 @@ body. Write the description for that choice.
 | Reviews things. | Use before anything is published: reads the text cold and returns PASS or a numbered list of changes. Never edits. |
 
 ## The name
-Lowercase letters, digits and hyphens, at most 64 characters, verb first (`write-agent-file`,
-`test-skill`, `scan-skill`). No "claude" or "anthropic" in it. A skill's name matches its
+Lowercase letters, digits and hyphens, at most 64 characters, verb first (`prove-skill`,
+`scan-skill`). No "claude" or "anthropic" in it. A skill's name matches its
 folder; an agent's name matches its file name.
 
 ## Pointers in always-loaded files

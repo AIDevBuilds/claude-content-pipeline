@@ -3,15 +3,13 @@
   "storefrontRepo": "AIDevBuilds/skills",
   "storefrontPath": "../skills",
   "plugins": {
-    "writing": {
-      "version": "0.0.0",
-      "description": "Checks for technical writing: AI tells, grounding and altitude, finding the expert term, interviewing you for your angle.",
-      "skills": []
-    },
     "agent-kit": {
-      "version": "0.0.0",
-      "description": "Tools for building and testing your own agents and skills: a house standard, skill tests, a security scan, impact tracing, corrections and lessons.",
-      "skills": []
+      "version": "0.1.0",
+      "description": "Write and test your own Claude Code agents and skills: a house template with a lint for size, links, names and pinned models, and scenarios that show whether a skill changes what Claude does.",
+      "skills": [
+        "agent-forge",
+        "prove-skill"
+      ]
     }
   }
 }

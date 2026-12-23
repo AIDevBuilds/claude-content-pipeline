@@ -3,8 +3,8 @@
 
     python3 lint_agent_files.py [--strict] [--staged] [--root DIR] [FILE ...]
 
-With no FILE it checks every `.claude/agents/*.md`, `.claude/skills/*/SKILL.md` and
-`.claude/skills/*/references/*.md` under the root (the git top level, or the current folder).
+With no FILE it checks `agents/*.md`, `skills/*/SKILL.md` and `skills/*/references/*.md` in
+`.claude/`, in each `plugins/*/` and at the root (the git top level, or the current folder).
 `--staged` reads each FILE from the git index instead of the working tree (pre-commit).
 
 Findings print as `path:line: ERROR|WARN code message`. Errors always fail; warnings fail only
@@ -170,7 +170,8 @@ def lint_text(rel: str, text: str, root: Path) -> list[Finding]:
 
 
 def default_files(root: Path) -> list[str]:
-    pats = [".claude/agents/*.md", ".claude/skills/*/SKILL.md", ".claude/skills/*/references/*.md"]
+    pats = [base + p for base in (".claude/", "plugins/*/", "")
+            for p in ("agents/*.md", "skills/*/SKILL.md", "skills/*/references/*.md")]
     return sorted(str(p.relative_to(root)) for pat in pats for p in root.glob(pat))
 
 

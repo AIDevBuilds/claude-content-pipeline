@@ -1,6 +1,6 @@
 ---
 id: route-near-hooks
-skill: test-skill
+skill: prove-skill
 kind: trigger
 expect: none
 ---
