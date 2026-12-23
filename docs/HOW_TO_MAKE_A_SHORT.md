@@ -43,7 +43,7 @@ Claude picks the right skill itself. If you want to be explicit, `/video-scriptw
 | 1 | Read the source, find the single idea and your own angle, write 4 hook options and a script (about 90 to 100 words for 40 s) | `video-scriptwriter` | **Script gate:** an independent reviewer checks the hook rubric and that it isn't a near-copy of the last five Shorts, up to 3 rounds | Pick the hook, approve the script |
 | 2 | Voiceover with ElevenLabs, then a transcript for caption timing | me | **Voice gate:** an independent reviewer compares the take with the script, up to 2 rounds | Listen to the take |
 | 3 | Diagram spec (nodes, arrows, caption chunks) and render | `video-shorts` | **Visual gate:** an independent reviewer looks at frames, up to 3 rounds | Watch the video |
-| 4 | Upload text: title, description with the disclaimer, tags | me | Quick copy review | Paste into YouTube Studio |
+| 4 | Upload text: title, description (no disclaimer: the channel description carries it), tags | me | Quick copy review | Paste into YouTube Studio |
 
 The reviewers are separate agents that read the work cold. Every Short gets its own purpose-built diagram, never a swapped-text template, because YouTube demonetises mass-produced look-alike content.
 
@@ -78,7 +78,7 @@ A worked example: `.claude/skills/video-shorts/examples/example.json`.
 ## 6. Upload checklist (YouTube Studio)
 
 - [ ] Tick **"Altered or synthetic content"** when the voice is ElevenLabs.
-- [ ] Description ends with your `identity.disclaimer` from `config.json` (if set).
+- [ ] Description has no `identity.disclaimer` line (the channel description already carries it).
 - [ ] Add the newsletter link to the description (never promise a schedule).
 - [ ] Credit any source that isn't yours.
 - [ ] Add it to the **Shorts** playlist and to its series playlist.

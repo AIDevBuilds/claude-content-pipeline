@@ -156,6 +156,24 @@ options in different patterns:
    nothing from `neverClaim`, nothing from the author's job.
 7. **One promise across the package.** Title, hero or card-grid title, LinkedIn first
    line, X Post 1 and newsletter subject make the same promise in different words.
+8. **Clear and the benefit is obvious.** A reader outside the niche understands the
+   title on its own, and can say what they gain (a decision they'll make better, a
+   failure they'll avoid). A stake with no visible benefit is half a title. Get the
+   benefit in without tutorial framing ("How to", "explained"): name the outcome and
+   the decision instead.
+9. **Demand, with evidence.** Say why readers want this: earlier posts on the topic
+   and their numbers, or the same question drawing attention elsewhere. If there is
+   no evidence, say so rather than assume.
+10. **Proof in the opening.** Within the first ~150 words, one honest line on why the
+    reader should trust the article: the public sources studied ("I read the published
+    overload designs of A, B and C"), or the author's own measured POC or public-repo
+    build. Never the author's job.
+
+**Cover image amplifies the feeling.** The title carries the value; the cover carries
+the emotion behind it (for engineers usually the dread of a specific failure, or the
+relief of a clean decision). Build it from the `blog-images` templates as a diagram
+that shows that moment (the failing curve, the stuck queue), never stock imagery or an
+image model.
 
 Send the chosen hook and the alternatives to `copy-reviewer` with this rubric, so it
 judges the hook against it rather than in general.
@@ -259,6 +277,11 @@ Before showing the user a finished draft, and again before handing over
    If you disagree with a finding, keep the text and note why.
 4. Repeat until `VERDICT: PASS`, **at most 5 rounds**. If round 5 still says REVISE,
    stop and show the user the remaining findings instead of looping further.
+   **X posts (standalone and drip) use a shorter loop** (author's decision, 2 Dec 2026):
+   round 1 sends the post with the extra checks X1 and X2 from "X posts: hook formula"
+   below. Fix every accuracy, limits, framing and X1/X2 finding. Run a second round only
+   if round 1 flagged accuracy, limits or framing; style-only findings are fixed once
+   and not looped. Never more than 2 rounds for an X post.
 5. `needs-author` findings are never fixed by inventing detail. They become
    `[NEEDS: ...]` markers or a question to the user.
 
@@ -326,7 +349,47 @@ This is the canonical home of the post. Every cross-post below points back to it
 **X** (the account at `channels.x.handle`)
 
 Write ready-to-paste post text, not a description of what to post. Match the account's established voice, drawn from what already performs there:
-- Open with a flat, contrarian claim on its own line. No preamble, no "I wrote about...". Examples of the register: "Your architecture diagram is lying to you." / "It built a gorgeous architecture. Then it quietly sabotaged its own database."
+
+**X posts: hook formula (author's decision, 2 Dec 2026).** On a small account a post is judged by
+whether anyone replies, so every X post has three beats:
+1. **Stake first, in plain words.** What breaks or costs the reader, before any tool name
+   or number. "Your retries can take down the service they protect.", not "PgBouncer
+   transaction mode..." or "Uber cut write amplification 4x...".
+2. **Mechanism in the middle.** The tool, the number and the source go here, as evidence.
+3. **Question or decision last.** End on a question a senior engineer can answer from
+   their own system ("Where do you cap retries, client or gateway?") or on the author's
+   stated choice they can disagree with ("I'd cap at the edge."). Never end on a neutral
+   summary. A stated choice is an opinion; it needs `[NEEDS: ...]` if the author has not
+   given it.
+
+Send these two extra checks to `copy-reviewer` with every X post, word for word:
+- **X1 (pass/fail):** The first line names a consequence the reader would feel in their
+  own system. FAIL if the first words are a tool or product name, or another
+  organisation's number or result.
+- **X2 (pass/fail):** A senior engineer has something to reply with. FAIL if the post ends
+  on a statement that leaves nothing to answer or disagree with.
+
+**Altitude on X.** Keep X at system level: a choice and what it costs. Niche internals
+(a pooler mode, a lock-queue detail, a config flag) go to LinkedIn or an article; on X
+they appear only lifted to the decision they change. Skip a point that many accounts
+have posted in the last month; take the angle nobody has.
+
+**A tool's internals are evidence, never the subject** (every platform, articles too).
+A lock mode, a pooler setting, an index detail or a config flag can back a system
+decision; a post whose subject is the internal itself is operations or administration
+content, not architecture. Before picking a topic, list the last 10 posts and count those
+centred on one component's internals (for example the database); if more than 2, pick a
+topic without one at its centre. Send copy-reviewer this extra check with every piece:
+- **A1 (pass/fail):** The subject is a system decision (boundaries, workflows, failure
+  isolation, load, integration, data ownership). FAIL if the piece would still make
+  sense with the system design removed, because it is really about one tool's internals.
+
+**Design-question framing is allowed on X** ("Design question: ..."), with the content
+at decision level. Neutral wording only: never "I ask candidates", "asked in my
+interview" or anything implying the author interviews people or was interviewed.
+Articles keep their series rule (not interview prep).
+
+- Open with a flat claim of the stake on its own line. No preamble, no "I wrote about...". Examples of the register: "Your architecture diagram is lying to you." / "It built a gorgeous architecture. Then it quietly sabotaged its own database."
 - Contrarian does not mean absolute. Keep the article's qualifier ("probably",
   "most") in the hook; an overstated hook is the first thing a senior reader rebuts.
 - Setup, then reveal. Short lines, hard line breaks between beats. White space does the pacing.
