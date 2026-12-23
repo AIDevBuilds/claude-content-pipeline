@@ -76,7 +76,7 @@ is published, archive everything that belongs to it in
 
 ```
 archive/<date>-<slug>/
-  outline.md  draft.md  research-brief.md  seo-and-publish.md  medium.html
+  outline.md  draft.md  research-brief.md  author-angle.md  seo-and-publish.md  medium.html
   review-log.md       the review-loop record, author-notes.md and any other file made for this article
   images/             inline diagrams the article itself uses (draft paths stay images/<file>)
   images/x/           images made for X posts about the article (launch, drip)
@@ -87,7 +87,7 @@ archive/<date>-<slug>/
 ```
 
 **Nothing of a published article stays loose in `blog-data/`.** Archiving means moving
-(not copying): the working files (outline, draft, research brief, review log, author notes,
+(not copying): the working files (outline, draft, research brief, author's angle, review log, author notes,
 `seo-and-publish.md`, `medium.html`) and the images leave the `blog-data/` root, so it
 holds only the article in progress. Temporary files made along the way (scratch notes, test
 renders, one-off lists) are deleted at the same time. Do this at the finalize step, as soon
@@ -162,7 +162,36 @@ judges the hook against it rather than in general.
 
 ## Workflow
 
-### Step 1: Outline (from a research brief)
+### Step 0: The author's angle (articles only, before the outline)
+The outline is built on what the author thinks, so ask before writing it, not after.
+
+1. Read `<output.blogDir>/author-angle.md`. If it covers this article, use it and go to Step 1.
+2. Otherwise read the research brief, then ask **one round of 3 to 5 numbered questions and
+   stop**. Do not write the outline in the same turn. Ask only what the author alone can answer:
+   - where the sources disagree: which side they take, and what would change their mind
+   - the common advice on this topic they think is wrong or incomplete
+   - what a reader should decide differently after reading
+   - the one sentence they would defend in an argument
+   - a public repo or proof of concept of their own that bears on it, if any
+3. Look facts up yourself; never ask the author for them. Where a question has known answers,
+   list them with who holds each ("Amazon prefers X, Microsoft Y"). Never suggest which one the
+   author should pick: a suggested opinion comes back as theirs.
+4. **Never ask about the author's job**, even if the author or the brief invites it: no outage
+   they saw, no team, client, system or "at work" example. Offer a public case instead.
+5. Ask a second round, at most 3 questions, only if an answer opens a new choice. If the author
+   says "skip", record it and go on: each missing opinion becomes a `[NEEDS: ...]` marker.
+6. Save each question and answer, in the author's own words, to `author-angle.md` under the
+   article's working title and the date. Leave out any part that draws on the job, and note only
+   that something was left out: the detail itself goes into no file. Mark an answer `[framing?]`
+   if it goes past `honestFraming.useThis` and `[clear?]` if it describes a technique that may be
+   new. Tell the author, and use neither until it is settled.
+
+**How the answers are used.** The thesis starts from them. A first-person opinion ("I would",
+"my reading") in the outline or draft must trace to a line in `author-angle.md`; anything else
+is a `[NEEDS: ...]` marker. If a source contradicts an answer, say so to the author instead of
+bending either one.
+
+### Step 1: Outline (from a research brief and the author's angle)
 Given a research brief (from topic-scout, or pasted in directly), produce `blog-data/outline.md`:
 - Working title: 3 to 4 options in different patterns from "Hooks and packaging",
   each with one line on what the article must deliver to pay it off. Recommend one.
@@ -176,6 +205,11 @@ readers are cold, and few will commit 20+ minutes to someone they don't know yet
 two posts (name the split point and what each half's standalone claim is) rather
 than outlining one long piece. Two posts at the right length also mean two
 publishing moments instead of one.
+
+**Review it before showing it.** Run the review loop below on the outline, at most 2 rounds, with
+the platform given as "Article outline (nothing is drafted yet)". A tutorial section or a concept
+used before it is explained costs one line to fix here and a rewrite after the draft. Show the
+author what the reviewer changed and anything it still objects to.
 
 Stop after the outline. Wait for approval or edits before drafting.
 
@@ -210,7 +244,7 @@ The URL comes from config and must never be dropped, altered, or replaced with a
 
 **Content-limit check:** before showing the user a finished draft, check it against the "Content limits" section above and every file in `contentLimits.files`. Under the draft, list anything close to the line, plus any technique, tool or code in the post that might be novel rather than publicly known, so the author can clear it before publishing. Say "nothing flagged" if that is the result.
 
-### Review loop (draft and every piece of social copy)
+### Review loop (outline, draft and every piece of social copy)
 Before showing the user a finished draft, and again before handing over
 `seo-and-publish.md`, run the write-review loop with the `copy-reviewer` agent:
 

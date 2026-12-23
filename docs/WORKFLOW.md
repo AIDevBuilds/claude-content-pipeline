@@ -30,7 +30,8 @@ Use topic-scout to research and validate: [chosen topic]
 ```
 Using the blog-writer skill, turn this research brief into an outline
 ```
-→ Returns `blog-data/outline.md`. Review it, request changes if needed.
+→ First asks you 3 to 5 questions about your own view (which side you take where the sources disagree, the advice you think is wrong) and saves your answers in `blog-data/author-angle.md`. It never asks about your job. Say "skip" to leave `[NEEDS: ...]` markers instead.
+→ Then returns `blog-data/outline.md`, already checked by `copy-reviewer`. Request changes if needed.
 
 **4. Generate detailed draft**
 ```
