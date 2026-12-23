@@ -25,6 +25,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `.claude/hooks/guard_plugin_cache.py` (PreToolUse): refuses edits to installed plugin copies under `~/.claude/plugins/`, which are lost on the next update, and points to the source repo. Tests in `test_guard_plugin_cache.py`, run by CI and `setup-github.sh`.
 
 ### Changed
+- `blog-writer`: before an article's outline, asks one short round of questions about the author's own view, never about their job, and saves the answers in `author-angle.md`. First-person opinions in the outline and draft must trace to an answer. The outline now goes through `copy-reviewer` (at most 2 rounds) before you see it.
+- `video-scriptwriter`: a full video reuses the article's `author-angle.md`, or asks the same questions when there is none.
 - `copy-reviewer`: takes its word list from `scripts/voice_rules.json`. Words with a technical sense are blocking only as filler, and wordy phrases no longer count as a sign of generated text. Pinned to `claude-opus-5-6`. Three public eval cases added (05 to 07).
 
 ## [0.3.1] - 2026-11-30

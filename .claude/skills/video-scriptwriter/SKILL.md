@@ -189,6 +189,17 @@ version and what each reviewer changed.
 ### Step 0: Confirm understanding
 If working from a `concept-deepdive.md` (a genuinely new topic, not from an existing blog post), confirm the creator has actually read it before proceeding. That doc exists specifically to prevent a shallow, definition-level video — if they haven't read it, tell them to read it first and stop.
 
+**The creator's own angle, full videos only.** The script header needs it, and it has to come from
+the creator:
+- **From an article:** read `author-angle.md` in that article's folder under `<output.blogDir>/archive/`
+  (or in `<output.blogDir>/` if it isn't published yet) and use those answers. Don't ask again.
+- **No such file:** ask one round of 3 to 5 questions and stop until they answer: which side they
+  take where the sources disagree and what would change their mind, the common advice they think is
+  wrong, what a viewer should decide differently. List known positions with who holds them, never
+  which to pick. Never ask about the creator's job. Save the answers, in their words, to
+  `video-data/author-angle.md`.
+- **They skip it:** leave a `[NEEDS: ...]` marker. Never write an opinion for them.
+
 ### Step 1: Full Script
 Produce `video-data/script.md`:
 
