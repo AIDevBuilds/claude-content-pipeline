@@ -113,6 +113,32 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/move_pointers.py\" ] && exec python3 \"$d/.claude/hooks/move_pointers.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Looking for old paths after a move"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'for d in \"$CLAUDE_PROJECT_DIR\" . ..; do [ -f \"$d/.claude/hooks/move_pointers.py\" ] && exec python3 \"$d/.claude/hooks/move_pointers.py\"; done; exit 0'",
+            "timeout": 10,
+            "statusMessage": "Looking for old paths after a move"
+          }
+        ]
+      }
+    ],
     "SubagentStop": [
       {
         "hooks": [

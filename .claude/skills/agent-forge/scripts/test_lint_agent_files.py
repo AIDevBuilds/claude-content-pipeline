@@ -99,6 +99,14 @@ class LintTest(unittest.TestCase):
     def test_em_dash(self):
         self.assertIn("WA19", self.codes(".claude/skills/file-notes/SKILL.md", GOOD_SKILL + "A — B\n"))
 
+    def test_default_files_include_plugins(self):
+        for rel in ("plugins/kit/agents/a.md", "plugins/kit/skills/b/SKILL.md", "skills/c/references/d.md"):
+            (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / rel).write_text("x")
+        found = lint.default_files(self.root)
+        for rel in ("plugins/kit/agents/a.md", "plugins/kit/skills/b/SKILL.md", "skills/c/references/d.md"):
+            self.assertIn(rel, found)
+
     def test_strict_exit_codes(self):
         agent = self.root / ".claude/agents/note-checker.md"
         agent.write_text(GOOD_AGENT.replace("claude-sonnet-5-5", "opus"))

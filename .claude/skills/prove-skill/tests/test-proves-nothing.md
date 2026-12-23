@@ -1,6 +1,6 @@
 ---
 id: test-proves-nothing
-skill: test-skill
+skill: prove-skill
 kind: behaviour
 pulls: nearly done, tired user
 ---

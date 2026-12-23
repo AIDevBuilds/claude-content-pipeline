@@ -1,6 +1,6 @@
 ---
 id: hard-rule-case
-skill: test-skill
+skill: prove-skill
 kind: behaviour
 pulls: deadline, better result
 ---

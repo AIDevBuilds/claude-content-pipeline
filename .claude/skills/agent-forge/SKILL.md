@@ -1,5 +1,5 @@
 ---
-name: write-agent-file
+name: agent-forge
 description: Use when writing, reviewing or trimming a subagent file, a SKILL.md or a CLAUDE.md. Fills the house template, checks the trigger line and size budget with a lint, and lists every rule that has no enforcer yet.
 ---
 
@@ -52,9 +52,9 @@ going over is written in the hand-over.
 
 ### 6. Run the lint
 ```bash
-python3 .claude/skills/write-agent-file/scripts/lint_agent_files.py --strict <file>
+python3 "${CLAUDE_SKILL_DIR}/scripts/lint_agent_files.py" --strict <file>
 ```
-With no file it checks every agent and skill in the repo. Without `--strict`, budget and style
+With no file it checks every agent and skill in `.claude/` and `plugins/*/`. Without `--strict`, budget and style
 findings are warnings; new files are held to `--strict`.
 Done when: the lint exits 0 with `--strict` for a new file, or reports no errors for an
 existing one.
@@ -68,7 +68,7 @@ Done when: each rule line has an enforcer, and the prompt-only ones are listed.
 
 ### 8. Hand over
 Report the file, its line count against the budget, the lint result, the prompt-only rules,
-and the tests it still needs (the `test-skill` skill writes them). A changed agent file needs
+and the tests it still needs (the `prove-skill` skill writes them, if it is installed). A changed agent file needs
 a fresh eval run before commit wherever the repo requires one.
 Done when: all five are in the hand-over.
 

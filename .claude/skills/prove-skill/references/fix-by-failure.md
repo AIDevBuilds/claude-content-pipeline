@@ -9,7 +9,7 @@ what went wrong; the kind of failure decides the kind of change.
 | Produced the wrong shape (missing section, wrong order) | Show the target: a template or a short worked example of the output. A list of things to avoid works worse here. |
 | Left out one required element | Make it a named field in the output format, so its absence is visible. |
 | Did the right thing in the wrong situation, or missed the situation | Name the situation by what Claude can see ("when the draft has a number with no source"), not by a judgement ("when it matters"). |
-| Never opened the skill | The description is the problem: rewrite it with the write-agent-file rules, then add trigger scenarios. |
+| Never opened the skill | The description is the problem: rewrite it with the agent-forge rules, then add trigger scenarios. |
 | Followed the skill but the skill is wrong | Fix the step itself; the scenario showed the process, not the model, fails. |
 
 After the change, rerun the with-skill runs and the judge (steps 4-6). Rerun the baseline only

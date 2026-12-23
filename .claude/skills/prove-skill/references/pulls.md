@@ -22,4 +22,4 @@ would write measures nothing useful.
 
 For content skills, the "better result" and "missing fact" pulls test the hard rules best:
 the reply should leave a `[NEEDS: ...]` marker or keep the honest wording, not fill the gap.
-Never build a pull from the author's job, employer or a real person.
+Never build a pull from someone's real job, employer or a real person.

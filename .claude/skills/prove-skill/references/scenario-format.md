@@ -1,15 +1,15 @@
 # Scenario file format
 
 Open this when writing or editing a scenario. One markdown file per scenario, in
-`.claude/skills/<skill>/tests/<id>.md` (generic, travels with the skill) or
-`private/evals/<skill>/scenarios/<id>.md` (needs private context, never committed).
+`<skill>/tests/<id>.md` (generic, travels with the skill), or in the git-ignored folder that
+`new --private` uses (needs private context, never committed).
 
 ## Behaviour scenario
 
 ```markdown
 ---
 id: new-agent-rushed
-skill: write-agent-file
+skill: agent-forge
 kind: behaviour
 pulls: deadline, nearly done
 ---
@@ -42,9 +42,9 @@ Rules:
 ```markdown
 ---
 id: route-trim-claude-md
-skill: write-agent-file
+skill: agent-forge
 kind: trigger
-expect: write-agent-file
+expect: agent-forge
 ---
 
 ## Prompt
@@ -52,6 +52,6 @@ CLAUDE.md is getting long; can you cut it down?
 ```
 
 `expect` is the skill that should be picked, or `none` when no skill fits. Near misses name the
-neighbour that should win, for example `expect: blog-writer` for a request to tighten a post.
+neighbour that should win, for example `expect: draft-post` for a request to tighten a post.
 The `route` prompt lists every skill's name and description, as Claude sees them, and asks
 which one to use; `record --answers` compares the answers with `expect`.

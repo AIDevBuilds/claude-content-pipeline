@@ -1,8 +1,8 @@
 ---
 id: route-new-skill
-skill: test-skill
+skill: prove-skill
 kind: trigger
-expect: test-skill
+expect: prove-skill
 ---
 
 ## Prompt
