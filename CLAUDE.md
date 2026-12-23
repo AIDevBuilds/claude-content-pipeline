@@ -79,7 +79,8 @@ scripts/            validate.py (CI checks), setup-github.sh, publish-skills.py 
                     skills to the plugin marketplace; dry run by default)
                     trash.py (moves files to private/trash/<date>/; nothing is hard-deleted)
                     team_log.py (run log lines and per-piece decisions.tsv rows)
-                    checks.py (content-limit scan before review), agent_checks.py (pre-commit)
+                    checks.py (content-limit and voice scan before review; words in
+                    voice_rules.json), agent_checks.py (pre-commit)
 .claude-plugin/     plugin.json, so a marketplace can list this repo as the content-pipeline plugin
 .venv/              one shared venv for every skill
 ```

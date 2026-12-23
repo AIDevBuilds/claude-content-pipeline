@@ -1,0 +1,65 @@
+{
+  "about": [
+    "Words and phrases checked before anything is published. One list, two readers:",
+    "scripts/checks.py voice finds the exact matches, and the copy-reviewer agent judges what they mean.",
+    "level 'block': never in published copy. level 'note': shown, never a failure by itself.",
+    "min: how many matches it takes, per paragraph or per piece (scope). sign false: wordy, but not a sign of AI writing.",
+    "Terms are regular expressions; a space also matches a line break. Ids are stable: never reuse one."
+  ],
+  "rules": [
+    {
+      "id": "P1", "name": "dash", "level": "block", "builtin": "dash",
+      "why": "no em-dash, en-dash or -- as a dash; use a comma, period, colon or parentheses (a range such as 10\u201320 is fine)"
+    },
+    {
+      "id": "V1", "name": "AI word", "level": "block",
+      "why": "say it plainly",
+      "terms": ["delv(?:e|es|ed|ing)", "crucial(?:ly)?", "tapestry", "testament", "pivotal", "seamless(?:ly)?",
+                "game(?:-| )chang(?:er|ers|ing)", "supercharg(?:e|es|ed|ing)", "in today's", "it's worth noting"]
+    },
+    {
+      "id": "V2", "name": "word with two lives", "level": "note",
+      "why": "fine in its technical sense (unlock the row, a robust estimator); blocking when it is filler (a robust solution, unlock growth)",
+      "terms": ["robust(?:ly|ness)?", "landscapes?", "unlock(?:s|ed|ing)?", "leverag(?:e|es|ed|ing)", "nuanced?"]
+    },
+    {
+      "id": "V3", "name": "secondary AI words", "level": "note", "min": 2, "scope": "paragraph",
+      "why": "one is normal English; several together count as a formula",
+      "terms": ["additionally", "enhanc(?:e|es|ed|ing)", "showcas(?:e|es|ed|ing)", "underscor(?:es|ed|ing)", "intricate",
+                "meticulous(?:ly)?", "vibrant", "garner(?:s|ed|ing)?"]
+    },
+    {
+      "id": "V4", "name": "repeated 'quietly'", "level": "note", "min": 2, "scope": "piece",
+      "why": "part of the author's style once; a tic when repeated",
+      "terms": ["quietly"]
+    },
+    {
+      "id": "V5", "name": "sales word", "level": "note",
+      "why": "counts as a formula",
+      "terms": ["groundbreaking", "renowned", "diverse array"]
+    },
+    {
+      "id": "R1", "name": "chatbot phrase", "level": "block",
+      "why": "left over from a chat answer",
+      "terms": ["hope this helps", "great question", "let me know (?:if|what|how|your|in the)", "as of my last (?:update|knowledge)",
+                "based on (?:the )?available information"]
+    },
+    {
+      "id": "R2", "name": "signposting", "level": "block",
+      "why": "start with the point instead of announcing it",
+      "terms": ["in this (?:post|article|video),? (?:we|i)(?:'ll| will| are going to|'re going to|'m going to) (?:explore|discuss|look at|cover|dive|walk)",
+                "let's dive in", "here's what you need to know", "here is what you need to know"]
+    },
+    {
+      "id": "F1", "name": "formula phrase", "level": "note",
+      "why": "one alone is a note; two or more formulas in a short piece are blocking (the reviewer decides)",
+      "terms": ["at its core", "the real question is", "here's the thing", "honestly\\?", "real talk", "to be clear", "don't get me wrong",
+                "plays? a (?:key|vital|critical) role", "marks? a turning point", "experts (?:argue|say|agree)", "industry reports"]
+    },
+    {
+      "id": "C1", "name": "wordy", "level": "note", "sign": false,
+      "why": "shorter is better, but this is never a sign of AI writing and never a reason to fail",
+      "terms": ["in order to", "utiliz(?:e|es|ed|ing)", "due to the fact that", "serves as", "stands as", "boasts"]
+    }
+  ]
+}

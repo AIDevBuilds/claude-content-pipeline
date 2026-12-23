@@ -1,14 +1,14 @@
 # Which model does what
 
 Main session runs on **Sonnet**. Work where one wrong claim costs credibility runs on
-**Opus**, pinned with `model: opus` in the agent or skill frontmatter, so it applies
+**Opus**, pinned with a `model:` line in the agent or skill frontmatter, so it applies
 whatever the main session uses. Change a pin by editing that one line.
 
 ## Opus (pinned)
 
 | Where | Type | Why Opus |
 |---|---|---|
-| `copy-reviewer` | agent | The independent gate for every post, article and script. Catches wrong technical claims, honest-framing slips and content-limit problems. |
+| `copy-reviewer` (`claude-opus-5-6`) | agent | The independent gate for every post, article and script. Catches wrong technical claims, honest-framing slips and content-limit problems. |
 | `topic-scout` | agent | Topic research and validation; has to judge sources and depth. |
 | `video-scout` | agent | Concept deep-dives that the script is built on. |
 | `blog-writer` | skill | Articles and social copy; voice, accuracy and altitude. |

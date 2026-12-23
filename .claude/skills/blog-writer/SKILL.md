@@ -105,7 +105,7 @@ The author named in `identity.author` (name, role, and one-line bio). Voice is
 direct, first-person, technical-peer-to-technical-peer. NOT marketing-speak, NOT
 hype.
 
-Avoid: exclamation points for hype, "game-changing," "unlock," "supercharge," "in today's fast-paced world," AI-generated-sounding transitions ("In this post, we will explore..."), tidy 3-point listicle structure unless the content genuinely is a list, **em-dashes anywhere** (use a comma, period, colon, semicolon, or parentheses instead; em-dashes are one of the most obvious AI tells and should never appear in outline, draft, or SEO text).
+Avoid: exclamation points for hype, "game-changing," "unlock," "supercharge," "in today's fast-paced world," AI-generated-sounding transitions ("In this post, we will explore..."), tidy 3-point listicle structure unless the content genuinely is a list, **em-dashes anywhere** (use a comma, period, colon, semicolon, or parentheses instead; em-dashes are one of the most obvious AI tells and should never appear in outline, draft, or SEO text). The full list, checked by script before every review, is `scripts/voice_rules.json`.
 
 Sentences vary in length: some short, some longer with a real subordinate clause. Every technical claim should sound like it came from someone who has reasoned it through and could defend it, not someone who skimmed a summary. Concreteness comes from worked examples built for the post, never from the author's job.
 
@@ -214,14 +214,18 @@ The URL comes from config and must never be dropped, altered, or replaced with a
 Before showing the user a finished draft, and again before handing over
 `seo-and-publish.md`, run the write-review loop with the `copy-reviewer` agent:
 
-1. Send the agent the text, the platform, and the round number. Spawn it fresh each
+1. Run `python3 scripts/checks.py all <file>` on the exact text (or pipe it in: `... all -`).
+   It scans for private terms and for words, phrases and dashes that read as generated.
+   Fix every private term and every `BLOCK` before the reviewer sees the text. A `note` is
+   for you to weigh. Run it again after each round of fixes.
+2. Send the agent the text, the platform, and the round number. Spawn it fresh each
    round, so it reads the text cold and never sees your reasoning.
-2. On `VERDICT: REVISE`, fix only what it flagged. Keep the sentences, rhythm and
+3. On `VERDICT: REVISE`, fix only what it flagged. Keep the sentences, rhythm and
    best phrases it did not flag; a fix that reads worse than the original is not a fix.
    If you disagree with a finding, keep the text and note why.
-3. Repeat until `VERDICT: PASS`, **at most 5 rounds**. If round 5 still says REVISE,
+4. Repeat until `VERDICT: PASS`, **at most 5 rounds**. If round 5 still says REVISE,
    stop and show the user the remaining findings instead of looping further.
-4. `needs-author` findings are never fixed by inventing detail. They become
+5. `needs-author` findings are never fixed by inventing detail. They become
    `[NEEDS: ...]` markers or a question to the user.
 
 For an article, review it section by section rather than in one pass, so findings
