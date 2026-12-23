@@ -31,7 +31,19 @@ from hooklib import project_dir, read_payload, rel_path, segments, strip_prefix,
 SKIP_DIRS = {"node_modules", "__pycache__", "trash", "archive", "reports", "results", "secrets", "temp-code"}
 SUFFIXES = {".md", ".txt", ".json", ".html", ".js", ".ts", ".tsx", ".py", ".sh", ".yml", ".yaml", ".toml"}
 SENSITIVE = re.compile(r"credential|client_secret|service-account|token", re.I)
+REDIRECT = re.compile(r"(\d*|&)(>>?|>\||<)(&?.*)")
 MAX_BYTES, MAX_LINES, MAX_MOVED = 3_000_000, 15, 50
+
+
+def without_redirects(args: list[str]) -> list[str]:
+    """Drop `2>&1`, `>file` and `2> file`: they are not files the command moves."""
+    out, skip = [], False
+    for a in args:
+        m = None if skip else REDIRECT.fullmatch(a)
+        if not skip and not m:
+            out.append(a)
+        skip = bool(m and not m[3])  # a bare `>` takes the next word as its file
+    return out
 
 
 def moves(cmd: str, cwd: Path) -> list[tuple[Path, Path | None]]:
@@ -39,7 +51,7 @@ def moves(cmd: str, cwd: Path) -> list[tuple[Path, Path | None]]:
     out: list[tuple[Path, Path | None]] = []
     here = cwd
     for seg in segments(cmd):
-        w = words(strip_prefix(seg.lstrip("({ ")))
+        w = without_redirects(words(strip_prefix(seg.lstrip("({ "))))
         if not w:
             continue
         if w[0] == "cd" and len(w) == 2 and "$" not in w[1]:
