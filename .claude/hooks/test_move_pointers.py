@@ -21,6 +21,8 @@ FILES = {
     "private/near.md": "docs/old.md.bak, docs/old.mdx, other/docs/old.md, docs/old-er.md\n",
     "private/cmd.md": "run x 2>&1 | tail, or y > log.txt 2>/dev/null\n",
     "private/trash/2026-01-01/x.md": "docs/old.md\n",
+    "private/trash/2026-01-01/docs/old.md": "x\n",
+    "private/prose.md": "words such as it, listed and lines\n",
     "private/secrets/x.md": "docs/old.md\n",
     "private/api-token.json": '"docs/old.md"\n',
     "blog-data/archive/a/x.md": "docs/old.md\n",
@@ -60,6 +62,7 @@ def main() -> int:
             ("absolute path, flag", run(f"mv -n {base}/docs/old.md {base}/docs/new.md"), live, never),
             ("trash.py", run("python3 scripts/trash.py docs/old.md"), live, never),
             ("trash.py, 2>&1", run("python3 scripts/trash.py docs/old.md 2>&1 | tail -2"), live, never),
+            ("real move after a heredoc", run("cat > n.txt <<EOF\nhello\nEOF\nmv docs/old.md docs/new.md"), live, never),
             ("mv, 2>&1", run("mv docs/old.md docs/new.md 2>&1"), live, never),
             ("mv, 2>/dev/null", run("mv docs/old.md docs/new.md 2>/dev/null"), live, never),
             ("mv, 2> file", run("mv docs/old.md docs/new.md 2> log.txt"), live, never + ["log.txt"]),
@@ -80,6 +83,8 @@ def main() -> int:
 
         silent = [
             ("move did not happen", run("mv docs/new.md docs/other.md")),
+            ("prose after trash.py", run("scripts/trash.py it listed lines")),
+            ("move only in a heredoc", run("cat > n.txt <<'EOF'\nmv docs/old.md docs/new.md\nscripts/trash.py docs/old.md\nEOF\ntrue")),
             ("destination missing", run("mv docs/old.md docs/nowhere.md")),
             ("nobody points at it", run("mv docs/unknown.md docs/new.md")),
             ("no move", run("cat docs/old.md")),
