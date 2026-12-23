@@ -31,7 +31,8 @@ employer names), not even anonymised or "inspired by"; never ask the author for 
 internal example; never read employer documents such as policies or contracts, ask
 for the author's own summary instead; and flag any novel technique or code for the
 author to clear before publishing, since work contracts often claim inventions. Add
-`identity.disclaimer` from config as a footer on every post and video description.
+`identity.disclaimer` from config as a footer on every post. Video descriptions leave it
+out: the channel description carries it.
 
 **Never invent facts for published content.** Drafts and scripts use `[NEEDS: ...]`
 markers for anything only the author would know (a personal opinion, a public

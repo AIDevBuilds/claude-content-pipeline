@@ -121,6 +121,11 @@ line plus what is on screen at frame 0. Use different patterns across the option
    (`honestFraming.neverClaim`), never uses the creator's job, never invents a number.
 6. **Specific beats generic.** Name the object (a refund, a queue, a module), not
    "this one mistake".
+7. **The stake is the viewer's (added 2 Dec 2026 from the X review).** The first
+   words name what breaks or costs the viewer in their own system, in plain words. A
+   tool name, or another organisation's number or result, is never the first words; it
+   comes after, as evidence. Own arithmetic that is the stake itself ("Three services at
+   99.9% don't give you 99.9%") is fine.
 
 **Full videos, beyond the hook:**
 - **Packaging first.** Title, thumbnail text and the first 30 seconds are written
@@ -134,8 +139,20 @@ line plus what is on screen at frame 0. Use different patterns across the option
 **Shorts, beyond the hook:**
 - One idea, 30 to 45 seconds, ending on the payoff line. An ending that flows back
   into the opening is a bonus, never at the cost of clarity.
-- The last line points to the next step only when it fits naturally (the full
-  article or video); the description and pinned comment carry the link.
+- No closing channel line or call to action after the payoff: end on the payoff so the
+  Short can loop. (Tested on the first Shorts: the ones with a closing line held a much
+  lower average % viewed and gained nothing measurable; see the closing-line test in the
+  Shorts log.) The description and pinned comment carry the channel line and the link.
+- The pinned comment asks one question a senior engineer can answer from their own
+  system (the decision the Short is about), so the Short collects replies, not only
+  views.
+- Name the related long video to link from the Short (YouTube's related-video link),
+  so Shorts viewers reach the videos that build watch hours. Skip only if no long video
+  fits.
+- Monetisation-review check before publishing, even on an unmonetised channel (old
+  uploads are reviewed when a channel applies): the script is original, no reused clips
+  or images without rights, and the altered or synthetic content box is ticked when a
+  synthetic voice is used.
 
 Send the chosen hook and the alternatives to the script gate with this rubric, so
 the reviewer judges the hook against it rather than in general.
@@ -260,7 +277,7 @@ Produce `video-data/youtube-seo.md`:
 **Description**
 - First 2-3 lines must hook AND include primary keywords — this is the only part visible before "Show more"
 - Full description: what they'll learn, relevant links (newsletter, blog post if applicable, GitHub repo)
-- Last line: `identity.disclaimer` from config, verbatim, if set
+- No `identity.disclaimer` footer: the channel description already carries it, so video descriptions do not repeat it (the author's call, 4 Dec 2026)
 - Timestamps: `[NEEDS: exact timestamps after editing]`
 
 **Tags** — 15-20, mixing broad (software architecture, AI coding tools) and specific (bounded context, FastAPI, Claude Code) terms.
@@ -270,7 +287,7 @@ Identify the single most compelling ~30-45 second moment from the full script (o
 - The creator's own angle, track (architecture or AI) and the 4 hook options with the chosen one marked
 - Short script (voiceover + on-screen text overlay cues — Shorts rely heavily on captions since many are watched muted)
 - Its own hook title (shorter and punchier than the main video's, not the same words as the on-screen hook)
-- Its own description (1-2 lines + link to the article or full video, ending with `identity.disclaimer`)
+- Its own description (1-2 lines + link to the article or full video; no `identity.disclaimer`, the channel description carries it)
 - **Related video** to set in Studio (the full video or, if none, the closest long video) and a **pinned comment** pointing to the article or newsletter, so Short viewers have a next step
 - Its own tags
 - Thumbnail frame: which frame to pick (the hook frame with the full headline visible), and 2-3 words of thumbnail text
