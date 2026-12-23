@@ -11,13 +11,14 @@ to look at. Tracked files are left out: a normal search already finds those.
 It only adds a note. It never blocks, never edits, and prints paths and line numbers, not text.
 Wired to PostToolUse and PostToolUseFailure (a move can succeed in a command that fails later).
 
-Not covered: moves made inside a script, paths built from shell variables, and text that names
+Not covered: moves made inside a script or a heredoc, paths built from shell variables, and text that names
 only the bare file name. Any error means no note.
 """
 
 from __future__ import annotations
 
 import fnmatch
+import glob
 import json
 import os
 import re
@@ -31,15 +32,28 @@ from hooklib import project_dir, read_payload, rel_path, segments, strip_prefix,
 SKIP_DIRS = {"node_modules", "__pycache__", "trash", "archive", "reports", "results", "secrets", "temp-code"}
 SUFFIXES = {".md", ".txt", ".json", ".html", ".js", ".ts", ".tsx", ".py", ".sh", ".yml", ".yaml", ".toml"}
 SENSITIVE = re.compile(r"credential|client_secret|service-account|token", re.I)
+HEREDOC = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*\n).*?^\s*\3[ \t]*$", re.S | re.M)
+REDIRECT = re.compile(r"(\d*|&)(>>?|>\||<)(&?.*)")
 MAX_BYTES, MAX_LINES, MAX_MOVED = 3_000_000, 15, 50
+
+
+def without_redirects(args: list[str]) -> list[str]:
+    """Drop `2>&1`, `>file` and `2> file`: they are not files the command moves."""
+    out, skip = [], False
+    for a in args:
+        m = None if skip else REDIRECT.fullmatch(a)
+        if not skip and not m:
+            out.append(a)
+        skip = bool(m and not m[3])  # a bare `>` takes the next word as its file
+    return out
 
 
 def moves(cmd: str, cwd: Path) -> list[tuple[Path, Path | None]]:
     """(old path, destination) for every move in the command; destination None for trash.py."""
     out: list[tuple[Path, Path | None]] = []
     here = cwd
-    for seg in segments(cmd):
-        w = words(strip_prefix(seg.lstrip("({ ")))
+    for seg in segments(HEREDOC.sub(r"\1", cmd)):  # a heredoc is text, not commands
+        w = without_redirects(words(strip_prefix(seg.lstrip("({ "))))
         if not w:
             continue
         if w[0] == "cd" and len(w) == 2 and "$" not in w[1]:
@@ -81,6 +95,8 @@ def moved_paths(cmd: str, cwd: Path, base: Path) -> list[str]:
             continue
         if dest is not None and not dest.exists():
             continue
+        if dest is None and not any((base / "private/trash").glob(f"*/{glob.escape(rel)}")):
+            continue  # trash.py did not take it: a typo, or words that only follow its name
         found.append(rel)
     return found[:MAX_MOVED]
 
