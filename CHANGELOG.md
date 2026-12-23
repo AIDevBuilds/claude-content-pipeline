@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `scripts/checks.py voice` and `scripts/voice_rules.json`: finds dashes, words and phrases that read as generated before the reviewer sees a text, with file and line. Some block; words with a technical sense (`unlock`, `robust`) and wordy phrases (`in order to`) are only noted. Links, file names and code are skipped. `checks.py all` runs this and the content-limit scan, and is now the first step of the review loops in `blog-writer` and `video-scriptwriter`.
 - `test-skill` skill (2.11): proves a skill changes behaviour. Each skill gets 2-3 scenarios (a realistic request with pressures toward the wrong move, plus checkable "Pass if" lines) and trigger cases. Each scenario runs 3 times without the skill and 3 times with it, in fresh subagents, and a fresh judge grades every reply without knowing which run it came from. A scenario meets the bar when the baseline fails at least 2 of 3 and the skill passes 3 of 3. `scripts/run_skill_tests.py` prints identical prompts, records verdicts with the skill's hash (older results show as STALE) and writes the report to `evals/skills/<skill>/results/`. The skill ships its own 7 scenarios.
 - `write-agent-file` skill (2.10): the house standard for agent files, skills and `CLAUDE.md`: templates for an agent and a skill, rules for the description line, steps that each end in a checkable "Done when", a size budget (skill 150 lines, agent 120), and a list of every rule with what enforces it. Its `lint_agent_files.py` checks names, descriptions, pinned models, tools, budgets, broken links, missing "Done when" lines and em-dashes. Pre-commit holds a new agent or skill file to `--strict` and only blocks a changed one on errors; CI runs the lint and every `.claude/skills/*/scripts/test_*.py`.
 - `docs/TEAM_GUARDS.md` (G23): every team guard, numbered 1 to 30, with what it does, what enforces it (tool limit, hook, code check, eval or prompt), the skills that use it, the agents that need it, its status and its test. 16 of 30 built; the prompt-only ones are the list to harden next.
@@ -22,6 +23,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `.claude-plugin/plugin.json`: the repo can be listed in a plugin marketplace as `content-pipeline` (skills and agents from `.claude/`). It still needs a clone, `./setup.sh` and your own `config.json`.
 - `scripts/publish-skills.py` and `scripts/publish-skills.json`: one-way copy of shared skills to the plugin marketplace repo. Stamps each `SKILL.md` with its source, writes a hash manifest, and opens a pull request there. Dry run by default; `--check` lets the marketplace's CI reject hand-edits to the copies.
 - `.claude/hooks/guard_plugin_cache.py` (PreToolUse): refuses edits to installed plugin copies under `~/.claude/plugins/`, which are lost on the next update, and points to the source repo. Tests in `test_guard_plugin_cache.py`, run by CI and `setup-github.sh`.
+
+### Changed
+- `copy-reviewer`: takes its word list from `scripts/voice_rules.json`. Words with a technical sense are blocking only as filler, and wordy phrases no longer count as a sign of generated text. Pinned to `claude-opus-5-6`. Three public eval cases added (05 to 07).
 
 ## [0.3.1] - 2026-11-30
 

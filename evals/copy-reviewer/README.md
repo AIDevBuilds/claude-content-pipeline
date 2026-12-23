@@ -9,9 +9,9 @@ folder measures it. It answers four questions you should ask of any LLM judge:
 | Who defines "good"? | The checks written in `.claude/agents/copy-reviewer.md`. |
 | Who labels the validation set? | You. Each case carries the verdict *you* would give. |
 | Who pays for the correction sample? | You, monthly: compare 5 recent verdicts with your own judgement; every disagreement becomes a new case. |
-| What triggers a re-check? | Any change to the reviewer's prompt, its model, or the review loops that call it. |
+| What triggers a re-check? | Any change to the reviewer's prompt, its model, `scripts/voice_rules.json`, or the review loops that call it. |
 
-The four cases in `cases/` are generic examples that show the format. Replace and
+The cases in `cases/` are generic examples that show the format. Replace and
 extend them with cases from your own drafts: text you rejected, text you published,
 and anything the reviewer got wrong. Keep cases that quote real people or replies in
 a gitignored folder (for example `private/evals/`), not here.

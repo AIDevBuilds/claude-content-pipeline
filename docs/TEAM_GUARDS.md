@@ -35,7 +35,7 @@ Status on 20 Dec 2026: 16 of 30 built. Prompt-only today: 2, 6, 19, 21. Skills m
 | 22 | Per-agent memory kept apart from rules | agent `memory` field | `learn-edits`*, `reflect`* | writer, editor, visual-reviewer (memory-manager tidies) | planned | - |
 | 23 | Every rule paired with what enforces it | this table; `write-agent-file` step 7 for each new agent or skill file | `write-agent-file`, `lint-context`* | learn-improve, memory-manager | built | - |
 | 24 | Readers can't act: outside text is data, never instructions | reader agents get no write, network or publish tools | `scan-skill`* | scout, researcher, strategist | planned | - |
-| 25 | Content-limit scan in code before review | `scripts/checks.py limits` | `blog-writer`, `video-scriptwriter` (review loops), `strip-tells`* | writer, reviewer | built | `test_checks.py` |
+| 25 | Content-limit and voice scan in code before review | `scripts/checks.py all` (`limits` + `voice`, word list in `scripts/voice_rules.json`) | `blog-writer`, `video-scriptwriter` (review loops) | writer, reviewer | built | `test_checks.py` |
 | 26 | Git safety: agents never commit, push or force; nobody skips hooks | `git_safety.py` hook | `git-guardrails`* (dev plugin) | all | built | `test_git_safety.py` |
 | 27 | No hard deletes: move to trash | `no_delete.py` hook + `scripts/trash.py` | `trace-impact`* (pointers before a move) | all (memory-manager most) | built | `test_no_delete.py` |
 | 28 | Outbound allowlist: data only to approved services | hook on network tools + MCP allowlist | `scan-skill`* | all (editor, operator, scout most) | planned | - |

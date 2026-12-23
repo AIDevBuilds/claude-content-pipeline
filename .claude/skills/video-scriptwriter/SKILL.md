@@ -166,7 +166,9 @@ come from everything else:
 The writer never approves its own work. Three gates, each an agent that sees the
 work cold (the material plus the source article or post, marked as the source, and
 nothing of the writer's reasoning):
-1. **Script gate, max 3 rounds.** `copy-reviewer` checks accuracy, honest framing,
+1. **Script gate, max 3 rounds.** First run `python3 scripts/checks.py all <file>` and fix
+   every private term and every `BLOCK` (a `note` is for you to weigh); again after each
+   round of fixes. Then `copy-reviewer` checks accuracy, honest framing,
    content limits, the hook against the rubric in "Hooks and packaging" (send the
    alternatives too), pacing (about 2.6 words per second), originality against the
    last five Shorts in `video-data/shorts-log.md`, and anything that sounds
