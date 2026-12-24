@@ -99,6 +99,11 @@ def main() -> int:
         if not decide(bash(c, True)):
             print("NOT REFUSED (agent):", c)
             bad += 1
+        total += 1
+        alone = dict(bash(c), agent_type="writer")  # claude -p --agent: no agent_id
+        if not decide(alone):
+            print("NOT REFUSED (agent running alone):", c)
+            bad += 1
     for c in PASS:
         for agent in (False, True):
             total += 1

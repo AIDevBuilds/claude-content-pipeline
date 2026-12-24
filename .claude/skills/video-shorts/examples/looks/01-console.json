@@ -1,0 +1,180 @@
+{
+ "look": "console",
+ "eyebrow": "What AI gets wrong / LLM judge",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "Every output passed.",
+   "accent": "Including the failure."
+  },
+  {
+   "at": 9.4,
+   "title": "95% agreement.",
+   "accent": "0 of 1 caught."
+  }
+ ],
+ "nodes": {},
+ "states": [
+  {
+   "at": 0,
+   "nodes": {}
+  }
+ ],
+ "source": "After **a public LLM-judge guide**",
+ "rows": [
+  {
+   "at": 0,
+   "x": 56,
+   "y": 640,
+   "w": 864,
+   "style": "table",
+   "bg": "#FBF8F1",
+   "columns": [
+    "#",
+    "OUTPUT",
+    "JUDGE",
+    "HUMAN"
+   ],
+   "rows": [
+    {
+     "text": "Refund policy reply",
+     "at": 0.8,
+     "cells": [
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 1.0
+      },
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 4.4
+      }
+     ]
+    },
+    {
+     "text": "Shipping delay reply",
+     "at": 1.3,
+     "cells": [
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 1.5
+      },
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 4.8500000000000005
+      }
+     ]
+    },
+    {
+     "text": "Cancel order reply",
+     "at": 0,
+     "tone": "b",
+     "cells": [
+      {
+       "text": "PASS",
+       "tone": "ok"
+      },
+      {
+       "text": "FAIL",
+       "tone": "b"
+      }
+     ]
+    },
+    {
+     "text": "Invoice copy reply",
+     "at": 1.8,
+     "cells": [
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 2.0
+      },
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 5.300000000000001
+      }
+     ]
+    },
+    {
+     "text": "Warranty claim reply",
+     "at": 2.3,
+     "cells": [
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 2.5
+      },
+      {
+       "text": "PASS",
+       "tone": "ok",
+       "at": 5.75
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bigs": [
+  {
+   "at": 0.9,
+   "x": 120,
+   "y": 1110,
+   "w": 300,
+   "size": 96,
+   "tone": "a",
+   "label": "AGREEMENT",
+   "labelTone": "a",
+   "count": {
+    "from": 0,
+    "to": 95,
+    "dur": 2.6,
+    "suffix": "%"
+   },
+   "steps": [
+    {
+     "at": 6.6,
+     "text": "95%",
+     "tone": "muted"
+    }
+   ]
+  },
+  {
+   "at": 6.6,
+   "x": 480,
+   "y": 1110,
+   "w": 420,
+   "size": 150,
+   "tone": "b",
+   "text": "0 / 1",
+   "label": "FAILURES CAUGHT"
+  }
+ ],
+ "tags": [
+  {
+   "at": 8.0,
+   "x": 80,
+   "y": 1150,
+   "w": 380,
+   "text": "JUDGE MISSED IT",
+   "style": "stamp",
+   "size": 28
+  }
+ ],
+ "camera": [
+  {
+   "at": 7.0,
+   "x": 560,
+   "y": 1180,
+   "scale": 1.05
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "look": {
+  "preset": "terminal",
+  "chrome": [
+   {
+    "kind": "terminal",
+    "x": 48,
+    "y": 390,
+    "w": 896,
+    "h": 570
+   }
+  ],
+  "header": {
+   "y": 1000
+  }
+ },
+ "eyebrow": "Rate limits",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "Limit before",
+   "accent": "or after the cache?"
+  },
+  {
+   "at": 9.8,
+   "title": "Limit first.",
+   "accent": "Then the cache."
+  }
+ ],
+ "nodes": {},
+ "states": [
+  {
+   "at": 0,
+   "nodes": {}
+  }
+ ],
+ "source": "Same burst, two designs (illustration)",
+ "logs": [
+  {
+   "at": 0,
+   "x": 74,
+   "y": 414,
+   "w": 846,
+   "style": "plain",
+   "size": 28,
+   "lines": [
+    {
+     "at": 0,
+     "text": "$ load-test --burst 1000rps",
+     "tone": "ok"
+    }
+   ]
+  },
+  {
+   "at": 6.8,
+   "x": 74,
+   "y": 822,
+   "w": 846,
+   "style": "plain",
+   "size": 28,
+   "caret": true,
+   "cps": 32,
+   "lines": [
+    {
+     "at": 6.8,
+     "text": "> which one protects the db?",
+     "tone": "muted"
+    },
+    {
+     "at": 8.6,
+     "text": "> limiter first: the db never sees the burst",
+     "tone": "warn"
+    }
+   ]
+  }
+ ],
+ "bars": [
+  {
+   "at": 0,
+   "x": 74,
+   "y": 470,
+   "w": 846,
+   "h": 330,
+   "kind": "lanes",
+   "limit": {
+    "value": 0.556,
+    "label": "db max 250 rps",
+    "at": 0
+   },
+   "lanes": [
+    {
+     "label": "limiter → cache → db",
+     "value": 0.44,
+     "text": "200 rps",
+     "count": 200,
+     "suffix": " rps",
+     "tone": "a",
+     "at": 0,
+     "fillAt": 1.0,
+     "dur": 1.6
+    },
+    {
+     "label": "cache → limiter → db",
+     "value": 1,
+     "text": "450 rps",
+     "count": 450,
+     "suffix": " rps",
+     "tone": "warn",
+     "at": 0,
+     "fillAt": 3.2,
+     "dur": 2.2
+    }
+   ]
+  }
+ ],
+ "tags": [
+  {
+   "at": 5.2,
+   "x": 600,
+   "y": 630,
+   "w": 300,
+   "text": "DB OVERLOADED",
+   "style": "stamp",
+   "size": 28
+  },
+  {
+   "at": 7.6,
+   "x": 668,
+   "y": 530,
+   "w": 252,
+   "text": "protects the db ✓",
+   "style": "pill",
+   "size": 28,
+   "tone": "ok"
+  }
+ ],
+ "camera": [
+  {
+   "at": 4.0,
+   "x": 520,
+   "y": 960,
+   "scale": 1.05
+  },
+  {
+   "at": 6.2,
+   "x": 540,
+   "y": 960,
+   "scale": 1
+  }
+ ]
+}

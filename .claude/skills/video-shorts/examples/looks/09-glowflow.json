@@ -1,0 +1,576 @@
+{
+ "look": "glowflow",
+ "eyebrow": "Explainer / replication",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "Replica reads",
+   "accent": "lag behind."
+  },
+  {
+   "at": 9.6,
+   "title": "Read from",
+   "accent": "the primary."
+  }
+ ],
+ "nodes": {
+  "w": {
+   "icon": "send",
+   "label": "Write",
+   "sub": "UPDATE row",
+   "num": "01",
+   "pill": {
+    "text": "commit OK",
+    "tone": "ok"
+   }
+  },
+  "p": {
+   "icon": "database",
+   "label": "Primary",
+   "sub": "writes WAL",
+   "num": "02",
+   "pill": {
+    "text": "WAL sent",
+    "tone": "a"
+   }
+  },
+  "r": {
+   "icon": "server",
+   "label": "Replica",
+   "sub": "replays WAL",
+   "num": "03",
+   "tone": "warn",
+   "pill": {
+    "text": "replaying…",
+    "tone": "muted"
+   }
+  },
+  "q": {
+   "icon": "file-text",
+   "label": "Read",
+   "sub": "SELECT row",
+   "num": "04",
+   "tone": "b",
+   "pill": {
+    "text": "querying…",
+    "tone": "muted"
+   }
+  }
+ },
+ "states": [
+  {
+   "at": 0,
+   "nodes": {
+    "q": {
+     "x": 496,
+     "y": 620,
+     "w": 660,
+     "h": 200,
+     "label": "Read returns the old row",
+     "pill": {
+      "text": "old row",
+      "tone": "b"
+     }
+    }
+   }
+  },
+  {
+   "at": 1.2,
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170
+    }
+   }
+  },
+  {
+   "at": 1.9,
+   "edges": [
+    [
+     "w",
+     "p",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170
+    },
+    "w": {
+     "x": 262,
+     "y": 480,
+     "w": 380,
+     "h": 170,
+     "enter": "left"
+    },
+    "p": {
+     "x": 730,
+     "y": 480,
+     "w": 380,
+     "h": 170,
+     "delay": 0.9
+    }
+   }
+  },
+  {
+   "at": 3.8,
+   "edges": [
+    [
+     "w",
+     "p",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "p",
+     "r"
+    ]
+   ],
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170
+    },
+    "w": {
+     "x": 262,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "p": {
+     "x": 730,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "r": {
+     "x": 730,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "delay": 0.8
+    }
+   }
+  },
+  {
+   "at": 5.4,
+   "edges": [
+    [
+     "w",
+     "p",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "p",
+     "r"
+    ]
+   ],
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170
+    },
+    "w": {
+     "x": 262,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "p": {
+     "x": 730,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "r": {
+     "x": 730,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "lag 1.2 s",
+      "tone": "warn"
+     },
+     "glow": true
+    }
+   }
+  },
+  {
+   "at": 5.9,
+   "edges": [
+    [
+     "w",
+     "p",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "p",
+     "r"
+    ],
+    [
+     "q",
+     "r",
+     {
+      "tone": "b",
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170
+    },
+    "w": {
+     "x": 262,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "p": {
+     "x": 730,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "r": {
+     "x": 730,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "lag 1.2 s",
+      "tone": "warn"
+     }
+    }
+   }
+  },
+  {
+   "at": 6.9,
+   "edges": [
+    [
+     "w",
+     "p",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "p",
+     "r"
+    ],
+    [
+     "q",
+     "r",
+     {
+      "tone": "b",
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "old row",
+      "tone": "b"
+     },
+     "glow": true
+    },
+    "w": {
+     "x": 262,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "p": {
+     "x": 730,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "r": {
+     "x": 730,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "lag 1.2 s",
+      "tone": "warn"
+     }
+    }
+   }
+  },
+  {
+   "at": 8.6,
+   "edges": [
+    [
+     "w",
+     "p",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "p",
+     "r"
+    ],
+    [
+     "q",
+     "p",
+     {
+      "tone": "ok",
+      "route": "curve",
+      "dy2": 50
+     }
+    ]
+   ],
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "querying…",
+      "tone": "muted"
+     }
+    },
+    "w": {
+     "x": 262,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "p": {
+     "x": 730,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "r": {
+     "x": 730,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "lag 1.2 s",
+      "tone": "warn"
+     }
+    }
+   }
+  },
+  {
+   "at": 9.5,
+   "edges": [
+    [
+     "w",
+     "p",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "p",
+     "r"
+    ],
+    [
+     "q",
+     "p",
+     {
+      "tone": "ok",
+      "route": "curve",
+      "dy2": 50
+     }
+    ]
+   ],
+   "nodes": {
+    "q": {
+     "x": 262,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "new row",
+      "tone": "ok"
+     },
+     "tone": "ok"
+    },
+    "w": {
+     "x": 262,
+     "y": 480,
+     "w": 380,
+     "h": 170
+    },
+    "p": {
+     "x": 730,
+     "y": 480,
+     "w": 380,
+     "h": 170,
+     "glow": true
+    },
+    "r": {
+     "x": 730,
+     "y": 730,
+     "w": 380,
+     "h": 170,
+     "pill": {
+      "text": "lag 1.2 s",
+      "tone": "warn"
+     }
+    }
+   }
+  }
+ ],
+ "source": "From **the PostgreSQL docs** on streaming replication",
+ "packets": [
+  {
+   "path": [
+    "w",
+    "p"
+   ],
+   "start": 2.25,
+   "end": 2.85
+  },
+  {
+   "path": [
+    "p",
+    "r"
+   ],
+   "start": 4.1,
+   "end": 4.65
+  },
+  {
+   "path": [
+    "q",
+    "r"
+   ],
+   "start": 6.2,
+   "end": 6.9
+  },
+  {
+   "path": [
+    "q",
+    "p"
+   ],
+   "start": 8.9,
+   "end": 9.5
+  }
+ ],
+ "logs": [
+  {
+   "at": 0,
+   "x": 72,
+   "y": 850,
+   "w": 410,
+   "h": 170,
+   "title": "Evidence log",
+   "size": 28,
+   "newestFirst": true,
+   "cps": 45,
+   "lines": [
+    {
+     "at": 2.9,
+     "text": "committed",
+     "stamp": "00:00.0"
+    },
+    {
+     "at": 4.7,
+     "text": "replaying",
+     "stamp": "00:00.2"
+    },
+    {
+     "at": 6.9,
+     "text": "old row",
+     "stamp": "00:00.4",
+     "tone": "b"
+    },
+    {
+     "at": 9.5,
+     "text": "new row",
+     "stamp": "00:00.6",
+     "tone": "ok"
+    }
+   ]
+  }
+ ],
+ "checklists": [
+  {
+   "at": 7.2,
+   "x": 500,
+   "y": 850,
+   "w": 420,
+   "h": 170,
+   "title": "Read your own writes",
+   "items": [
+    {
+     "text": "Read from primary",
+     "activeAt": 7.6,
+     "doneAt": 8.5
+    },
+    {
+     "text": "Or wait for replica"
+    }
+   ]
+  }
+ ],
+ "cursor": [
+  {
+   "at": 7.0,
+   "x": 880,
+   "y": 1160
+  },
+  {
+   "at": 8.3,
+   "x": 532,
+   "y": 918,
+   "click": true
+  },
+  {
+   "at": 9.0,
+   "x": 600,
+   "y": 990,
+   "hide": true
+  }
+ ],
+ "camera": [
+  {
+   "at": 6.2,
+   "x": 540,
+   "y": 1050,
+   "scale": 1.04
+  },
+  {
+   "at": 8.0,
+   "x": 540,
+   "y": 960,
+   "scale": 1
+  }
+ ]
+}

@@ -37,7 +37,7 @@ approval.
 ## 4. One job each
 
 - Do your own job and none of your listed anti-jobs. A reviewer never rewrites; a writer never approves its own
-  work; only the operator runs upload scripts.
+  work; no agent runs an upload script. The main chat or the runner does, after the owner's approval.
 - Use only the tools and paths your agent file gives you.
 - **One writer per file (G10):** every record file has one owner. If a file you need changed belongs to another
   agent, say so in your hand-over instead of writing it.
@@ -57,8 +57,9 @@ approval.
 
 - Verdicts and results follow the fixed schema your agent file names. A malformed verdict counts as FAIL.
 - Every accuracy flag quotes the source line it relies on; a flag without a quote is dropped.
-- End with what you did, what you did not do, and every decision waiting on the owner, each one answerable
-  from the message alone.
+- End with your result: done, failed or could not check, with one line why. Then what you did not do, and
+  anything only the owner can decide or answer. The main chat or the runner shows it to the owner, using
+  `.claude/shared/hand-over.md`.
 - Log the run (G17) where your agent file says.
 
 ## 7. Changing these rules

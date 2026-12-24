@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `.claude/shared/`: the steps for every kind of piece (`workflow.md`), the voice rules (`voice.md`), titles and first lines (`openings.md`) and the hand-over message (`hand-over.md`), each in one place.
+- `scripts/approve.py` and `.claude/hooks/approval_gate.py` (G11): spending voice credits, an upload and a month plan need the owner's yes, read from what the owner typed after the question. A changed file needs a new yes. The hook refuses voice generation without it.
+- `scripts/lessons.py` (G19, G21): a lesson becomes a rule in one file after the owner's yes, is marked as covered, or is dropped. Lists changes that are due for a check after 14 days.
+- `scripts/checks.py`: `piece` (length, footer, open markers, copied text), `image` (numbers on a card against the approved text), `links`, `target` (a 7-day target from past results) and `plan` (a month plan: hours add up, targets come from past results).
+- `scripts/team_log.py health` (G18): silent agents, repeated fails, runs that never finished and unusual usage. A number nobody recorded is called missing, never zero.
+- `scripts/published_list.py`: writes one list of what is already published.
+- `video-shorts`: ten looks (`assets/looks.json`, one example each), guides for looks and the spec, and `check_short.py` (G31), which checks the take against the approved words, similarity to the last ten Shorts, and text outside its card.
+- `video-thumbnail`: `--spec <file.json>` describes a thumbnail in a file instead of command options (`thumb_spec.py`).
 - `scripts/publish-skills.json`: `agent-forge` and `prove-skill` are published to AIDevBuilds/skills as the `agent-kit` plugin (0.1.0), so they can be installed in any project. The empty `writing` plugin is dropped.
 - `run_skill_tests.py --skills-dir`: tests skills kept outside `.claude/skills/`, for example in `plugins/<name>/skills`. `new --private` refuses to write when `private/` is not git-ignored.
 - `lint_agent_files.py` with no file named also checks `plugins/*/` and top-level `agents/` and `skills/`.
@@ -29,6 +37,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `.claude/hooks/guard_plugin_cache.py` (PreToolUse): refuses edits to installed plugin copies under `~/.claude/plugins/`, which are lost on the next update, and points to the source repo. Tests in `test_guard_plugin_cache.py`, run by CI and `setup-github.sh`.
 
 ### Changed
+- `blog-images`, `video-shorts` and `video-thumbnail`: rewritten to be shorter, with a "Done when" for each step, and pinned to `claude-sonnet-5-6`. `topic-scout` and `video-scout` use the same pin.
+- The disclaimer goes on articles and newsletter issues only, not on X posts, LinkedIn posts or video descriptions.
+- Hooks also recognise an agent that was started by itself (`claude -p --agent`), so the stop switch and the file owners apply to it. Helpers of Claude Code itself are no longer logged as agent runs.
 - `blog-writer`: before an article's outline, asks one short round of questions about the author's own view, never about their job, and saves the answers in `author-angle.md`. First-person opinions in the outline and draft must trace to an answer. The outline now goes through `copy-reviewer` (at most 2 rounds) before you see it.
 - `video-scriptwriter`: a full video reuses the article's `author-angle.md`, or asks the same questions when there is none.
 - `copy-reviewer`: takes its word list from `scripts/voice_rules.json`. Words with a technical sense are blocking only as filler, and wordy phrases no longer count as a sign of generated text. Pinned to `claude-opus-5-6`. Three public eval cases added (05 to 07).

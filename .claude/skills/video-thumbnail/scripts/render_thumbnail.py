@@ -40,6 +40,9 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thumb_spec import expand  # noqa: E402
+
 SKILL_DIR = Path(__file__).resolve().parents[1]
 # .claude/skills/video-thumbnail -> repo root
 REPO_ROOT = SKILL_DIR.parents[2]
@@ -368,7 +371,9 @@ def main():
     parser.add_argument("--screenshot",   default=None, help="Image for the right panel instead of a code snippet")
     parser.add_argument("--output",       default=None, help="Override the output path")
 
-    args = parser.parse_args()
+    parser.add_argument("--spec", help="JSON file with these options as keys, e.g. {\"video\": \"01\", \"title\": \"...\"}")
+
+    args = parser.parse_args(expand(sys.argv[1:]))
     cfg = load_config()
 
     video_num = args.video.zfill(2)

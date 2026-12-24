@@ -2,8 +2,10 @@
 """Tests for log_run.py and scripts/team_log.py. Run with:  python3 .claude/hooks/test_log_run.py"""
 
 import argparse
+import datetime as dt
 import io
 import json
+import os
 import sys
 import tempfile
 from contextlib import redirect_stdout
@@ -19,6 +21,53 @@ PAYLOAD = {"hook_event_name": "SubagentStop", "session_id": "s1", "agent_id": "a
            "agent_type": "content-pipeline:reviewer", "transcript_path": "/never/read",
            "background_tasks": [{"id": "a9", "description": "Review the X post", "status": "running"},
                                 {"id": "zz", "description": "other"}]}
+
+
+def health_checks() -> list[tuple[str, bool]]:
+    """One team: writer ran, reviewer failed twice and has one huge run, seo is silent, one run never finished."""
+    now, out = dt.datetime.now(dt.timezone.utc), []
+    ago = lambda **k: (now - dt.timedelta(**k)).isoformat()
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        log, team, rec = tmp / "runs.jsonl", tmp / "agents", tmp / "projects"
+        team.mkdir()
+        for name in ("writer", "reviewer", "seo"):
+            (team / f"{name}.md").write_text("x")
+
+        def run(i, agent, new, finished=True, days=1, usage=True):
+            d = rec / "s1" / "subagents"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f"agent-{i}.meta.json").write_text(json.dumps({"agentType": agent, "description": f"task {i}", "finished": finished}))
+            msg = {"type": "assistant", "timestamp": ago(days=days), "message": {"id": "m1", "content": "private words"}}
+            if usage:
+                msg["message"]["usage"] = {"input_tokens": 1, "cache_creation_input_tokens": new - 2, "output_tokens": 1, "cache_read_input_tokens": 7}
+            (d / f"agent-{i}.jsonl").write_text((json.dumps(msg) + "\n") * 3 + '{"half a li')
+
+        check = lambda: team_log.health(7, log, team, rec, now)
+        out.append(("health: nothing to read is not fine", check()[0] == 2))
+        line = lambda **k: json.dumps({"ts": ago(days=1), "event": "subagent_stop", **k}) + "\n"
+        for i in range(6):
+            run(f"r{i}", "reviewer", 100)
+        run("big", "plugin:reviewer", 1000)
+        run("w1", "writer", 500, usage=False)
+        run("w2", "writer", 500, finished=False)
+        log.write_text(json.dumps({"ts": ago(days=20), "event": "agent_start", "agent_type": "seo"}) + "\n" + line(agent_type="unknown", agent_id="zz")
+                       + "".join(line(agent_type="reviewer", agent_id=i) for i in ["big", *(f"r{i}" for i in range(6))]) + "broken\n")
+        code, lines = check()
+        text = "\n".join(lines)
+        out.append(("health: silent agent named with its last run", code == 1 and "silent: seo, last run" in text and "silent: writer" not in text))
+        out.append(("health: a run that never finished", "never finished: writer, task w2" in text))
+        out.append(("health: a run the log missed", "not in the run log: 2 finished run(s) of writer" in text))
+        out.append(("health: 10 times the usual, and one message counted once", "used 10.0 times the usual: reviewer, task big" in text))
+        out.append(("health: no recorded result is missing, not zero fails", "fails: missing" in text and "usage of 1 run(s): missing" in text))
+        out.append(("health: broken line reported, no text from a run shown", "1 line(s) of the run log" in text and "private" not in text and "unknown" not in text))
+        with log.open("a") as f:
+            f.write(line(agent_type="reviewer", result="FAIL") + line(agent_type="reviewer", result="ERROR", note="no verdict") + line(agent_type="writer", result="FAIL"))
+        text = "\n".join(check()[1])
+        out.append(("health: two fails are repeated, one is not", "repeated fails: reviewer, 2 of 2 runs, last: no verdict" in text and "repeated fails: writer" not in text))
+        text = "\n".join(team_log.health(7, log, team, tmp / "none", now)[1])
+        out.append(("health: without the records, usage is missing", "usage and unfinished runs: missing" in text))
+    return out
 
 
 def main() -> int:
@@ -49,6 +98,12 @@ def main() -> int:
         with redirect_stdout(out):
             rc = log_run.main()
         checks.append(("junk input: exit 0, no output", rc == 0 and out.getvalue() == ""))
+        os.environ["CLAUDE_PROJECT_DIR"] = str(tmp)
+        for kind in (None, "writer"):
+            sys.stdin = io.StringIO(json.dumps(dict(PAYLOAD, agent_type=kind, cwd=str(tmp))))
+            log_run.main()
+        hooked = (tmp / log_run.LOG_REL).read_text().splitlines()
+        checks.append(("a helper without an agent type is not logged", len(hooked) == 1 and '"writer"' in hooked[0]))
 
         a = argparse.Namespace(agent="reviewer", piece="p1", result="PASS", tokens=1200, minutes=2.5, note=None)
         team_log.add_run(a, log)
@@ -64,6 +119,7 @@ def main() -> int:
         rows = (piece / "decisions.tsv").read_text().splitlines()
         checks.append(("decision log: header once, one row each", rows[0] == "date\tstep\tchoice\twhy\twho" and len(rows) == 3))
         checks.append(("tabs and newlines kept out of cells", all(len(r.split("\t")) == 5 for r in rows)))
+    checks += health_checks()
     bad = [n for n, ok in checks if not ok]
     for n in bad:
         print("FAILED:", n)

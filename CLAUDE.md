@@ -31,8 +31,8 @@ employer names), not even anonymised or "inspired by"; never ask the author for 
 internal example; never read employer documents such as policies or contracts, ask
 for the author's own summary instead; and flag any novel technique or code for the
 author to clear before publishing, since work contracts often claim inventions. Add
-`identity.disclaimer` from config as a footer on every post. Video descriptions leave it
-out: the channel description carries it.
+`identity.disclaimer` from config as a footer on articles and newsletter issues only. X posts,
+LinkedIn posts and video descriptions leave it out.
 
 **Never invent facts for published content.** Drafts and scripts use `[NEEDS: ...]`
 markers for anything only the author would know (a personal opinion, a public
@@ -66,6 +66,7 @@ writing it well at the wrong level.
                     owner_map.py — one writer per file for subagents (map: private/team/owners.json)
                     git_safety.py — agents only read git; nobody skips hooks or force-pushes main
                     no_delete.py — no hard deletes outside scratch; scripts/trash.py moves to private/trash/
+                    approval_gate.py — no voice credits without the owner's recorded yes (scripts/approve.py)
                     log_run.py — one start and one finish line per agent run (private/team/runs.jsonl)
                     move_pointers.py — after a move, names untracked files still using the old path
   settings.json     committed: permission rules + the guard hooks (docs/TEAM_GUARDS.md lists them)
@@ -79,10 +80,13 @@ video-data/         generated scripts, SEO, thumbnails, Shorts; .cache/ = scratc
 private/            your rule files, analytics, notes (gitignored)
 scripts/            validate.py (CI checks), setup-github.sh, publish-skills.py (copies shared
                     skills to the plugin marketplace; dry run by default)
+                    approve.py (records the owner's yes from the chat, for voice takes, uploads and the month plan)
+                    lessons.py (a lesson becomes a rule in one file after the owner's yes, or is dropped)
                     trash.py (moves files to private/trash/<date>/; nothing is hard-deleted)
-                    team_log.py (run log lines and per-piece decisions.tsv rows)
-                    checks.py (content-limit and voice scan before review; words in
+                    team_log.py (run log, per-piece decisions.tsv rows, `health`: weekly check of all agents)
+                    checks.py (content-limit, voice, length, footer, link and month-plan checks; words in
                     voice_rules.json), agent_checks.py (pre-commit)
+                    published_list.py (writes blog-data/published-list.md: what is already out)
 .claude-plugin/     plugin.json, so a marketplace can list this repo as the content-pipeline plugin
 .venv/              one shared venv for every skill
 ```

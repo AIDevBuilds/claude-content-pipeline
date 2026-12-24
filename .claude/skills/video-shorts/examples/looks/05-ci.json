@@ -1,0 +1,147 @@
+{
+ "look": "ci",
+ "eyebrow": "Think in systems / modular monolith",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "Billing reached into accounts.",
+   "accent": "CI said no."
+  },
+  {
+   "at": 9.4,
+   "title": "Use the public API.",
+   "accent": "CI said yes."
+  }
+ ],
+ "nodes": {},
+ "states": [
+  {
+   "at": 0,
+   "nodes": {}
+  }
+ ],
+ "source": "From the article **a sample post**",
+ "rows": [
+  {
+   "at": 0,
+   "x": 72,
+   "y": 384,
+   "w": 800,
+   "style": "steps",
+   "rows": [
+    {
+     "text": "commit",
+     "at": 0.6,
+     "status": "ok",
+     "statusAt": 0.6
+    },
+    {
+     "text": "tests",
+     "at": 1.0,
+     "timeline": [
+      {
+       "at": 1.0,
+       "status": "run"
+      },
+      {
+       "at": 1.9,
+       "status": "ok"
+      }
+     ]
+    },
+    {
+     "text": "import linter",
+     "sub": "billing → accounts.internal",
+     "at": 0,
+     "timeline": [
+      {
+       "at": 0,
+       "status": "bad"
+      },
+      {
+       "at": 6.6,
+       "status": "run"
+      },
+      {
+       "at": 7.8,
+       "status": "ok"
+      }
+     ]
+    },
+    {
+     "text": "merge",
+     "at": 2.4,
+     "timeline": [
+      {
+       "at": 2.4,
+       "status": "run"
+      },
+      {
+       "at": 3.2,
+       "status": "bad"
+      },
+      {
+       "at": 8.0,
+       "status": "run"
+      },
+      {
+       "at": 8.9,
+       "status": "ok"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tags": [
+  {
+   "at": 3.6,
+   "until": 6.4,
+   "x": 560,
+   "y": 700,
+   "w": 330,
+   "text": "BLOCKED",
+   "style": "stamp",
+   "size": 44
+  },
+  {
+   "at": 5.2,
+   "x": 450,
+   "y": 400,
+   "w": 420,
+   "text": "fix: billing → accounts.api",
+   "style": "pill",
+   "size": 30,
+   "tone": "ok"
+  },
+  {
+   "at": 9.0,
+   "x": 560,
+   "y": 700,
+   "w": 330,
+   "text": "MERGED",
+   "style": "stamp",
+   "size": 44,
+   "tone": "ok"
+  }
+ ],
+ "camera": [
+  {
+   "at": 2.8,
+   "x": 420,
+   "y": 1000,
+   "scale": 1.04
+  },
+  {
+   "at": 4.8,
+   "x": 540,
+   "y": 960,
+   "scale": 1
+  }
+ ]
+}

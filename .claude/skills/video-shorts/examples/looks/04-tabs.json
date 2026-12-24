@@ -1,0 +1,226 @@
+{
+ "look": {
+  "preset": "tabs",
+  "chrome": [
+   {
+    "kind": "browser",
+    "x": 72,
+    "y": 390,
+    "w": 410,
+    "h": 380,
+    "label": "run 1"
+   },
+   {
+    "kind": "browser",
+    "x": 510,
+    "y": 390,
+    "w": 410,
+    "h": 380,
+    "label": "run 2",
+    "at": 1.4,
+    "border": "b",
+    "borderAt": 3.6
+   }
+  ]
+ },
+ "eyebrow": "What AI gets wrong / LLM judge",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "Swap the order.",
+   "accent": "The verdict flips."
+  },
+  {
+   "at": 9.2,
+   "title": "Run both orders.",
+   "accent": "Keep what agrees."
+  }
+ ],
+ "nodes": {
+  "a1": {
+   "icon": "x",
+   "label": "A",
+   "kind": "tile",
+   "tone": "a"
+  },
+  "b1": {
+   "icon": "x",
+   "label": "B",
+   "kind": "tile",
+   "tone": "warn"
+  },
+  "b2": {
+   "icon": "x",
+   "label": "B",
+   "kind": "tile",
+   "tone": "warn"
+  },
+  "a2": {
+   "icon": "x",
+   "label": "A",
+   "kind": "tile",
+   "tone": "a"
+  }
+ },
+ "states": [
+  {
+   "at": 0,
+   "nodes": {
+    "a1": {
+     "x": 182,
+     "y": 545,
+     "w": 170,
+     "h": 140
+    },
+    "b1": {
+     "x": 372,
+     "y": 545,
+     "w": 170,
+     "h": 140
+    }
+   }
+  },
+  {
+   "at": 2.0,
+   "stagger": 0.35,
+   "nodes": {
+    "a1": {
+     "x": 182,
+     "y": 545,
+     "w": 170,
+     "h": 140
+    },
+    "b1": {
+     "x": 372,
+     "y": 545,
+     "w": 170,
+     "h": 140
+    },
+    "b2": {
+     "x": 620,
+     "y": 545,
+     "w": 170,
+     "h": 140,
+     "from": "b1"
+    },
+    "a2": {
+     "x": 810,
+     "y": 545,
+     "w": 170,
+     "h": 140,
+     "from": "a1"
+    }
+   }
+  },
+  {
+   "at": 5.4,
+   "nodes": {
+    "a1": {
+     "x": 182,
+     "y": 545,
+     "w": 170,
+     "h": 140,
+     "tone": "ok",
+     "glow": true
+    },
+    "b1": {
+     "x": 372,
+     "y": 545,
+     "w": 170,
+     "h": 140,
+     "opacity": 0.45
+    },
+    "b2": {
+     "x": 620,
+     "y": 545,
+     "w": 170,
+     "h": 140,
+     "tone": "ok",
+     "glow": true
+    },
+    "a2": {
+     "x": 810,
+     "y": 545,
+     "w": 170,
+     "h": 140,
+     "opacity": 0.45
+    }
+   }
+  }
+ ],
+ "source": "A bias reported in **a public paper**",
+ "bigs": [
+  {
+   "at": 0,
+   "x": 100,
+   "y": 650,
+   "w": 360,
+   "size": 52,
+   "text": "A wins"
+  },
+  {
+   "at": 3.6,
+   "x": 538,
+   "y": 650,
+   "w": 360,
+   "size": 52,
+   "text": "B wins",
+   "tone": "b"
+  },
+  {
+   "at": 6.4,
+   "x": 72,
+   "y": 1140,
+   "w": 848,
+   "size": 72,
+   "align": "center",
+   "tone": "b",
+   "label": "SAME VERDICT IN BOTH ORDERS",
+   "count": {
+    "from": 100,
+    "to": 50,
+    "dur": 1.6,
+    "suffix": "%"
+   }
+  }
+ ],
+ "tags": [
+  {
+   "at": 4.3,
+   "x": 600,
+   "y": 704,
+   "w": 300,
+   "text": "FLIPPED",
+   "style": "stamp",
+   "size": 28
+  },
+  {
+   "at": 9.6,
+   "x": 72,
+   "y": 1252,
+   "w": 848,
+   "text": "A flip means: not sure.",
+   "style": "rule",
+   "size": 30
+  }
+ ],
+ "camera": [
+  {
+   "at": 4.2,
+   "x": 715,
+   "y": 1240,
+   "scale": 1.04
+  },
+  {
+   "at": 5.8,
+   "x": 540,
+   "y": 960,
+   "scale": 1
+  }
+ ]
+}

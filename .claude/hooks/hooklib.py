@@ -40,9 +40,11 @@ def project_dir(payload: dict) -> Path:
 
 
 def agent_type(payload: dict) -> str | None:
-    """The subagent's type without any plugin prefix ("content-pipeline:operator" -> "operator").
-    None in the main session, whose payload carries no agent_id."""
-    if not payload.get("agent_id"):
+    """The agent's type without any plugin prefix ("content-pipeline:operator" -> "operator").
+    None in the owner's own session, whose payload carries neither field. An agent started by a
+    chat has agent_id and agent_type; one started by itself (`claude -p --agent`) has only
+    agent_type, so either field marks an agent."""
+    if not (payload.get("agent_id") or payload.get("agent_type")):
         return None
     return (payload.get("agent_type") or "unknown").split(":")[-1]
 

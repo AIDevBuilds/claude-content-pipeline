@@ -1,104 +1,79 @@
 ---
 name: blog-images
-description: Generates on-brand technical diagrams, hero images and card-grid infographics for blog posts and social posts, written as hand-crafted SVG and rasterized to PNG via a local script — not an AI image generator. Called by blog-writer during drafting/finalizing whenever a post has a structural concept (a stack, a comparison, a flow, a decision) that a diagram would make clearer than prose alone. Can also be invoked standalone: "generate images for this post."
+description: Use when an article, newsletter or social post needs a diagram, cover, card or infographic, or for "generate images for this post". Makes on-brand SVG and PNG files from code and templates, never with an AI image model. Not for YouTube thumbnails; that is video-thumbnail.
+model: claude-sonnet-5-6
 ---
 
-# Blog Images
+# Blog images
 
-## Why code, not an AI image generator
-AI image generators drift stylistically from post to post — different palettes,
-different linework, a different "vibe" each time, because nothing enforces
-consistency between generations. Diagrams built as SVG from a fixed palette and a
-fixed set of layout rules don't drift: the same input rules produce the same visual
-language every time. That consistency is the entire point of this skill. Do not
-fall back to an AI image generator even if one becomes available — hand-written SVG
-is the method, not a workaround.
+Images from an AI model drift: another palette, other line work, another feel each time. These are drawn from code with a
+fixed palette and fixed layout rules, so every image looks like part of one set. Keep it that way, even when an image model
+is available.
 
-## Setup (once per machine)
+Paths below use `blog-data/`. If `output.blogDir` in config names another folder, use that.
+
+**Setup, once per machine:** `./setup.sh` from the repo root. It creates `.venv` and checks the cairo library
+(`brew install cairo`, or `apt-get install libcairo2`).
+
+## Read first
+
+1. `config.json`: `brand.diagram`, `brand.mark`, `output`. Every colour comes from there; a missing one is reported, not invented.
+2. The approved text the image belongs to. Every fact on an image is published content: it must be in that text or in a
+   checked source.
+
+## Steps
+
+### 1. Decide whether it needs an image
+Yes, when the idea has a shape: a stack, a pipeline, two things side by side, a decision, a list of parallel items. No, when
+the prose already does the job. An article usually gets one hero image and up to two diagrams; more means too many ideas.
+Done when: each image has a place and one sentence on what it shows that the text can't, or the answer is "no image".
+
+### 2. Pick the kind
+
+| The idea is | Make | Guide |
+|---|---|---|
+| 4 to 8 parallel items | Card grid, from a JSON spec | [references/cardgrid.md](references/cardgrid.md) |
+| A choice between two options | Split panel, same template | [references/cardgrid.md](references/cardgrid.md) |
+| An article's cover | Cover, same template | [references/cardgrid.md](references/cardgrid.md) |
+| Steps in order, with a gate or a loop back | Flow, from a JSON spec; can be animated | [references/flow.md](references/flow.md) |
+| Anything else: a stack, layers, a request path | SVG by hand | [references/palette.md](references/palette.md) |
+
+Done when: one kind is chosen and only its guide is open.
+
+### 3. Write the spec or the SVG
+- Blog diagrams use the light palette (`brand.diagram.light`, falling back to `brand.diagram`); dark only when the author asks.
+- Sizes for SVG by hand: hero 1600x840; inline 1200x675, taller for a vertical stack.
+- Label things on the diagram. If it needs a legend, it shows too much.
+- Symbols are simple shapes (arrow, dot, bracket) or Lucide line icons from `assets/icons/lucide/`, in a palette colour. No emoji,
+  no icon fonts.
+- Too much text for the template: cut an item or split the image, and say so. Never shrink the type to make it fit.
+
+Done when: the file is in `blog-data/images/` (JSON specs in `specs/`) and every number in it is in the approved text.
+
+### 4. Render it
+For SVG by hand (the guides hold the commands for cards and flows):
 ```bash
-./setup.sh          # from the repo root
+.claude/skills/blog-images/scripts/render_svg.sh blog-data/images/<slug>.svg blog-data/images/<slug>.png 1600
 ```
-This creates the shared `.venv` and checks that `cairosvg` can actually load the
-native cairo library. If it reports cairo missing, install it (`brew install cairo`
-on macOS, `apt-get install libcairo2` on Debian/Ubuntu) and re-run. `scripts/render_svg.sh`
-prints the same guidance if it hits the problem later.
+An error about text that doesn't fit is about the text: shorten it and render again. Keep the source file next to the PNG, so
+the image can be changed later.
+Done when: the PNG exists and the command exited 0.
 
-## Workflow
+### 5. Look at it at reading size
+Read the PNG and judge it at about 700 pixels wide, as it appears in an article or a feed.
+Done when: every label reads at that size, nothing is cut or overlaps, and each arrow points the way the text says.
 
-Paths below use the default output folder `blog-data/`; if `output.blogDir` in
-config names another folder, use that instead.
+### 6. Place it
+Add `![alt text](images/<slug>.png)` at its spot in `blog-data/draft.md`, relative to the draft's own folder. The alt text says
+what the image shows, in 8 words or more, for someone who can't see it.
+Done when: the link opens from the draft's folder.
 
-**1. Identify image opportunities from the draft/outline.**
-Don't force a diagram where prose already does the job. Look specifically for:
-- A concept that's inherently structural (a stack, a layered model, a pipeline).
-- A comparison or contrast between exactly 2 things (a before/after, two primitives).
-- A decision flow (if X, use Y; if not, use Z).
+### 7. Report
+List each image: file, place, alt text, and any wording the author hasn't seen yet.
+Done when: the author can approve or refuse each image from the list alone.
 
-Typical output: one hero image (the post's core concept rendered visually) plus 0-2
-inline diagrams for genuinely structural sections. More than that usually means the
-post has too many ideas, not too few pictures.
-
-**2. Write the SVG by hand.** Blog diagrams use the **light palette by default**:
-`brand.diagram.light` (keys it doesn't set fall back to `brand.diagram`), so the article
-matches the light social images. Use the dark palette only when the author asks for it.
-Read `brand.diagram` in `config.json` at the repo root
-for every colour — never invent a hex value inline, and never hardcode one that
-should come from config. [references/palette.md](references/palette.md) explains
-what each token is for and the layout rules that go with it. Target canvases:
-- Hero image: 1600×840 (roughly matches common social-card proportions)
-- Inline diagram: 1200×675, or taller if the content is a vertical stack
-
-**3. Render to PNG:**
-```bash
-.claude/skills/blog-images/scripts/render_svg.sh \
-    blog-data/images/<slug>.svg \
-    blog-data/images/<slug>.png \
-    1600
-```
-Save both the `.svg` source and the rendered `.png` under `blog-data/images/`
-(the script creates the directory). Keep the SVG source — it is what makes the
-diagram editable later instead of a dead asset.
-
-That folder is for the article in progress only. After the article is published,
-its images move to `blog-data/archive/<date>-<slug>/images/`, sorted by use:
-inline diagrams at the top of `images/`, and social images in `x/`, `linkedin/`,
-`newsletter/` (or `social/` if used on more than one platform), with specs in
-`specs/`. An image for a post about an already-archived article is saved straight
-into that article's platform folder. Brand images (banners, publication social
-images) go in `<output.brandDir>/<platform>/` when `output.brandDir` is set in config. The blog-writer skill's "Output
-location" section has the full layout.
-
-**4. Wire it into the draft.** Add `![alt text](images/<slug>.png)` at the right spot
-in `blog-data/draft.md`. The path stays relative to the draft's own folder, so it is
-`images/<slug>.png` and not `blog-data/images/<slug>.png`. Alt text should describe
-the diagram's content for a reader who can't see it (accessibility, and it's free
-SEO) — not a generic caption like "diagram".
-
-**Card-grid infographics.** For a list of 4 to 8 parallel items (kinds, failure
-modes, checks), use the fixed template instead of hand-writing SVG:
-`scripts/render_cardgrid.py` turns a small JSON spec into an on-brand SVG, portrait
-(1080×1350) for LinkedIn and X or landscape for the blog. Rules and commands:
-[references/cardgrid.md](references/cardgrid.md).
-
-**Flow diagrams.** For a process where order matters and work can loop back or wait
-at a gate, `scripts/render_flow.py` turns a JSON spec into an interactive HTML page
-and a PNG (landscape 1600×900 or portrait 1080×1350), rendered in headless Chromium,
-or, with a motion style, a looping GIF or MP4 for an occasional animated post.
-Used now and then, not on every post. Rules and commands:
-[references/flow.md](references/flow.md).
-
-**5. Check it at reading size.** Read the PNG back and judge it at roughly 700px
-wide, which is how it will appear inline. Text that is legible at 1600px can turn to
-mush at inline width.
-
-**6. Report back** a short list of every image generated: filename, intended
-placement (hero / after which section), and the alt text used, so the user can
-review before publishing.
-
-## Style notes beyond the palette
-- No emoji or icon fonts. A symbol is either a simple geometric shape (arrow, dot,
-  bracket) or a Lucide line icon from `assets/icons/lucide/` (ISC licence), stroked in a
-  palette colour.
-- Label things directly on the diagram rather than relying on a separate legend — if
-  a legend feels necessary, the diagram is trying to show too much.
-- Text should hold up scaled down, not just at full canvas size.
+## Where images live
+- `blog-data/images/` holds the article in progress. Once published, they move to `blog-data/archive/<date>-<slug>/images/`:
+  article diagrams at the top, then `x/`, `linkedin/`, `newsletter/`, `social/` (more than one platform) and `specs/`.
+- An image for a post about an archived article goes straight into that article's platform folder.
+- Banners and avatars go to `<output.brandDir>/<platform>/`, when it is set.

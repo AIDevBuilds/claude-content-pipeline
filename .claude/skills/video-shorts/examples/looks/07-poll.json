@@ -1,0 +1,178 @@
+{
+ "look": "poll",
+ "eyebrow": "Design question",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "One transaction, two modules.",
+   "accent": "Billing moves out."
+  },
+  {
+   "at": 9.6,
+   "title": "Outbox first.",
+   "accent": "Split later."
+  }
+ ],
+ "nodes": {
+  "inv": {
+   "icon": "table",
+   "label": "invoices",
+   "sub": "billing module",
+   "kind": "tile",
+   "tone": "dark"
+  },
+  "ord": {
+   "icon": "table",
+   "label": "orders",
+   "sub": "orders module",
+   "kind": "tile",
+   "tone": "dark"
+  }
+ },
+ "states": [
+  {
+   "at": 0,
+   "edges": [
+    [
+     "inv",
+     "ord",
+     {
+      "dash": true
+     }
+    ]
+   ],
+   "nodes": {
+    "inv": {
+     "x": 270,
+     "y": 850,
+     "w": 280,
+     "h": 120
+    },
+    "ord": {
+     "x": 722,
+     "y": 850,
+     "w": 280,
+     "h": 120
+    }
+   }
+  },
+  {
+   "at": 1.4,
+   "edges": [
+    [
+     "inv",
+     "ord",
+     {
+      "dash": true,
+      "tone": "b"
+     }
+    ]
+   ],
+   "nodes": {
+    "inv": {
+     "x": 212,
+     "y": 850,
+     "w": 280,
+     "h": 120,
+     "tone": "b",
+     "sub": "own database"
+    },
+    "ord": {
+     "x": 722,
+     "y": 850,
+     "w": 280,
+     "h": 120
+    }
+   }
+  }
+ ],
+ "groups": [
+  {
+   "at": 0,
+   "x": 98,
+   "y": 764,
+   "w": 796,
+   "h": 214,
+   "label": "one transaction",
+   "march": true,
+   "keys": [
+    {
+     "at": 1.9,
+     "x": 562,
+     "y": 764,
+     "w": 320,
+     "h": 214,
+     "label": "one transaction?",
+     "tone": "b"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "at": 3.9,
+   "x": 72,
+   "y": 990,
+   "w": 848,
+   "style": "poll",
+   "title": "What do you do?",
+   "rows": [
+    {
+     "text": "Transactional outbox now",
+     "at": 4.2,
+     "tone": "a",
+     "toneAt": 8.5
+    },
+    {
+     "text": "Keep it until you split",
+     "at": 4.6
+    }
+   ]
+  }
+ ],
+ "cursor": [
+  {
+   "at": 5.0,
+   "x": 860,
+   "y": 1250
+  },
+  {
+   "at": 6.0,
+   "x": 700,
+   "y": 1125
+  },
+  {
+   "at": 7.0,
+   "x": 700,
+   "y": 1240
+  },
+  {
+   "at": 8.4,
+   "x": 122,
+   "y": 1125,
+   "click": true
+  },
+  {
+   "at": 9.2,
+   "x": 200,
+   "y": 1200,
+   "hide": true
+  }
+ ],
+ "tags": [
+  {
+   "at": 2.0,
+   "x": 360,
+   "y": 884,
+   "w": 220,
+   "text": "no shared tx ✕",
+   "style": "pill",
+   "size": 28
+  }
+ ]
+}

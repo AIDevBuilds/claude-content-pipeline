@@ -6,6 +6,7 @@ Run log hook (G17): lines in private/team/runs.jsonl for every agent run.
   description and agent type the run is started with).
 - SubagentStop: {"event": "subagent_stop", "agent_type", "agent_id", "task" (when known),
   "summary" (the first 200 characters of the agent's final message)}.
+A stop without an agent type is a helper of Claude Code itself, not an agent, and is not logged.
 Every line also has "ts" and "session_id". Nothing is read from transcripts and nothing
 leaves the machine. Never blocks: any error is swallowed so a logging fault can't
 stop an agent. Add result, tokens or a note with `python3 scripts/team_log.py run ...`.
@@ -64,7 +65,7 @@ def main() -> int:
     try:
         payload = read_payload()
         event = (payload or {}).get("hook_event_name", "SubagentStop")
-        if payload and (event == "SubagentStop" or (event == "PreToolUse" and payload.get("tool_name") == "Agent")):
+        if payload and ((event == "SubagentStop" and payload.get("agent_type")) or (event == "PreToolUse" and payload.get("tool_name") == "Agent")):
             write(payload)
     except Exception:  # noqa: BLE001 - logging must never stop an agent
         pass

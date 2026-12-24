@@ -1,0 +1,734 @@
+{
+ "look": {
+  "preset": "hubapp",
+  "chrome": [
+   {
+    "kind": "app",
+    "x": 48,
+    "y": 290,
+    "w": 896,
+    "h": 1010,
+    "label": "cache-lab",
+    "badgeIcon": true,
+    "tabs": [
+     "request",
+     "lookup",
+     "replay"
+    ],
+    "activeTab": 0,
+    "tabAt": [
+     {
+      "at": 0,
+      "tab": 0
+     },
+     {
+      "at": 2.2,
+      "tab": 1
+     },
+     {
+      "at": 8.2,
+      "tab": 2
+     }
+    ]
+   }
+  ]
+ },
+ "eyebrow": "Explainer / caching",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "What one cache miss",
+   "accent": "costs the database."
+  },
+  {
+   "at": 9.4,
+   "title": "One miss.",
+   "accent": "Three trips."
+  }
+ ],
+ "nodes": {
+  "app": {
+   "icon": "bot",
+   "label": "App",
+   "sub": "REQUEST",
+   "pill": {
+    "text": "GET /order/42",
+    "tone": "a"
+   }
+  },
+  "hub": {
+   "icon": "package",
+   "label": "order/42",
+   "kind": "hub"
+  },
+  "c1": {
+   "icon": "package",
+   "label": "Cache",
+   "sub": "LOOKUP",
+   "pill": {
+    "text": "checking…",
+    "tone": "muted"
+   }
+  },
+  "db": {
+   "icon": "database",
+   "label": "Database",
+   "sub": "READ ROW",
+   "pill": {
+    "text": "waiting",
+    "tone": "muted"
+   }
+  },
+  "c2": {
+   "icon": "package",
+   "label": "Cache",
+   "sub": "WRITE BACK",
+   "controls": [
+    "Store",
+    "Skip"
+   ],
+   "pill": {
+    "text": "pending",
+    "tone": "muted"
+   }
+  }
+ },
+ "states": [
+  {
+   "at": 0,
+   "nodes": {
+    "app": {
+     "x": 496,
+     "y": 750,
+     "w": 520,
+     "h": 170,
+     "label": "Order 42 is not cached",
+     "sub": "INCOMING / CACHE MISS",
+     "pill": {
+      "text": "GET /order/42",
+      "tone": "b"
+     }
+    }
+   }
+  },
+  {
+   "at": 1.3,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150,
+     "delay": 0.35
+    }
+   }
+  },
+  {
+   "at": 2.2,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c1",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150
+    },
+    "c1": {
+     "x": 785,
+     "y": 650,
+     "w": 270,
+     "h": 150,
+     "from": "hub",
+     "delay": 0.7
+    }
+   }
+  },
+  {
+   "at": 3.3,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c1",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150
+    },
+    "c1": {
+     "x": 785,
+     "y": 650,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "MISS",
+      "tone": "b"
+     }
+    }
+   }
+  },
+  {
+   "at": 3.9,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c1",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "db",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150
+    },
+    "c1": {
+     "x": 785,
+     "y": 650,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "MISS",
+      "tone": "b"
+     }
+    },
+    "db": {
+     "x": 207,
+     "y": 920,
+     "w": 270,
+     "h": 150,
+     "from": "hub",
+     "delay": 0.6
+    }
+   }
+  },
+  {
+   "at": 5.0,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c1",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "db",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150
+    },
+    "c1": {
+     "x": 785,
+     "y": 650,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "MISS",
+      "tone": "b"
+     }
+    },
+    "db": {
+     "x": 207,
+     "y": 920,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "200 OK · 40 ms",
+      "tone": "ok"
+     }
+    }
+   }
+  },
+  {
+   "at": 5.7,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c1",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "db",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c2",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150
+    },
+    "c1": {
+     "x": 785,
+     "y": 650,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "MISS",
+      "tone": "b"
+     }
+    },
+    "db": {
+     "x": 207,
+     "y": 920,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "200 OK · 40 ms",
+      "tone": "ok"
+     }
+    },
+    "c2": {
+     "x": 785,
+     "y": 920,
+     "w": 270,
+     "h": 214,
+     "from": "hub",
+     "delay": 0.4
+    }
+   }
+  },
+  {
+   "at": 7.3,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c1",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "db",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c2",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150
+    },
+    "c1": {
+     "x": 785,
+     "y": 650,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "MISS",
+      "tone": "b"
+     }
+    },
+    "db": {
+     "x": 207,
+     "y": 920,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "200 OK · 40 ms",
+      "tone": "ok"
+     }
+    },
+    "c2": {
+     "x": 785,
+     "y": 920,
+     "w": 270,
+     "h": 214,
+     "active": 0,
+     "pill": {
+      "text": "stored",
+      "tone": "ok"
+     }
+    }
+   }
+  },
+  {
+   "at": 9.0,
+   "edges": [
+    [
+     "app",
+     "hub",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c1",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "db",
+     {
+      "route": "curve"
+     }
+    ],
+    [
+     "hub",
+     "c2",
+     {
+      "route": "curve"
+     }
+    ]
+   ],
+   "nodes": {
+    "app": {
+     "x": 207,
+     "y": 650,
+     "w": 270,
+     "h": 150
+    },
+    "hub": {
+     "x": 496,
+     "y": 790,
+     "w": 200,
+     "h": 150,
+     "glow": true
+    },
+    "c1": {
+     "x": 785,
+     "y": 650,
+     "w": 270,
+     "h": 150,
+     "pill": {
+      "text": "HIT",
+      "tone": "ok"
+     },
+     "glow": true
+    },
+    "db": {
+     "x": 207,
+     "y": 920,
+     "w": 270,
+     "h": 150,
+     "opacity": 0.35,
+     "pill": {
+      "text": "skipped",
+      "tone": "muted"
+     }
+    },
+    "c2": {
+     "x": 785,
+     "y": 920,
+     "w": 270,
+     "h": 214,
+     "active": 0,
+     "pill": {
+      "text": "stored",
+      "tone": "ok"
+     }
+    }
+   }
+  }
+ ],
+ "packets": [
+  {
+   "path": [
+    "app",
+    "hub"
+   ],
+   "start": 1.9,
+   "end": 2.4
+  },
+  {
+   "path": [
+    "hub",
+    "c1"
+   ],
+   "start": 2.7,
+   "end": 3.3
+  },
+  {
+   "path": [
+    "hub",
+    "db"
+   ],
+   "start": 4.3,
+   "end": 5.0
+  },
+  {
+   "path": [
+    "db",
+    "hub",
+    "c2"
+   ],
+   "start": 7.4,
+   "end": 8.4
+  },
+  {
+   "path": [
+    "app",
+    "hub",
+    "c1"
+   ],
+   "start": 8.3,
+   "end": 9.0
+  }
+ ],
+ "logs": [
+  {
+   "at": 0,
+   "x": 72,
+   "y": 1040,
+   "w": 440,
+   "h": 250,
+   "title": "Evidence log",
+   "size": 28,
+   "newestFirst": true,
+   "cps": 45,
+   "lines": [
+    {
+     "at": 0,
+     "text": "Order 42 asked",
+     "stamp": "00:00"
+    },
+    {
+     "at": 3.3,
+     "text": "Lookup: miss",
+     "stamp": "00:01",
+     "tone": "b"
+    },
+    {
+     "at": 5.0,
+     "text": "Row read",
+     "stamp": "00:03"
+    },
+    {
+     "at": 7.4,
+     "text": "Written back",
+     "stamp": "00:05"
+    },
+    {
+     "at": 9.0,
+     "text": "Next one: hit",
+     "stamp": "00:06",
+     "tone": "ok"
+    }
+   ]
+  }
+ ],
+ "checklists": [
+  {
+   "at": 0,
+   "x": 532,
+   "y": 1040,
+   "w": 388,
+   "h": 250,
+   "title": "What the miss costs",
+   "items": [
+    {
+     "text": "Look up the cache",
+     "activeAt": 2.2,
+     "doneAt": 3.3
+    },
+    {
+     "text": "Read the database",
+     "activeAt": 3.9,
+     "doneAt": 5.0
+    },
+    {
+     "text": "Write it back",
+     "activeAt": 5.7,
+     "doneAt": 7.3
+    },
+    {
+     "text": "Serve the next hit",
+     "activeAt": 8.0,
+     "doneAt": 9.0
+    }
+   ]
+  }
+ ],
+ "cursor": [
+  {
+   "at": 5.6,
+   "x": 900,
+   "y": 1240
+  },
+  {
+   "at": 6.9,
+   "x": 700,
+   "y": 948,
+   "click": true
+  },
+  {
+   "at": 8.2,
+   "x": 432,
+   "y": 324,
+   "click": true
+  },
+  {
+   "at": 9.0,
+   "x": 520,
+   "y": 420,
+   "hide": true
+  }
+ ],
+ "camera": [
+  {
+   "at": 9.6,
+   "x": 496,
+   "y": 1000,
+   "scale": 1.04
+  }
+ ]
+}
