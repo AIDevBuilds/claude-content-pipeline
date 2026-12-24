@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tests for guard_plugin_cache.py. Run with:  python3 .claude/hooks/test_guard_plugin_cache.py"""
+"""Tests for guard_plugin_cache.py. Run with:  python3 tests/hooks/test_guard_plugin_cache.py"""
 
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".claude" / "hooks"))
 from guard_plugin_cache import decide  # noqa: E402
 
 CACHE = "~/.claude/plugins/cache/aidevbuilds/dev/0.1.0/skills/create-pr/SKILL.md"

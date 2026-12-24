@@ -86,6 +86,8 @@ if example:
             local_cfg = json.loads(local.read_text(encoding="utf-8"))
             only_local = set(local_cfg) - set(example)
             only_example = set(example) - set(local_cfg)
+            old = sorted({"blogDir", "videoDir"} & set(local_cfg.get("output", {})))
+            check("config.json uses output.contentDir", not old, f"replace {', '.join(old)} with contentDir, see CHANGELOG.md")
             check("config.json and example share top-level keys",
                   not only_local and not only_example,
                   f"only in config.json: {sorted(only_local)}, "
@@ -94,6 +96,20 @@ if example:
             check("config.json parses", False, str(exc))
     else:
         print("  \033[2m·\033[0m config.json absent (expected in CI, it is gitignored)")
+
+
+# ── Data files ────────────────────────────────────────────────────────────────
+
+section("Data files")
+
+sys.path.insert(0, str(REPO / "scripts"))
+from schema_check import problems  # noqa: E402
+
+owners_schema = json.loads((REPO / "schemas/owners.schema.json").read_text(encoding="utf-8"))
+for rel in (".claude/hooks/owners.example.json", "private/team/owners.json"):
+    if (REPO / rel).is_file():
+        wrong = problems(json.loads((REPO / rel).read_text(encoding="utf-8")), owners_schema)
+        check(f"{rel} fits its schema", not wrong, "; ".join(wrong[:3]))
 
 
 # ── Claude Code settings ──────────────────────────────────────────────────────

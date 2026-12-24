@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for move_pointers.py. Run with:  python3 .claude/hooks/test_move_pointers.py"""
+"""Tests for move_pointers.py. Run with:  python3 tests/hooks/test_move_pointers.py"""
 
 import json
 import os
@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2] / ".claude" / "hooks"
 sys.path.insert(0, str(HERE))
 from move_pointers import memory_dir, note  # noqa: E402
 

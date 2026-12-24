@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for owner_map.py. Run with:  python3 .claude/hooks/test_owner_map.py"""
+"""Tests for owner_map.py. Run with:  python3 tests/hooks/test_owner_map.py"""
 
 import json
 import os
@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".claude" / "hooks"))
 from owner_map import decide  # noqa: E402
 
 MAP = {"owners": {

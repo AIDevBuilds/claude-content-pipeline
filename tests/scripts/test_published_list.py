@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/published_list.py. No network: every source is planted. Run: python3 .claude/hooks/test_published_list.py"""
+"""Tests for scripts/published_list.py. No network: every source is planted. Run: python3 tests/scripts/test_published_list.py"""
 import json
 import sys
 import tempfile

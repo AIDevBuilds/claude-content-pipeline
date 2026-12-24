@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as t:
 
     def put(where, **rec):
         (c / where).mkdir(parents=True, exist_ok=True)
-        if rec: (c / where / "record.json").write_text(json.dumps(rec))
+        if rec: (c / where / "record.json").write_text(json.dumps({"link": None, "related": [], **rec}))
     ok("no content folder is not a pass", go()[0] == 2)
     put("published/shorts/2026-12-11-a", type="short", number=10, title="A | B", status="published", date="2026-12-11", link=None)
     put("published/shorts/2026-12-16-b", type="short", number=11, title="Newer", status="published", date="2026-12-16", link="https://example.com/b")
@@ -42,5 +42,7 @@ with tempfile.TemporaryDirectory() as t:
     ok("a folder without a record is named, and still listed", rc == 1 and "published/x/2026-12-01-d: no readable" in out and "2026-12-01-d" in (c / "index.md").read_text(), out)
     put("published/x/2026-12-01-d", type="linkedin", title="D", status="active", date="2026-12-02"); rc, out = go()
     ok("a record that contradicts its folder is named", rc == 1 and out.count("LOOK") == 3, out)
+    put("published/x/2026-12-01-d", type="x", title="D", status="published", date="2026-12-01", colour="red"); rc, out = go()
+    ok("a field that isn't in the schema is named", rc == 1 and "colour is not an allowed field" in out, out)
 print(f"{sum(res)}/{len(res)} passed")
 sys.exit(not all(res))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for approval_gate.py and scripts/approve.py. Run with:  python3 .claude/hooks/test_approval_gate.py
+"""Tests for approval_gate.py and scripts/approve.py. Run with:  python3 tests/hooks/test_approval_gate.py
 Nothing is spent or sent: only made-up files in a temporary folder."""
 import datetime as dt
 import json
@@ -11,7 +11,7 @@ from argparse import Namespace
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2] / ".claude" / "hooks"
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts")]
 import approve as A  # noqa: E402
 from approval_gate import decide  # noqa: E402

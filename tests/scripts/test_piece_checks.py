@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for `piece`, `links` and `target` in scripts/checks.py. Each case is a mistake that once got through.
-Run with:  python3 .claude/hooks/test_piece_checks.py      No network: pages are planted."""
+Run with:  python3 tests/scripts/test_piece_checks.py      No network: pages are planted."""
 
 import io
 import json

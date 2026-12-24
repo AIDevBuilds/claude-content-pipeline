@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/checks.py: limits (G25) and voice. Run with:  python3 .claude/hooks/test_checks.py
+"""Tests for scripts/checks.py: limits (G25) and voice. Run with:  python3 tests/scripts/test_checks.py
 
 Uses its own planted terms; the real private list is never read here."""
 
