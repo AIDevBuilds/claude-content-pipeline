@@ -35,6 +35,10 @@ jobs:
       - name: Test every guard hook
         run: for t in .claude/hooks/test_*.py; do echo "== $t"; python3 "$t" || exit 1; done
 
+      # check_short.py measures real sound files.
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+
       - name: Test skill scripts
         run: for t in .claude/skills/*/scripts/test_*.py; do echo "== $t"; python3 "$t" || exit 1; done
 
