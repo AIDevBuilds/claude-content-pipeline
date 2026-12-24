@@ -1,3 +1,8 @@
+---
+paths:
+  - "content/active/**"
+---
+
 # Openings: titles, first lines and hooks
 
 **Read by:** whoever writes (the Writer, or the chat using a writing skill) and the Reviewer. How the rest of the piece

@@ -14,7 +14,7 @@ Paths below use `video-data/`, the default. If `output.videoDir` in config names
 
 ## Read first
 
-1. [team-rules.md](../../team-rules.md): limits, honest claims, the owner's approvals.
+1. [core.md](../../rules/core.md): limits, honest claims, the owner's approvals.
 2. `config.json`: `identity`, `brand`, `video`, `positioning`, `output`. Then every file in `contentLimits.files`.
 3. The approved script, and the specs and thumbnails of the last three Shorts in `video-data/shorts/*/`.
 

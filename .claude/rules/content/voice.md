@@ -1,10 +1,15 @@
+---
+paths:
+  - "content/active/**"
+---
+
 # Voice: how every piece sounds
 
 **Read by:** whoever writes (the Writer, or the chat using a writing skill) and the Reviewer. One copy: a new voice rule
 goes here, never into a skill or an agent file.
 
 How to write, for posts, articles, newsletters and scripts. First lines and titles are in `openings.md`. What may be said
-at all (content limits, honest claims, missing opinions) is in `.claude/team-rules.md`, which outranks this file.
+at all (content limits, honest claims, missing opinions) is in `.claude/rules/core.md`, which outranks this file.
 
 ## Who is speaking
 

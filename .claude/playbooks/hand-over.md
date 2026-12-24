@@ -3,7 +3,7 @@
 **Read by:** the Lead only, which is the chat or the runner.
 
 One format for every finished piece shown to the owner, in the chat and from automatic runs.
-`workflow.md` says when to hand over; this file says how. The aim: the owner can decide from the message alone,
+The playbook of the piece says when to hand over; this file says how. The aim: the owner can decide from the message alone,
 without opening a file.
 
 ## The message, in this order
