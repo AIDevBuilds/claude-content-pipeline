@@ -6,7 +6,7 @@ Every record file (logs, targets, lessons, the planner, the decision queue) has 
 agent. This hook refuses a subagent's write to a file it does not own. The map lives in
 private/team/owners.json (shape: .claude/hooks/owners.example.json):
 
-    {"owners": {"blog-data/lessons.md": "memory-manager",
+    {"owners": {"content/tracking/lessons.md": "memory-manager",
                 "private/planning/plan/*": "operator",
                 "private/planning/pending.md": "main",
                 ".claude/*": "owner-only"}}

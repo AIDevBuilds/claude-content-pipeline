@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from owner_map import decide  # noqa: E402
 
 MAP = {"owners": {
-    "blog-data/lessons.md": "memory-manager",
+    "content/tracking/lessons.md": "memory-manager",
     "private/planning/plan/*": "operator",
     "private/planning/pending.md": "main",
     "private/planning/backlog/post-ideas.md": ["memory-manager", "scout"],
@@ -33,32 +33,32 @@ def alone(tool, agent, **tin):
 
 
 BLOCK = [
-    call("Write", "writer", file_path="blog-data/lessons.md", content="x"),
-    call("Edit", "content-pipeline:writer", file_path="blog-data/lessons.md"),
+    call("Write", "writer", file_path="content/tracking/lessons.md", content="x"),
+    call("Edit", "content-pipeline:writer", file_path="content/tracking/lessons.md"),
     call("Write", "memory-manager", file_path="private/planning/plan/plan.json"),
     call("Edit", "operator", file_path="private/planning/pending.md"),
     call("Write", "memory-manager", file_path=".claude/rules/core.md"),
-    call("Bash", "writer", command="echo row >> blog-data/lessons.md"),
-    call("Bash", "writer", command="cp new.md blog-data/lessons.md"),
-    call("Bash", "writer", command="printf x | tee -a blog-data/lessons.md"),
-    call("Bash", "writer", command="sed -i '' 's/a/b/' blog-data/lessons.md"),
-    call("Write", "seo", file_path="{BASE}/blog-data/lessons.md"),
-    alone("Write", "writer", file_path="blog-data/lessons.md", content="x"),
+    call("Bash", "writer", command="echo row >> content/tracking/lessons.md"),
+    call("Bash", "writer", command="cp new.md content/tracking/lessons.md"),
+    call("Bash", "writer", command="printf x | tee -a content/tracking/lessons.md"),
+    call("Bash", "writer", command="sed -i '' 's/a/b/' content/tracking/lessons.md"),
+    call("Write", "seo", file_path="{BASE}/content/tracking/lessons.md"),
+    alone("Write", "writer", file_path="content/tracking/lessons.md", content="x"),
     alone("Write", "memory-manager", file_path=".claude/rules/core.md"),
 ]
 PASS = [
-    call("Write", "memory-manager", file_path="blog-data/lessons.md"),
-    call("Write", "content-pipeline:memory-manager", file_path="blog-data/lessons.md"),
+    call("Write", "memory-manager", file_path="content/tracking/lessons.md"),
+    call("Write", "content-pipeline:memory-manager", file_path="content/tracking/lessons.md"),
     call("Write", "operator", file_path="private/planning/plan/plan.json"),
     call("Edit", "scout", file_path="private/planning/backlog/post-ideas.md"),
-    call("Write", "writer", file_path="blog-data/draft.md"),
-    call("Write", None, file_path="blog-data/lessons.md"),
+    call("Write", "writer", file_path="content/active/article-x/draft.md"),
+    call("Write", None, file_path="content/tracking/lessons.md"),
     call("Edit", None, file_path=".claude/rules/core.md"),
-    call("Read", "writer", file_path="blog-data/lessons.md"),
-    call("Bash", "writer", command="cat blog-data/lessons.md > /tmp/l.md"),
+    call("Read", "writer", file_path="content/tracking/lessons.md"),
+    call("Bash", "writer", command="cat content/tracking/lessons.md > /tmp/l.md"),
     call("Bash", "writer", command="python3 x.py 2>&1 | tail -3"),
-    alone("Write", "writer", file_path="blog-data/draft.md"),
-    alone("Write", "memory-manager", file_path="blog-data/lessons.md"),
+    alone("Write", "writer", file_path="content/active/article-x/draft.md"),
+    alone("Write", "memory-manager", file_path="content/tracking/lessons.md"),
 ]
 
 

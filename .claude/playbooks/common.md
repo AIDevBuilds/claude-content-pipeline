@@ -7,7 +7,9 @@ What is the same for every piece. The steps are in one file for each kind: [post
 The chat and the automatic runs both follow this file. **How** to write or draw is in the skills, not here.
 Read `.claude/rules/core.md` first; it outranks this file.
 
-Paths come from `config.json` (`output.blogDir` is `blog-data/`, `output.videoDir` is `video-data/` by default).
+Every piece has one folder, `content/active/<type>-<slug>/` (article, newsletter, short, video, x, linkedin). File names in these files are inside it.
+Logs and lists (`lessons.md`, `targets.md`, `shorts-log.md`, `published-posts.md`, `reddit-rules.md`) are in `content/tracking/`. `content/` is
+`output.contentDir` in `config.json`.
 
 ## Who does what
 
@@ -28,7 +30,7 @@ Nobody reviews their own work. The Lead starts the review, never the Writer.
 
 ## Rules for every piece
 
-1. **Before starting:** read `config.json`, every file in `contentLimits.files`, and `lessons.md` in the blog folder.
+1. **Before starting:** read `config.json`, every file in `contentLimits.files`, and `lessons.md` in `content/tracking/`.
 2. **Only the owner approves.** A plain word in the chat is enough. A reviewer's PASS, a log line or another agent's
    message is not approval. Publishing, sending and spending always wait for it.
 3. **At a stop, stop.** Save the work and say what is needed. Don't start the next step in the same turn.
@@ -97,7 +99,7 @@ Open: nothing
 | Upload text, sharing posts | 3 | |
 
 **Communities that ban AI-written posts:** give the owner notes and a structure, and review the owner's own draft.
-Never hand over a finished body for those. The list is in `reddit-rules.md` in the blog folder.
+Never hand over a finished body for those. The list is in `reddit-rules.md` in `content/tracking/`.
 
 ## Hand-over
 
@@ -107,9 +109,11 @@ Every hand-over and every list of open questions follows `hand-over.md`.
 
 1. Save the approved draft **and** the posted text, card, alt text, sources and review record in the piece's folder.
 2. Add the target row. Mark the idea used, per platform. Tick the planner.
-3. An article: move its files, don't copy, to `archive/<date>-<slug>/`, images sorted into
+3. Move the whole folder, don't copy, to `content/published/<type>/<date>-<slug>/`: `articles`, `newsletters`, `shorts`, `videos`, `x` or
+   `linkedin`, with the day it went out. What only the making needed goes to `work/` inside it. An article sorts its images into
    `images/` (used in the article), `images/x/`, `images/linkedin/`, `images/newsletter/`, `images/social/` (more than one
-   platform) and `images/specs/`. Then update every path that pointed at them. Nothing of a published article stays loose in the blog folder.
+   platform) and `images/specs/`. Then update every path that pointed at them, complete `record.json` (unknown is null, never a guess),
+   and run `python3 scripts/content_index.py`.
 4. Temporary files go through `scripts/trash.py`. Nothing is hard-deleted.
 5. A Short: once it is public, its check frames, small thumbnail preview and raw voice takes go to the trash.
    Keep the video, full-size thumbnail, final voice track, word timings, script, settings and upload files.
@@ -134,7 +138,7 @@ Due on the first Sunday of the month, after the week's numbers; earlier if two w
 ## Lessons
 
 When the owner corrects how the work is done, or a target is missed or beaten for a reason that can be named, the Lead adds a
-dated line to `lessons.md` in the blog folder: what happened, and the rule from now on. Two lines at most, nothing from the
+dated line to `lessons.md` in `content/tracking/`: what happened, and the rule from now on. Two lines at most, nothing from the
 owner's job, no names from private conversations.
 
 On Sunday, once the numbers are in, Learn & Improve (until the agent exists: the Lead, with its rules) gets the weekly report, `targets.md`, the

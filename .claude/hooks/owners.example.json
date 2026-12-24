@@ -1,11 +1,11 @@
 {
   "_comment": "Copy to private/team/owners.json and adjust. Project-relative fnmatch globs (* crosses folders); first match wins, so put specific paths first. Value: an agent type, a list of them, \"main\" (only the main session) or \"owner-only\" (no agent; the owner edits it). Read by .claude/hooks/owner_map.py (G10). Unlisted paths are not limited by this hook.",
   "owners": {
-    "blog-data/lessons.md": "memory-manager",
-    "blog-data/targets.md": "memory-manager",
-    "video-data/shorts-log.md": "memory-manager",
-    "blog-data/research-brief.md": "researcher",
-    "blog-data/seo-and-publish.md": "seo",
+    "content/tracking/lessons.md": "memory-manager",
+    "content/tracking/targets.md": "memory-manager",
+    "content/tracking/shorts-log.md": "memory-manager",
+    "content/active/*/research-brief.md": "researcher",
+    "content/active/*/seo-and-publish.md": "seo",
     "private/planning/pending.md": "main",
     ".claude/*": "owner-only",
     "CLAUDE.md": "owner-only",

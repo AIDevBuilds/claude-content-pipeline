@@ -43,8 +43,8 @@ def no(f, *a):
 
 
 with tempfile.TemporaryDirectory() as tmp:
-    root = Path(tmp); (root / "blog-data").mkdir(); (root / "team").mkdir()
-    book, steps, chat = root / "blog-data/lessons.md", root / "steps.md", root / "chat.jsonl"
+    root = Path(tmp); (root / "content/tracking").mkdir(parents=True); (root / "team").mkdir()
+    book, steps, chat = root / "content/tracking/lessons.md", root / "steps.md", root / "chat.jsonl"
 
     def fresh():
         book.write_text(BOOK); steps.write_text(RULES); (root / "r.json").write_text('{"a": 1}')

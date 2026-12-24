@@ -6,7 +6,7 @@
         --result PASS --tokens 41000 --minutes 3 --note "round 2"
 
     # one row per decision in the piece's own folder (decisions.tsv)
-    python3 scripts/team_log.py decision blog-data/archive/2026-12-20-retry-budget \\
+    python3 scripts/team_log.py decision content/published/articles/2026-12-20-retry-budget \\
         --step "hook choice" --choice "option B" --why "matches the article's claim" --who owner
 
     # the weekly health check of all agents (G18): silent agents, repeated fails, runs that never finished, usage

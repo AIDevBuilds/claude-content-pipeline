@@ -9,7 +9,7 @@ model: claude-sonnet-5-6
 A channel's thumbnails have to look like a set. An AI image model changes style between runs; a fixed template with text slots
 doesn't. Keep it that way, even when an image model is available.
 
-Paths below use `video-data/`. If `output.videoDir` in config names another folder, use that.
+Paths below use `content/active/video-<slug>/`, the video's folder. If `output.contentDir` in config names another folder than `content/`, use that.
 
 **Setup, once per machine:** `./setup.sh` from the repo root creates `.venv` and fetches Chromium. The template, the font and an
 example (`examples/example-output.png`) are in this folder.
@@ -18,7 +18,7 @@ example (`examples/example-output.png`) are in this folder.
 
 1. `config.json`: `brand.thumbnail` and `identity.brandName`. A new colour or brand name goes there, never into the template.
    Positions and sizes belong in `assets/template.html`.
-2. `video-data/youtube-seo.md`: the overlay text and visual direction, already decided. If the file doesn't exist, stop and have
+2. `content/active/video-<slug>/youtube-seo.md`: the overlay text and visual direction, already decided. If the file doesn't exist, stop and have
    it written first (`video-scriptwriter`): a thumbnail made apart from its title works against it.
 
 ## Steps
@@ -39,7 +39,7 @@ Done when: each line follows these rules, and the badge number is in the script.
 Done when: one of the two is chosen.
 
 ### 3. Render it
-Write the settings to `video-data/images/<video>.thumb.json`:
+Write the settings to `content/active/video-<slug>/images/<video>.thumb.json`:
 ```json
 {"video": "01", "tag": "SYSTEM DESIGN", "prefix": "// when the cache lies", "title": "STALE\nREADS", "highlight": "STALE",
  "subtitle": "Cache-aside · TTLs · invalidation", "tools": ["Redis", "PostgreSQL", "Python"], "active-tool": "Redis",
@@ -48,10 +48,10 @@ Write the settings to `video-data/images/<video>.thumb.json`:
  "bugline": "cache.set(key, v)"}
 ```
 ```bash
-.venv/bin/python .claude/skills/video-thumbnail/scripts/render_thumbnail.py --spec video-data/images/01.thumb.json
+.venv/bin/python .claude/skills/video-thumbnail/scripts/render_thumbnail.py --spec content/active/video-<slug>/images/01.thumb.json
 ```
 Each key is also a command-line option (`--title "..."`), and an option wins over the file.
-Done when: `video-data/images/thumbnail-<video>.png` exists at 1280x720.
+Done when: `content/active/video-<slug>/images/thumbnail-<video>.png` exists at 1280x720.
 
 ### 4. Look at it at real size
 Read the PNG and judge it at about 320 pixels wide, as most viewers meet it. If the headline doesn't read, cut words; the font

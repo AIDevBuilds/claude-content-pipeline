@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"
 import published_list as pl  # noqa: E402
 
 CONFIG = {"channels": {"blog": {"rssUrl": "https://b.example/rss"}, "medium": {"rssUrl": "https://m.example/feed"},
-                       "youtube": {"channelUrl": "https://www.youtube.com/@x"}}, "output": {"blogDir": "blog-data"}}
+                       "youtube": {"channelUrl": "https://www.youtube.com/@x"}}, "output": {"contentDir": "content"}}
 RSS = """<?xml version="1.0"?><rss><channel>%s</channel></rss>"""
 ITEM = "<item><title><![CDATA[%s]]></title><link>%s</link><pubDate>%s</pubDate></item>"
 BLOG = RSS % (ITEM % ("Old | post", "https://b.example/old", "Mon, 05 Oct 2026 10:00:00 GMT") + ITEM % ("New post: why it isn't like the old one", "https://b.example/new", "Wed, 09 Dec 2026 10:00:00 GMT"))
@@ -19,7 +19,7 @@ MEDIUM = RSS % (ITEM % ("New Post: Why It Isn’t Like the Old One, Explained", 
 def main():
     res = []
     with tempfile.TemporaryDirectory() as t:
-        r = Path(t); (r / "blog-data").mkdir(); (r / "config.json").write_text(json.dumps(CONFIG))
+        r = Path(t); (r / "content/tracking").mkdir(parents=True); (r / "config.json").write_text(json.dumps(CONFIG))
         for d, text in (("2026-12-07-a", "First line here.\n\nMore."), ("2026-12-01-b", "An older one.")):
             (r / "posts/x" / d).mkdir(parents=True); (r / "posts/x" / d / "a.txt").write_text(text)
         (r / "posts/x/2026-12-08-c").mkdir(); (r / "posts/x/2026-12-08-c/posted.md").write_text("Posted words.\n"); (r / "posts/x/2026-12-08-c/post.md").write_text("Draft words.\n")
@@ -29,7 +29,7 @@ def main():
 
         def go(feed=ok_feed, tube=ok_tube, day="2026-12-24"):
             rc = pl.main(["--posts", str(r / "posts/x")], root=r, feed=feed, tube=tube, today=day)
-            return rc, (r / "blog-data/published-list.md").read_text()
+            return rc, (r / "content/tracking/published-list.md").read_text()
         rc, s = go()
         res += [("all sources: exit 0", rc == 0), ("newest first", s.index("New post") < s.index("Old \\| post")), ("a pipe in a title is escaped", "Old \\| post" in s),
                 ("dates are ISO", "| 2026-12-09 | New post: why it isn't like the old one | https://b.example/new |" in s), ("Medium lists only what the blog doesn't have", "Only here" in s and "m.example/new" not in s),
@@ -44,9 +44,9 @@ def main():
         res.append(("failing twice keeps the first date", "New post" in s and "from 2026-12-24" in s and s.count("could not check") == 2))
         rc, s = go(tube=lambda u: [])
         res.append(("an empty answer isn't 'nothing published'", rc == 2 and "A Short" in s and "could not check" in s))
-        (r / "blog-data/published-list.md").unlink(); rc, s = go(feed=dead)
+        (r / "content/tracking/published-list.md").unlink(); rc, s = go(feed=dead)
         res.append(("no old rows: says could not check, never 'none'", rc == 2 and "could not check" in s and "New post" not in s))
-        (r / "config.json").write_text(json.dumps({"channels": {"blog": CONFIG["channels"]["blog"]}, "output": {"blogDir": "blog-data"}})); rc, s = go()
+        (r / "config.json").write_text(json.dumps({"channels": {"blog": CONFIG["channels"]["blog"]}, "output": {"contentDir": "content"}})); rc, s = go()
         res.append(("a channel that isn't in config is left out", rc == 0 and "YouTube" not in s and "Medium" not in s))
         (r / "config.json").write_text(json.dumps({"channels": {"blog": {"rssUrl": "file:///etc/passwd"}}})); rc, s = go()
         res.append(("only web addresses are opened", rc == 2 and "not a web address" in s))

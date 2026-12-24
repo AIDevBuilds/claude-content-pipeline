@@ -22,21 +22,21 @@ def bash(cmd: str, agent: bool = False) -> dict:
 
 
 BLOCK = [
-    "rm blog-data/draft.md",
-    "rm -rf blog-data/archive",
+    "rm content/active/draft.md",
+    "rm -rf content/published",
     "rm -f private/planning/pending.md",
-    "rmdir video-data/shorts/03-x",
+    "rmdir content/active/short-x",
     "unlink notes.md",
-    "find blog-data -name '*.png' -delete",
+    "find content -name '*.png' -delete",
     "find . -name '*.md' -exec rm {} +",
-    "cd blog-data && rm draft.md",
+    "cd content && rm draft.md",
     "rm $UNKNOWN_VAR_XYZ/x",
-    "rm -rf $(pwd)/blog-data",
-    "rm blog-data/*.md",
+    "rm -rf $(pwd)/content",
+    "rm content/active/*.md",
     "rm -rf ~/Documents",
-    "python3 -c \"import os; os.remove('blog-data/draft.md')\"",
-    "python3 -c \"import shutil; shutil.rmtree('video-data/shorts')\"",
-    "rm video-data/.cache/x private/notes.md",
+    "python3 -c \"import os; os.remove('content/active/draft.md')\"",
+    "python3 -c \"import shutil; shutil.rmtree('content/published')\"",
+    "rm content/.cache/x private/notes.md",
     "rm -rf /tmp/other",
     "rm",
 ]
@@ -45,22 +45,22 @@ PASS = [
     f"T={SCRATCH}/x; rm -rf $T",
     f"T={SCRATCH}/x && mkdir -p $T && rm -rf ${{T}}/sub",
     "rm -rf /private/tmp/claude-501/s/other-session/x",
-    "rm -rf video-data/.cache/hyperframes-trial",
-    "rm -rf video-data/.cache/*",
+    "rm -rf content/.cache/hyperframes-trial",
+    "rm -rf content/.cache/*",
     "rm -f private/team/STOP",
     "find . -name __pycache__ -exec rm -rf {} +".replace("find . ", "find .claude/hooks/__pycache__ "),
-    "rm .DS_Store blog-data/.DS_Store",
-    "python3 scripts/trash.py blog-data/draft.md",
-    "echo 'rm -rf blog-data' > notes.txt",
+    "rm .DS_Store content/active/.DS_Store",
+    "python3 scripts/trash.py content/active/draft.md",
+    "echo 'rm -rf content' > notes.txt",
     "git rm --cached x.md",
-    "ls -la blog-data",
+    "ls -la content",
 ]
 
 
 def trash_test() -> int:
     """scripts/trash.py moves a file into private/trash/<date>/ keeping its relative path."""
     repo = HERE.parent.parent
-    with tempfile.TemporaryDirectory(dir=repo / "video-data" if (repo / "video-data").is_dir() else None) as tmp:
+    with tempfile.TemporaryDirectory(dir=repo / "content" if (repo / "content").is_dir() else None) as tmp:
         f = Path(tmp) / "victim.txt"
         f.write_text("x")
         run = subprocess.run([sys.executable, str(repo / "scripts" / "trash.py"), str(f)],

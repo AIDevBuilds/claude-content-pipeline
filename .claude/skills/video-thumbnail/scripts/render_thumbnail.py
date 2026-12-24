@@ -24,7 +24,7 @@ Usage:
         --code "def get(key):\\n  v = cache.get(key)\\n  return v" \
         --bugline "cache.get(key)"
 
-Output -> video-data/images/thumbnail-01.png (1280x720)
+Output -> --output, or thumbnail-<video>.png next to the --spec file (1280x720)
 """
 
 import argparse
@@ -379,9 +379,10 @@ def main():
     video_num = args.video.zfill(2)
     if args.output:
         output_path = Path(args.output)
+    elif "--spec" in sys.argv:
+        output_path = Path(sys.argv[sys.argv.index("--spec") + 1]).resolve().parent / f"thumbnail-{video_num}.png"
     else:
-        video_dir = cfg.get("output", {}).get("videoDir", "video-data")
-        output_path = REPO_ROOT / video_dir / "images" / f"thumbnail-{video_num}.png"
+        parser.error("say where the image goes: --output <file>, or --spec <file> to put it next to the settings")
 
     code = args.code or (
         f"# {cfg.get('identity', {}).get('brandName', 'BRAND')}\n"

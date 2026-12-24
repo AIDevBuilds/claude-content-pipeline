@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Move files or folders to private/trash/<YYYY-MM-DD>/ instead of deleting them (G27).
 
-    python3 scripts/trash.py blog-data/old-draft.md video-data/shorts/03-x/take2.mp3
+    python3 scripts/trash.py content/active/article-x/old-draft.md content/active/short-x/take2.mp3
 
 A path inside the repo keeps its relative path under the day's folder; a path outside goes
 under _outside/<absolute path>. A name already in today's trash gets a numbered suffix, so

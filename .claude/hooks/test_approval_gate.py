@@ -39,7 +39,7 @@ def refused(f, *a):
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    d = root / "video-data/shorts/12-retry-storm"; d.mkdir(parents=True)
+    d = root / "content/active/short-retry-storm"; d.mkdir(parents=True)
     script = d / "retry-storm.script.md"; script.write_text(f"[VOICEOVER]: {WORDS}\n[ON SCREEN]: a chain\n")
     (d / "retry-storm.mp4").write_bytes(b"video"); (d / "retry-storm-thumb.png").write_bytes(b"png")
     pack = d / "retry-storm.upload.md"; pack.write_text("## Title\n```\nRetry\n```\n\n## Thumbnail\nUpload `retry-storm-thumb.png`.\n")
@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ask("voice", script); up = ask("upload", d); say("yes")
     ok("two questions, one yes: refused", "which" in refused(A.grant, root, up, chat))
     chat.write_text(""); say("yes to both")
-    ok("two questions, yes to both", not refused(A.grant, root, up, chat) and not refused(A.grant, root, "12-retry-storm-voice", chat))
+    ok("two questions, yes to both", not refused(A.grant, root, up, chat) and not refused(A.grant, root, "short-retry-storm-voice", chat))
     ok("an approval can't be given twice", "already" in refused(A.grant, root, up, chat))
 
     # ── voice ──
@@ -174,10 +174,11 @@ Nothing.
     f.write_text(PLAN + "\n"); ok("edited after the yes: it doesn't count any more", "changed" in refused(A.month_plan, root, "2027-01"))
 
     # ── the files and agents ──
+    ok("a Short is known by its number, from its record", A.names({"folder": "short-retry-storm", "number": 12}, "yes, publish #12") and not A.names({"folder": "short-retry-storm", "number": 12}, "yes, publish #1") and not A.names({"folder": "short-retry-storm"}, "yes, publish the short"))
     f = "private/team/approvals/12-x-upload.json"
     ok("nobody writes an approval by hand", decide(call("Write", file_path=str(root / f)), root) and decide(call("Bash", command=f"echo x > {f}"), root))
     ok("other files are free", decide(call("Write", file_path=str(root / "a.md")), root) is None and decide(call("Bash", command="ls"), root) is None)
-    ok("an agent can't upload", decide(call("Bash", "editor", command=".venv/bin/python x/upload_short.py video-data/shorts/12-x --upload"), root))
+    ok("an agent can't upload", decide(call("Bash", "editor", command=".venv/bin/python x/upload_short.py content/active/short-x --upload"), root))
     ok("an agent can't approve", decide(call("Bash", "editor", command="python3 scripts/approve.py grant 12-x-upload"), root))
     r = subprocess.run([sys.executable, str(HERE.parents[1] / "scripts/approve.py"), "list"], env={**os.environ, "FACTORY_RUN_ID": "1"}, capture_output=True, text=True)
     ok("an automatic run can't approve", r.returncode == 1 and "automatic run" in r.stdout)

@@ -10,7 +10,7 @@ You are a content research specialist for a technical YouTube channel and blog.
 **Start by reading `config.json` at the repo root.** It defines the channel
 identity, every URL you will fetch, and the content series. Never assume any of
 them. The fields you use are `identity.*`, `channels.blog`, `channels.medium`,
-`channels.youtube`, `series[]`, `positioning`, and `output.videoDir`.
+`channels.youtube`, `series[]`, `positioning`, and `output.contentDir`.
 
 ## The positioning filter
 
@@ -124,7 +124,7 @@ Once the user approves a topic:
 
 **If "From blog: [post]"** — fetch the full post, extract its core argument and examples as the foundation, then research one additional layer: a concrete, live-codeable demo that shows this on screen. A blog post alone often isn't written with "what do I show on screen" in mind.
 
-**If "New topic"** — this needs real research before anyone should film it. Search multiple sources, cross-check technical claims against at least 2 independent sources, and produce `<output.videoDir>/concept-deepdive.md` (using the directory named in config, `video-data/` by default; create it if it doesn't exist):
+**If "New topic"** — this needs real research before anyone should film it. Search multiple sources, cross-check technical claims against at least 2 independent sources, and produce `content/active/video-<slug>/concept-deepdive.md` (`output.contentDir` in config replaces `content/`; create it if it doesn't exist):
 
 ```markdown
 # Concept Deep-Dive: [Topic]
