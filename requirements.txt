@@ -9,6 +9,13 @@ cairosvg==2.9.0
 playwright==1.62.0
 Pillow==12.3.0
 
-# video-scout — lists the channel's published videos for gap analysis, no API key needed.
+# scout — lists the channel's published videos for gap analysis, no API key needed.
 # Deliberately unpinned: yt-dlp tracks YouTube's changes and a pin goes stale fast.
 yt-dlp
+
+# scripts/pipeline/upload_short.py and scripts/reporting/: YouTube upload and statistics (your own sign-in).
+google-api-python-client==2.202.0
+google-auth-oauthlib==1.5.0
+
+# scripts/reporting/weekly.py: reads LinkedIn .xlsx exports.
+openpyxl==3.1.5

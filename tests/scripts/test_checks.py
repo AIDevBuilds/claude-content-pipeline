@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/checks.py: limits (G25) and voice. Run with:  python3 tests/scripts/test_checks.py
+"""Tests for scripts/validation/checks.py: limits (G25) and voice. Run with:  python3 tests/scripts/test_checks.py
 
 Uses its own planted terms; the real private list is never read here."""
 
@@ -10,7 +10,7 @@ import tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/validation"))
 from checks import VOICE_RULES, main as checks_main, scan, voice  # noqa: E402
 
 RULES = json.loads(VOICE_RULES.read_text(encoding="utf-8"))["rules"]

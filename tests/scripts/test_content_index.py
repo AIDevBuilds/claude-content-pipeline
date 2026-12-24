@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/content_index.py, on made-up folders."""
+"""Tests for scripts/file-management/content_index.py, on made-up folders."""
 import contextlib
 import io
 import json
@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/file-management"))
 import content_index as ci  # noqa: E402
 
 res = []
@@ -17,7 +17,7 @@ def ok(name, good, why=""): res.append(bool(good)); good or print(f"FAILED: {nam
 
 
 with tempfile.TemporaryDirectory() as t:
-    root = Path(t); c = root / "content"
+    root = Path(t); c = root / "workspace"
 
     def go(*args):
         out = io.StringIO()
@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as t:
 
     def put(where, **rec):
         (c / where).mkdir(parents=True, exist_ok=True)
-        if rec: (c / where / "record.json").write_text(json.dumps({"link": None, "related": [], **rec}))
+        if rec: (c / where / "manifest.json").write_text(json.dumps({"link": None, "related": [], **rec}))
     ok("no content folder is not a pass", go()[0] == 2)
     put("published/shorts/2026-12-11-a", type="short", number=10, title="A | B", status="published", date="2026-12-11", link=None)
     put("published/shorts/2026-12-16-b", type="short", number=11, title="Newer", status="published", date="2026-12-16", link="https://example.com/b")

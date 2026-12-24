@@ -39,7 +39,7 @@ SKIP = {"__pycache__", ".DS_Store", "node_modules", ".venv"}
 MANIFEST = ".published.json"
 STAMP_RE = re.compile(r"^<!-- Generated from .* by scripts/publish-skills\.py\. .*-->\n", re.M)
 # Shelf skills must work in any project: no pipeline config, venv or browser.
-PIPELINE_ONLY = re.compile(r"config\.json|\.venv/|playwright|blog-data/|video-data/|\bcontent/(?:active|parked|published|library|tracking|\.cache)|private/")
+PIPELINE_ONLY = re.compile(r"config\.json|\.venv/|playwright|blog-data/|video-data/|\b(?:content|workspace)/(?:active|parked|published|planning|shared|social|backlog|tracking|\.cache)|private/")
 
 
 def git(*args: str, cwd: Path = REPO, check: bool = True) -> str:

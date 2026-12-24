@@ -129,6 +129,16 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("more than 110 words fails", run("same", me / "retry.json")[0] == 1)
     ok("nothing to compare with is not a pass", run("same", d / "old.json")[0] == 2)
 
+    # ── a Short in the new layout, next to an old flat one ──
+    lay = root / "active/short-layout"
+    for s in ("drafts", "working-files"): (lay / s).mkdir(parents=True)
+    (lay / "working-files/layout.json").write_text(json.dumps(copy)); (lay / "drafts/layout.script.md").write_text(SCRIPT)
+    rc, out = run("same", lay / "working-files/layout.json")
+    ok("a spec in working-files/ is compared with the flat ones", rc == 1 and "FAIL: picture" in out, out)
+    rc, out = run("same", lay / "drafts/layout.script.md")
+    ok("a script in drafts/ finds its spec in working-files/", rc == 1 and "FAIL: picture" in out, out)
+    shutil.rmtree(lay)
+
     # ── frames ──
     ok("the template has nothing random in it", not re.search(r"Math\.random|Date\.now", "".join(f.read_text() for f in (SKILL / "src").glob("*.ts*"))))
     if not (SKILL / "node_modules/@remotion/renderer").exists() or not (HERE.parents[3] / "config.json").exists() or not shutil.which("node"):

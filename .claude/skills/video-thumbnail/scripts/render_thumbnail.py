@@ -4,7 +4,7 @@ Thumbnail generator — renders template.html in headless Chromium at 2x, then
 downsamples to exactly 1280x720.
 
 Brand colours and the channel tag come from config.json at the repo root; nothing
-about the brand is hardcoded here. See config.example.json for the shape.
+about the brand is hardcoded here.
 
 Setup:
     ./setup.sh          (from the repo root — creates .venv and fetches Chromium)
@@ -24,7 +24,7 @@ Usage:
         --code "def get(key):\\n  v = cache.get(key)\\n  return v" \
         --bugline "cache.get(key)"
 
-Output -> --output, or thumbnail-<video>.png next to the --spec file (1280x720)
+Output -> --output, or thumbnail-<video>.png (1280x720): in artifacts/images/ for a --spec in a piece's working-files/, else next to it
 """
 
 import argparse
@@ -54,20 +54,18 @@ FONT_PATH = SKILL_DIR / "assets" / "fonts" / "Inter-latin.woff2"
 
 def load_config() -> dict:
     """
-    Read config.json from the repo root, falling back to config.example.json so a
-    fresh clone renders something sane instead of crashing.
+    Read config.json from the repo root.
 
     Only non-secret presentation values are read here: brand colours and the
     display name. Credentials are never loaded by this script.
     """
-    for name in ("config.json", "config.example.json"):
-        path = REPO_ROOT / name
-        if path.exists():
-            try:
-                return json.loads(path.read_text(encoding="utf-8"))
-            except json.JSONDecodeError as exc:
-                sys.exit(f"ERROR: {path} is not valid JSON — {exc}")
-    sys.exit(f"ERROR: no config.json or config.example.json found in {REPO_ROOT}")
+    path = REPO_ROOT / "config.json"
+    if not path.exists():
+        sys.exit(f"ERROR: no config.json found in {REPO_ROOT}")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        sys.exit(f"ERROR: {path} is not valid JSON — {exc}")
 
 
 def hex_to_rgb_triplet(value: str) -> str:
@@ -380,7 +378,10 @@ def main():
     if args.output:
         output_path = Path(args.output)
     elif "--spec" in sys.argv:
-        output_path = Path(sys.argv[sys.argv.index("--spec") + 1]).resolve().parent / f"thumbnail-{video_num}.png"
+        here = Path(sys.argv[sys.argv.index("--spec") + 1]).resolve().parent
+        here = here.parent / "artifacts/images" if here.name == "working-files" else here
+        here.mkdir(parents=True, exist_ok=True)
+        output_path = here / f"thumbnail-{video_num}.png"
     else:
         parser.error("say where the image goes: --output <file>, or --spec <file> to put it next to the settings")
 

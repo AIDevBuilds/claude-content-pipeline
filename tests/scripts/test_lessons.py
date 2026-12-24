@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/lessons.py: from a proposal to a changed rule, on made-up files. Run with:  python3 tests/scripts/test_lessons.py"""
+"""Tests for scripts/pipeline/lessons.py: from a proposal to a changed rule, on made-up files. Run with:  python3 tests/scripts/test_lessons.py"""
 import datetime as dt
 import json
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[2] / ".claude" / "hooks"
-sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts")]
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts/pipeline")]
 import approve as A  # noqa: E402
 import lessons as L  # noqa: E402
 from approval_gate import decide  # noqa: E402
@@ -43,8 +43,8 @@ def no(f, *a):
 
 
 with tempfile.TemporaryDirectory() as tmp:
-    root = Path(tmp); (root / "content/tracking").mkdir(parents=True); (root / "team").mkdir()
-    book, steps, chat = root / "content/tracking/lessons.md", root / "steps.md", root / "chat.jsonl"
+    root = Path(tmp); (root / "knowledge/lessons-learned").mkdir(parents=True); (root / "team").mkdir()
+    book, steps, chat = root / "knowledge/lessons-learned/content-lessons.md", root / "steps.md", root / "chat.jsonl"
 
     def fresh():
         book.write_text(BOOK); steps.write_text(RULES); (root / "r.json").write_text('{"a": 1}')
@@ -95,6 +95,6 @@ with tempfile.TemporaryDirectory() as tmp:
     fresh(); rec = L.ask(root, "check", GOOD.replace('Now: "| 2 | Hand over. Stop | Lead |"\n', "").replace('New: "| 2 | Set the target. Hand over.\n      Stop | Lead |"', "Build: a check").replace("level: 4", "level: 2")); yes(rec["id"])
     ok("code needs its test result first", "--proof" in no(L.apply, root, rec["id"]) and not no(L.apply, root, rec["id"], "fails on the old text, passes on 5 good ones"))
     book.write_text("## 2026-01-01\n" + "- a\n" * 11); out = "\n".join(L.status(root)[1]); ok("a list that grows is reported", "11 open lessons, 10 at most" in out and "older than 28" in out, out)
-    ok("agents can't make rules", decide({"tool_name": "Bash", "agent_id": "a", "agent_type": "writer", "tool_input": {"command": "python3 scripts/lessons.py apply rule-x"}}, root))
+    ok("agents can't make rules", decide({"tool_name": "Bash", "agent_id": "a", "agent_type": "writer", "tool_input": {"command": "python3 scripts/pipeline/lessons.py apply rule-x"}}, root))
 
 print(f"{n - bad}/{n} passed"); sys.exit(bool(bad))

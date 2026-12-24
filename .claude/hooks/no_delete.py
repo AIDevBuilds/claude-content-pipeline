@@ -7,10 +7,10 @@ Refuses shell commands that delete files (rm, rmdir, unlink, shred, `find ... -d
 every target is scratch:
   - the session scratchpad (the payload's scratchpad_dir) or a claude-* folder under /tmp
     or /private/tmp;
-  - content/.cache/ (render scratch, safe to delete);
+  - workspace/.cache/ (render scratch, safe to delete);
   - __pycache__ folders, .pyc files and .DS_Store files;
-  - private/team/STOP (the /go command).
-Anything else goes to private/trash/<date>/ with scripts/trash.py; only the owner empties it.
+  - config/STOP (the /go command).
+Anything else goes to trash/<date>/ with scripts/file-management/trash.py; only the owner empties it.
 
 Applies to the main session and to subagents. Variables assigned earlier in the same
 command (T=/path; rm -rf $T) and the environment are expanded; a target that still holds
@@ -31,7 +31,7 @@ DELETERS = {"rm", "rmdir", "unlink", "shred", "srm"}
 PY_DELETE = re.compile(r"\b(os\.remove|os\.unlink|os\.rmdir|shutil\.rmtree|\.unlink\(|\.rmdir\()")
 ASSIGN = re.compile(r"^(?:export\s+)?([A-Za-z_]\w*)=(.*)$")
 VAR = re.compile(r"\$\{?([A-Za-z_]\w*)\}?")
-SCRATCH_REL = ("content/.cache/", "private/team/STOP")
+SCRATCH_REL = ("workspace/.cache/", "config/STOP")
 TMP_ROOTS = ("/tmp/claude-", "/private/tmp/claude-")
 
 
@@ -55,9 +55,9 @@ def is_scratch(target: str, base: Path, scratch: str | None) -> bool:
         rel = Path(full).relative_to(base).as_posix()
     except ValueError:
         return False
-    if any(c in rel for c in "*?[") and not rel.startswith("content/.cache/"):
+    if any(c in rel for c in "*?[") and not rel.startswith("workspace/.cache/"):
         return False
-    return rel == "private/team/STOP" or rel.startswith("content/.cache/") or rel == "content/.cache"
+    return rel == "config/STOP" or rel.startswith("workspace/.cache/") or rel == "workspace/.cache"
 
 
 def targets(w: list[str]) -> list[str] | None:
@@ -84,7 +84,7 @@ def decide(payload: dict) -> str | None:
     env = dict(os.environ)
     if re.search(r"\bpython3?\b[^\n]*\s-c\b", cmd) and PY_DELETE.search(cmd):
         return ("Refused: this Python one-liner deletes files. No hard deletes (G27): move them with "
-                "`python3 scripts/trash.py <path>...` instead.")
+                "`python3 scripts/file-management/trash.py <path>...` instead.")
     for seg in segments(cmd):
         m = ASSIGN.match(seg)
         if m and " " not in m.group(2).strip().strip("'\""):
@@ -100,8 +100,8 @@ def decide(payload: dict) -> str | None:
         if bad:
             shown = ", ".join(bad[:3]) + (" ..." if len(bad) > 3 else "")
             return (f"Refused: '{w[0]}' would hard-delete {shown}. No hard deletes (G27): run "
-                    f"`python3 scripts/trash.py {' '.join(bad[:3])}` to move it to private/trash/<date>/, "
-                    "which only the owner empties. Scratch (the session scratchpad, content/.cache/) "
+                    f"`python3 scripts/file-management/trash.py {' '.join(bad[:3])}` to move it to trash/<date>/, "
+                    "which only the owner empties. Scratch (the session scratchpad, workspace/.cache/) "
                     "may be deleted.")
     return None
 

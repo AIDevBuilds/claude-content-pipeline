@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for no_delete.py and scripts/trash.py. Run with:  python3 tests/hooks/test_no_delete.py"""
+"""Tests for no_delete.py and scripts/file-management/trash.py. Run with:  python3 tests/hooks/test_no_delete.py"""
 
 import os
 import subprocess
@@ -22,21 +22,21 @@ def bash(cmd: str, agent: bool = False) -> dict:
 
 
 BLOCK = [
-    "rm content/active/draft.md",
-    "rm -rf content/published",
-    "rm -f private/planning/pending.md",
-    "rmdir content/active/short-x",
+    "rm workspace/active/draft.md",
+    "rm -rf workspace/published",
+    "rm -f workspace/planning/pending.md",
+    "rmdir workspace/active/short-x",
     "unlink notes.md",
     "find content -name '*.png' -delete",
     "find . -name '*.md' -exec rm {} +",
     "cd content && rm draft.md",
     "rm $UNKNOWN_VAR_XYZ/x",
     "rm -rf $(pwd)/content",
-    "rm content/active/*.md",
+    "rm workspace/active/*.md",
     "rm -rf ~/Documents",
-    "python3 -c \"import os; os.remove('content/active/draft.md')\"",
-    "python3 -c \"import shutil; shutil.rmtree('content/published')\"",
-    "rm content/.cache/x private/notes.md",
+    "python3 -c \"import os; os.remove('workspace/active/draft.md')\"",
+    "python3 -c \"import shutil; shutil.rmtree('workspace/published')\"",
+    "rm workspace/.cache/x private/notes.md",
     "rm -rf /tmp/other",
     "rm",
 ]
@@ -45,12 +45,12 @@ PASS = [
     f"T={SCRATCH}/x; rm -rf $T",
     f"T={SCRATCH}/x && mkdir -p $T && rm -rf ${{T}}/sub",
     "rm -rf /private/tmp/claude-501/s/other-session/x",
-    "rm -rf content/.cache/hyperframes-trial",
-    "rm -rf content/.cache/*",
-    "rm -f private/team/STOP",
+    "rm -rf workspace/.cache/hyperframes-trial",
+    "rm -rf workspace/.cache/*",
+    "rm -f config/STOP",
     "find . -name __pycache__ -exec rm -rf {} +".replace("find . ", "find .claude/hooks/__pycache__ "),
-    "rm .DS_Store content/active/.DS_Store",
-    "python3 scripts/trash.py content/active/draft.md",
+    "rm .DS_Store workspace/active/.DS_Store",
+    "python3 scripts/file-management/trash.py workspace/active/draft.md",
     "echo 'rm -rf content' > notes.txt",
     "git rm --cached x.md",
     "ls -la content",
@@ -58,12 +58,12 @@ PASS = [
 
 
 def trash_test() -> int:
-    """scripts/trash.py moves a file into private/trash/<date>/ keeping its relative path."""
+    """scripts/file-management/trash.py moves a file into trash/<date>/ keeping its relative path."""
     repo = HERE.parent.parent
-    with tempfile.TemporaryDirectory(dir=repo / "content" if (repo / "content").is_dir() else None) as tmp:
+    with tempfile.TemporaryDirectory(dir=repo / "workspace" if (repo / "workspace").is_dir() else None) as tmp:
         f = Path(tmp) / "victim.txt"
         f.write_text("x")
-        run = subprocess.run([sys.executable, str(repo / "scripts" / "trash.py"), str(f)],
+        run = subprocess.run([sys.executable, str(repo / "scripts/file-management/trash.py"), str(f)],
                              capture_output=True, text=True)
         moved = [l.split(" -> ")[-1] for l in run.stdout.splitlines() if l.startswith("trashed:")]
         ok = run.returncode == 0 and not f.exists() and moved and (repo / moved[0]).is_file()

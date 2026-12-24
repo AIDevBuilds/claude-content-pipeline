@@ -13,23 +13,23 @@ sys.path.insert(0, str(HERE))
 from move_pointers import memory_dir, note  # noqa: E402
 
 FILES = {
-    ".gitignore": "private/\ncontent/\n",
+    ".gitignore": "private/\nworkspace/\n",
     "README.md": "See docs/old.md\n",
     "docs/new.md": "x\n",
     "private/plan.md": "# Plan\nRead docs/old.md first\n",
     "private/abs.md": "open {BASE}/docs/old.md or ./docs/old.md\n",
     "private/near.md": "docs/old.md.bak, docs/old.mdx, other/docs/old.md, docs/old-er.md\n",
     "private/cmd.md": "run x 2>&1 | tail, or y > log.txt 2>/dev/null\n",
-    "private/trash/2026-01-01/x.md": "docs/old.md\n",
-    "private/trash/2026-01-01/docs/old.md": "x\n",
+    "trash/2026-01-01/x.md": "docs/old.md\n",
+    "trash/2026-01-01/docs/old.md": "x\n",
     "private/prose.md": "words such as it, listed and lines\n",
     "private/secrets/x.md": "docs/old.md\n",
     "private/api-token.json": '"docs/old.md"\n',
-    "content/archive/a/x.md": "docs/old.md\n",
-    "content/archive/a/one.png": "x",
-    "content/archive/a/two.png": "x",
-    "content/seo.md": "![a](content/images/one.png)\nfolder content/drafts/ here\n",
-    "content/kept/x.md": "x\n",
+    "workspace/archive/a/x.md": "docs/old.md\n",
+    "workspace/archive/a/one.png": "x",
+    "workspace/archive/a/two.png": "x",
+    "workspace/seo.md": "![a](workspace/images/one.png)\nfolder workspace/drafts/ here\n",
+    "workspace/kept/x.md": "x\n",
 }
 
 
@@ -60,8 +60,8 @@ def main() -> int:
             ("cwd already changed by cd", run("cd docs && mv old.md new.md", base / "docs"), live, never),
             ("git -C", run(f"git -C {base} mv docs/old.md docs/new.md"), live, never),
             ("absolute path, flag", run(f"mv -n {base}/docs/old.md {base}/docs/new.md"), live, never),
-            ("trash.py", run("python3 scripts/trash.py docs/old.md"), live, never),
-            ("trash.py, 2>&1", run("python3 scripts/trash.py docs/old.md 2>&1 | tail -2"), live, never),
+            ("trash.py", run("python3 scripts/file-management/trash.py docs/old.md"), live, never),
+            ("trash.py, 2>&1", run("python3 scripts/file-management/trash.py docs/old.md 2>&1 | tail -2"), live, never),
             ("real move after a heredoc", run("cat > n.txt <<EOF\nhello\nEOF\nmv docs/old.md docs/new.md"), live, never),
             ("mv, 2>&1", run("mv docs/old.md docs/new.md 2>&1"), live, never),
             ("mv, 2>/dev/null", run("mv docs/old.md docs/new.md 2>/dev/null"), live, never),
@@ -69,9 +69,9 @@ def main() -> int:
             ("mv, >> file 2>&1", run("mv docs/old.md docs/new.md >>log.txt 2>&1"), live, never + ["log.txt"]),
             ("mv, &>/dev/null", run("mv docs/old.md docs/new.md &>/dev/null"), live, never),
             ("redirect first", run("mv 2>/dev/null docs/old.md docs/new.md"), live, never),
-            ("glob into archive", run("mv content/images/*.png content/archive/a/"),
-             ["content/seo.md:1"], ["seo.md:2"]),
-            ("folder", run("mv content/drafts content/kept"), ["content/seo.md:2"], ["seo.md:1"]),
+            ("glob into archive", run("mv workspace/images/*.png workspace/archive/a/"),
+             ["workspace/seo.md:1"], ["seo.md:2"]),
+            ("folder", run("mv workspace/drafts workspace/kept"), ["workspace/seo.md:2"], ["seo.md:1"]),
         ]
         for name, got, want, unwanted in cases:
             total += 1
@@ -83,7 +83,7 @@ def main() -> int:
 
         silent = [
             ("move did not happen", run("mv docs/new.md docs/other.md")),
-            ("prose after trash.py", run("scripts/trash.py it listed lines")),
+            ("prose after trash.py", run("scripts/file-management/trash.py it listed lines")),
             ("move only in a heredoc", run("cat > n.txt <<'EOF'\nmv docs/old.md docs/new.md\nscripts/trash.py docs/old.md\nEOF\ntrue")),
             ("destination missing", run("mv docs/old.md docs/nowhere.md")),
             ("nobody points at it", run("mv docs/unknown.md docs/new.md")),

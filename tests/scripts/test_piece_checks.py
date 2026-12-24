@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for `piece`, `links` and `target` in scripts/checks.py. Each case is a mistake that once got through.
+"""Tests for `piece`, `links` and `target` in scripts/validation/checks.py. Each case is a mistake that once got through.
 Run with:  python3 tests/scripts/test_piece_checks.py      No network: pages are planted."""
 
 import io
@@ -9,7 +9,7 @@ import tempfile
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/validation"))
 import checks  # noqa: E402
 
 CONFIG = {"identity": {"disclaimer": "Opinions here are mine, not my employer's."},

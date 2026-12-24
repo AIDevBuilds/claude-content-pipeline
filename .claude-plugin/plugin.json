@@ -18,7 +18,14 @@
   "skills": "./.claude/skills/",
   "agents": [
     "./.claude/agents/copy-reviewer.md",
-    "./.claude/agents/topic-scout.md",
-    "./.claude/agents/video-scout.md"
+    "./.claude/agents/designer.md",
+    "./.claude/agents/editor.md",
+    "./.claude/agents/learn-improve.md",
+    "./.claude/agents/researcher.md",
+    "./.claude/agents/scout.md",
+    "./.claude/agents/strategist.md",
+    "./.claude/agents/visual-reviewer.md",
+    "./.claude/agents/voice-reviewer.md",
+    "./.claude/agents/writer.md"
   ]
 }

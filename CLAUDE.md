@@ -2,7 +2,7 @@
 
 A content pipeline for a technical blog and YouTube channel, built as Claude Code
 agents and skills. There is no application to run: the deliverables are markdown
-files and images under `content/`.
+files and images under `workspace/`.
 
 ## Hard rules
 
@@ -57,20 +57,18 @@ writing it well at the wrong level.
 | Rules every agent follows | `.claude/rules/core.md` (loaded in every session) |
 | Voice, titles and first lines, images | `.claude/rules/content/` |
 | Python, packages, skill and agent files | `.claude/rules/engineering/` |
-| The steps for a post, article, newsletter, Short or long video | `.claude/playbooks/`: `common.md`, then the one for the piece |
-| Showing a finished piece to the owner | `.claude/playbooks/hand-over.md` |
+| The steps for a post, article, newsletter, Short or long video | `workflows/`: `common.md`, then the one for the piece |
+| Showing a finished piece to the owner | `workflows/hand-over.md` |
 | Who does a job; how a job is done | `.claude/agents/`; `.claude/skills/<skill>/SKILL.md` |
-| Every folder; what one piece contains | `docs/STRUCTURE.md` |
-| Every guard, and what enforces it | `docs/TEAM_GUARDS.md` (hooks in `.claude/hooks/`, wired in `.claude/settings.json`) |
-| Which model each skill and agent uses | `docs/MODELS.md` |
-| Making a Short from a link, text or a screenshot | `docs/HOW_TO_MAKE_A_SHORT.md` |
+| Every guard, and what enforces it | `TEAM_GUARDS.md` (hooks in `.claude/hooks/`, wired in `.claude/settings.json`) |
 | Checks, approvals, lessons, logs, trash | `scripts/`, each with `--help` or a header that explains it |
 | Tests of hooks and scripts; tests of the reviewer and of skills | `tests/`; `evals/` |
-| The allowed fields of a data file | `schemas/` |
-| A piece in work, parked or published | `content/active/`, `content/parked/`, `content/published/<type>/`; the list of all: `content/index.md`. Gitignored |
-| Lessons, targets, logs; research and templates | `content/tracking/`; `content/library/`. Gitignored |
-| The owner's rule files, numbers and notes | `private/` (gitignored) |
-| Brand, author and channels | `config.json` (gitignored; shape in `config.example.json`) |
+| The allowed fields of a data file | `scripts/validation/schemas/` |
+| A piece in work, parked or published | `workspace/active/`, `workspace/parked/`, `workspace/published/<type>/`; the list of all: `workspace/index.md`. Gitignored |
+| Targets, logs; ideas; plans; templates and downloads | `workspace/tracking/`; `workspace/backlog/`; `workspace/planning/`; `workspace/shared/`. Gitignored |
+| Decisions, lessons, the owner's profile, brand, references, research | `knowledge/`, one folder each. Gitignored |
+| The STOP switch; numbers; run log and approvals | `config/`; `observability/`; `logs/`. All gitignored |
+| Brand, author and channels | `config.json` (gitignored) |
 
 ## Setup
 
@@ -78,7 +76,7 @@ writing it well at the wrong level.
 ./setup.sh
 ```
 Creates `.venv`, installs `requirements.txt`, fetches Chromium for Playwright, and
-seeds `config.json` from the example. Diagram rendering additionally needs the
+says so if `config.json` is missing. Diagram rendering additionally needs the
 native cairo library (`brew install cairo`, or `apt-get install libcairo2`); setup
 checks and tells you if it is missing.
 
@@ -86,7 +84,7 @@ checks and tells you if it is missing.
 
 - When a request is covered by a skill or agent, use it rather than drafting
   directly: posts through `blog-writer`; videos through `video-scriptwriter`;
-  topic ideas through the scouts. The skills carry the
+  topic ideas through `scout`; research through `researcher`. The skills carry the
   review loop, the logging and the content-limit checks; writing freehand skips them.
 - Commits go through `scripts/pre-commit` (install: `ln -sf ../../scripts/pre-commit
   .git/hooks/pre-commit`). It blocks private paths and personal terms. Never bypass

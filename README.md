@@ -16,18 +16,22 @@ publish it yourself. Nothing is posted automatically.
 
 | Component | Type | Does |
 |---|---|---|
-| `topic-scout` | agent | Finds gaps in your published archive, proposes topics, then researches and validates the one you pick |
-| `video-scout` | agent | Cross-references your posts and published videos to find video gaps, then writes a concept deep-dive |
-| `copy-reviewer` | agent | Independent reviewer: reads a draft cold, checks claims against sources, returns PASS or a numbered list of fixes |
+| `scout` | agent | Finds gaps in what you have published and proposes ideas for posts, articles and videos |
+| `researcher` | agent | Researches the topic you pick: a source for every claim, the other side, and questions for you |
+| `writer` | agent | Writes one piece from the brief and your own words |
+| `copy-reviewer` | agent | Independent reviewer: reads a text cold, checks claims against sources, returns PASS or a numbered list of fixes |
+| `designer`, `visual-reviewer` | agents | One prepares a card, diagram or thumbnail; the other checks the finished picture |
+| `editor`, `voice-reviewer` | agents | One turns an approved Short script into a render file; the other checks each voice take |
+| `learn-improve`, `strategist` | agents | One learns from results and corrections; the other proposes the month's plan |
 | `blog-writer` | skill | Outline, draft and publishing package (per-platform titles, descriptions, tags and launch notes for your article) |
 | `blog-images` | skill | Hand-written SVG diagrams and card-grid infographics from your palette, rendered to PNG |
 | `video-scriptwriter` | skill | Video script, coding prompts to record, YouTube SEO and a Shorts cut |
 | `video-thumbnail` | skill | Renders a 1280x720 thumbnail from a branded HTML template |
 | `video-shorts` | skill | Renders a vertical Short (1080x1920 MP4) from a voiceover and a small JSON spec, with a Remotion template |
 
-**Agents** handle research. They run in an isolated context, so fifteen web searches
-don't bury your draft. **Skills** handle writing and rendering, in your main
-conversation where the context lives.
+**Agents** each do one job in an isolated context, so fifteen web searches don't bury your
+draft and nobody reviews their own work. **Skills** hold how a job is done, for the agents
+and for your main conversation.
 
 None of the image or video renderers is an AI image model. They are deterministic
 templates, because generated images drift in style between runs and a blog's diagrams
@@ -68,7 +72,7 @@ cd claude-content-pipeline
 ```
 
 `setup.sh` creates one shared `.venv`, installs the Python dependencies, fetches
-Chromium for Playwright, and seeds `config.json` from the example.
+Chromium for Playwright, and tells you if `config.json` is missing.
 
 Extra system dependencies:
 
@@ -78,8 +82,8 @@ Extra system dependencies:
 | Shorts (`video-shorts`) | **Node.js** and **ffmpeg/ffprobe**, then `cd .claude/skills/video-shorts && npm install` |
 | Shorts voiceover | an **ElevenLabs** account connected to Claude (optional; any mp3 voiceover works) |
 
-Then edit **`config.json`**: brand name, author, channel URLs, series, colours. It is
-gitignored, so your values stay yours. `config.example.json` documents every field.
+Then create **`config.json`** in the repo root: brand name, author, channel URLs, series, colours. It is
+gitignored, so your values stay yours.
 
 ### Optional: set the level your content works at
 
@@ -97,8 +101,8 @@ expertise at the level I write for":
 }
 ```
 
-With it set, the scouts reject topics matching `altitude.avoid` however well they'd
-perform, weight suggestions toward your `evidenceGaps`, and say which gap each
+With it set, `scout` rejects topics matching `altitude.avoid` however well they'd
+perform, weighs which of your `evidenceGaps` an idea closes, and says which gap each
 candidate closes. The writing skills hold that altitude. Delete the block for
 level-agnostic suggestions.
 
@@ -110,8 +114,8 @@ Open Claude Code in the repo and talk to it.
 
 **Blog:**
 ```
-Use topic-scout to suggest my next blog post
-Use topic-scout to research and validate: <the one you picked>
+Use scout to suggest my next blog post
+Use researcher to write the research brief for: <the one you picked>
 Using the blog-writer skill, turn this research brief into an outline
 The outline looks good, write the full draft
 This draft is final, give me the SEO and publish details
@@ -119,16 +123,14 @@ This draft is final, give me the SEO and publish details
 
 **Video:**
 ```
-Use video-scout to suggest my next video
-Use video-scout to research and validate: <the one you picked>
+Use scout to suggest my next video
+Use researcher to write the deep-dive for: <the one you picked>
 Using the video-scriptwriter skill, write the full script
 Give me the YouTube SEO and thumbnail details
 Also generate the Shorts package from this
 ```
 
-Step-by-step guides: [blog](docs/WORKFLOW.md), [video](docs/VIDEO_WORKFLOW.md),
-[making a Short](docs/HOW_TO_MAKE_A_SHORT.md), and
-[which model each skill uses](docs/MODELS.md).
+The steps for each kind of piece are in [workflows/](workflows/), starting with [common.md](workflows/common.md).
 
 ---
 
@@ -136,18 +138,20 @@ Step-by-step guides: [blog](docs/WORKFLOW.md), [video](docs/VIDEO_WORKFLOW.md),
 
 ```
 .claude/
-  rules/  playbooks/    what must hold; the steps for each kind of piece
+  rules/                what must hold
   agents/  skills/      who does a job; how it is done
   hooks/  commands/     what enforces the rules; /stop and /go
-schemas/  scripts/      allowed fields of data files; checks, approvals, lists
+workflows/              the steps for each kind of piece
+scripts/                checks, approvals, lists, numbers
 tests/  evals/          tests of hooks and scripts; tests of the reviewer and skills
-docs/                   guides
-config.example.json     template for your config.json
-content/                your posts, scripts, images and videos (gitignored)
-private/                your own rule files and notes (gitignored)
+workspace/                your posts, scripts, images, videos and plans (gitignored)
+knowledge/  config/     what agents read first: profile, lessons, brand, research; the STOP switch (gitignored)
+observability/  logs/   your numbers; what the agents did (gitignored)
+trash/                  removed files, until you empty it (gitignored)
 ```
 
-Every folder, and what one piece contains: [docs/STRUCTURE.md](docs/STRUCTURE.md).
+One piece of content is one folder under `workspace/active/`, with its text, images, audio and records together.
+What each subfolder holds: [workflows/common.md](workflows/common.md).
 
 Skill folders hold code and fixed assets only; nothing is written into them while
 running. Your content stays in the gitignored data folders: this is a tooling repo.
@@ -166,34 +170,28 @@ Two independent layers stop an agent reading credentials, both in
    permission rules alone leave open. It has its own test suite, run in CI.
 
 A third layer protects what you publish: **`scripts/pre-commit`** refuses a commit
-that stages a private path (`private/`, `content/`, `config.json`)
-or any personal term: your values from `config.json` plus anything you list in
-`private/public-denylist.txt`. Git never copies hooks, so install it once per clone:
+that stages a private path (`workspace/`, `knowledge/`, `config/`, `config.json` and the other local folders)
+or any personal term: your values from `config.json` plus anything you list under
+"Words never in public files" in your `CLAUDE.local.md`. Git never copies hooks, so install it once per clone:
 
 ```bash
 ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 ```
 
 The `*.example` files stay readable, so the agent can see what shape a config takes
-without seeing a real value. No API key is required. `YOUTUBE_API_KEY` is optional
-and only adds view counts to video topic suggestions; without it `video-scout` uses
+without seeing a real value. No API key is required: the list of your published videos comes from
 `yt-dlp`.
 
 ---
 
 ## Contributing and releases
 
-Issues and pull requests are welcome. The contributing guide, code of conduct and
-security policy are the account-wide ones from
-[AIDevBuilds/.github](https://github.com/AIDevBuilds/.github); report a vulnerability
-privately through the repository's Security tab, not in a public issue.
+Issues and pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md). For help, see [SUPPORT.md](SUPPORT.md). Report a
+vulnerability privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 Every change is listed in [CHANGELOG.md](CHANGELOG.md), and each release is tagged
-`vX.Y.Z`. CI runs `scripts/validate.py` and the secrets-hook tests on every pull request.
-
-`scripts/setup-github.sh` is a one-time helper for running your own copy: it creates
-the GitHub repo and applies branch protection. Safe to re-run; you don't need it to
-use the pipeline.
+`vX.Y.Z`. CI runs `scripts/validation/validate.py` and all tests on every pull request.
 
 ---
 

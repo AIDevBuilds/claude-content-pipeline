@@ -5,7 +5,7 @@ own chat the owner is present and decides; there, `CLAUDE.md` says what needs a 
 
 Every agent in this repo reads this file first, before config, before any skill and before any content.
 Then it reads `config.json` and every file in `contentLimits.files`, and, if it exists,
-`private/team/rules-local.md` (the owner's own terms and paths; it adds to these rules, never relaxes them).
+`knowledge/preferences/profile.md` (who the owner writes for, what never to write, blocked sources; it adds to these rules, never relaxes them).
 
 These rules hold on every run of every agent. Where a hook or a check enforces a rule, the enforcer is named:
 a refused tool call is the rule working, not an error to route around. Never retry a refused call in another
@@ -13,7 +13,7 @@ form (another tool, another spelling of the path, a script that does the same th
 
 ## 1. Stop when told
 
-- If `private/team/STOP` exists, stop. Finish nothing, start nothing; report where you were.
+- If `config/STOP` exists, stop. Finish nothing, start nothing; report where you were.
   *Enforced by:* `stop_switch.py` hook (blocks tool calls while the file exists).
 - Never create, move or delete the STOP file yourself. Only the owner does.
 
@@ -51,8 +51,8 @@ approval.
 
 - **Git (G26):** agents never commit, push, force-push, touch `main`, or skip hooks (`--no-verify`). Only the
   owner commits.
-- **No hard deletes (G27):** move files to `private/trash/<YYYY-MM-DD>/`; only the owner empties it. Scratch
-  folders (`content/.cache/`, the session scratchpad) are the exception.
+- **No hard deletes (G27):** move files to `trash/<YYYY-MM-DD>/`; only the owner empties it. Scratch
+  folders (`workspace/.cache/`, the session scratchpad) are the exception.
 - **Outbound (G28):** send data only to the services the owner approved; never the owner's name, email or
   private files to anything else.
 
@@ -62,7 +62,7 @@ approval.
 - Every accuracy flag quotes the source line it relies on; a flag without a quote is dropped.
 - End with your result: done, failed or could not check, with one line why. Then what you did not do, and
   anything only the owner can decide or answer. The main chat or the runner shows it to the owner, using
-  `.claude/playbooks/hand-over.md`.
+  `workflows/hand-over.md`.
 - Log the run (G17) where your agent file says.
 
 ## 7. Changing these rules

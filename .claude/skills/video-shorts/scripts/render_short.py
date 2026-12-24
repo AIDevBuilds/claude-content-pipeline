@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a branded vertical Short from a voiceover and a spec.
 
-    .venv/bin/python .claude/skills/video-shorts/scripts/render_short.py content/active/short-<slug>/<slug>.json
+    .venv/bin/python .claude/skills/video-shorts/scripts/render_short.py workspace/active/short-<slug>/working-files/<slug>.json
 
 Spec (JSON):
     eyebrow       series name shown in the top band, e.g. "What AI Gets Wrong"
@@ -9,7 +9,7 @@ Spec (JSON):
     title_accent  second title line, drawn in the accent colour
     audio         voiceover mp3, path relative to the repo root
     text          the exact text the voiceover speaks
-    out           output mp4, relative to the repo root (default: next to the spec, <slug>.mp4)
+    out           output mp4, relative to the repo root (default: <slug>.mp4 in the Short's artifacts/)
     timings       optional: JSON list of {"text","start","end"} word timings from a
                   transcription; without it, timings are estimated from the text
     look          optional outer frame: a preset name from assets/looks.json, or
@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shorts import earlier  # noqa: E402
+from shorts import earlier, home, match, place  # noqa: E402
 
 SKILL = Path(__file__).resolve().parents[1]
 REPO = SKILL.parents[2]
@@ -453,8 +453,8 @@ def resolve_look(spec: dict, looks: dict) -> dict | None:
 
 def previous_look(spec_path: Path) -> str | None:
     """The preset of the Short just before this one."""
-    for d in earlier(spec_path.parent, 1):
-        for f in d.glob("*.json"):
+    for d in earlier(home(spec_path), 1):
+        for f in match(d, "*.json"):
             try:
                 data = json.loads(f.read_text())
             except (json.JSONDecodeError, UnicodeDecodeError):
@@ -501,7 +501,7 @@ def main() -> None:
     phrases = chunk_by_spec(words, spec["chunks"]) if spec.get("chunks") else to_phrases(words)
     for w in caption_warnings(phrases):
         print("warning: " + w, file=sys.stderr)
-    content = config.get("output", {}).get("contentDir", "content")
+    content = config.get("output", {}).get("contentDir", "workspace")
     cache = REPO / content / ".cache" / "shorts"
     public = cache / "public"
     (public / "audio").mkdir(parents=True, exist_ok=True)
@@ -574,7 +574,7 @@ def main() -> None:
                             f"--props={props_path}", f"--public-dir={public}", "--log=error", *extra], cwd=SKILL, check=True)
             print(png)
         return
-    out = REPO / spec["out"] if "out" in spec else spec_path.with_suffix(".mp4")  # next to the spec, in the Short's own folder
+    out = REPO / spec["out"] if "out" in spec else place(spec_path, "artifacts", f"{spec_path.stem}.mp4")
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["npx", "remotion", "render", "src/index.ts", "Short", str(out),
            f"--props={props_path}", f"--public-dir={public}", "--codec=h264", "--log=error", *extra]

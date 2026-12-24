@@ -1,56 +1,78 @@
 #!/usr/bin/env python3
 """
-PreToolUse guard (G10): one writer per file.
+PreToolUse guard (G10): agents write only what their job needs.
 
-Every record file (logs, targets, lessons, the planner, the decision queue) has one owner
-agent. This hook refuses a subagent's write to a file it does not own. The map lives in
-private/team/owners.json (shape: .claude/hooks/owners.example.json):
+Refused by default: an agent (subagent, or one started by itself) may write a project file
+only when OWNERS below names it for that path. Everything else is refused, including rules,
+agents, skills, hooks, scripts, config, the profile and any file nobody listed. An agent
+that writes files gets a line here first.
 
-    {"owners": {"content/tracking/lessons.md": "memory-manager",
-                "private/planning/plan/*": "operator",
-                "private/planning/pending.md": "main",
-                ".claude/*": "owner-only"}}
+Scope: agents only. The main session is the owner's own session and is not limited here.
 
-Patterns are project-relative fnmatch globs (`*` also crosses folders). The value is an
-agent type, a list of agent types, "main" (only the main session writes it) or
-"owner-only" (no agent writes it; the owner does, in the main session).
-
-Scope: subagents only. The main session is the owner's own session and is not limited
-here. With no map file, the hook has no opinion.
-
-Checked tools: Edit, Write, MultiEdit, NotebookEdit, and Bash segments that write a path
-(redirects, tee, cp, mv, sed -i, touch, truncate).
+Checked tools: Edit, Write, MultiEdit, NotebookEdit (also outside the project, except the
+temp folders), and Bash segments that write a path (redirects, tee, cp, mv, sed -i, touch,
+truncate). A script an agent runs through Bash is not seen: give such an agent no Bash.
 """
 
 from __future__ import annotations
 
 import fnmatch
-import json
+import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hooklib import agent_type, deny, project_dir, read_payload, rel_path, segments, strip_prefix, words  # noqa: E402
 
-MAP_REL = Path("private") / "team" / "owners.json"
 FILE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 REDIRECT = re.compile(r">>?\s*(['\"]?)([^\s'\"]+)\1")
 
 
-def load_map(base: Path, map_path: Path | None = None) -> dict[str, list[str]]:
-    f = map_path or base / MAP_REL
-    if not f.is_file():
-        return {}
-    raw = json.loads(f.read_text(encoding="utf-8")).get("owners", {})
-    return {pat: ([v] if isinstance(v, str) else list(v)) for pat, v in raw.items()}
-
-
-def owners_of(rel: str, owners: dict[str, list[str]]) -> list[str] | None:
-    for pat, who in owners.items():
-        if fnmatch.fnmatch(rel, pat):
-            return who
-    return None
+# {agent: the paths it may write}. Project-relative fnmatch globs; `*` also crosses folders.
+OWNERS: dict[str, tuple[str, ...]] = {
+    "scout": (
+        "workspace/backlog/post-ideas.md",
+        "workspace/backlog/topic-ideas.md",
+        "workspace/backlog/shorts-plan.md",
+    ),
+    "researcher": (
+        "workspace/active/*/research/research-brief.md",
+        "workspace/active/*/research/concept-deepdive.md",
+        "knowledge/research/*",
+    ),
+    "writer": (
+        "workspace/active/*/plan.md",
+        "workspace/active/*/drafts/draft.md",
+        "workspace/active/*/drafts/post.md",
+        "workspace/active/*/drafts/script.md",
+        "workspace/active/*/drafts/coding-prompts.md",
+        "workspace/active/*/drafts/issue-*",
+        "workspace/active/*/drafts/*.script.md",
+        "workspace/active/*/artifacts/article.md",
+        "workspace/active/*/artifacts/medium.html",
+        "workspace/active/*/artifacts/seo-and-publish.md",
+        "workspace/active/*/artifacts/sharing-posts.md",
+        "workspace/active/*/artifacts/youtube-seo.md",
+        "workspace/active/*/artifacts/*.upload.md",
+    ),
+    "designer": (
+        "workspace/active/*/working-files/*.card.json",
+        "workspace/active/*/working-files/*.flow.json",
+        "workspace/active/*/working-files/*.svg",
+        "workspace/active/*/working-files/*.thumb.json",
+    ),
+    "editor": (
+        "workspace/active/*/working-files/*.shots.md",
+        "workspace/active/*/working-files/*.voice.json",
+        "workspace/active/short-*/working-files/*.json",
+    ),
+    "strategist": (
+        "workspace/planning/month-plan-*.md",
+    ),
+}
+TEMP = ("/tmp/", "/private/tmp/", tempfile.gettempdir().rstrip("/") + "/")
 
 
 def written_paths(tool: str, tin: dict) -> list[str]:
@@ -73,25 +95,24 @@ def written_paths(tool: str, tin: dict) -> list[str]:
     return out
 
 
-def decide(payload: dict, map_path: Path | None = None) -> str | None:
+def decide(payload: dict) -> str | None:
     who = agent_type(payload)
     if who is None:
         return None
     base = project_dir(payload)
-    owners = load_map(base, map_path)
-    if not owners:
-        return None
-    for path in written_paths(payload.get("tool_name", ""), payload.get("tool_input") or {}):
+    tool = payload.get("tool_name", "")
+    for path in written_paths(tool, payload.get("tool_input") or {}):
+        if not path:
+            continue
         rel = rel_path(path, base)
         if rel is None:
+            full = os.path.normpath(os.path.expanduser(path))
+            if tool not in FILE_TOOLS or full.startswith(TEMP):
+                continue
+        elif any(fnmatch.fnmatch(rel, pat) for pat in OWNERS.get(who, ())):
             continue
-        allowed = owners_of(rel, owners)
-        if allowed is None or who in allowed:
-            continue
-        owner = "the owner only" if allowed == ["owner-only"] else (
-            "the main session" if allowed == ["main"] else ", ".join(allowed))
-        return (f"{rel} is written only by {owner} (one writer per file, G10); you are '{who}'. "
-                "Put the change in your hand-over for the owner of that file instead.")
+        return (f"{rel or path} is not a file the '{who}' agent may write (G10). "
+                "Put the change in your hand-over instead.")
     return None
 
 
