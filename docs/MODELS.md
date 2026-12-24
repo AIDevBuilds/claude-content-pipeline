@@ -1,16 +1,15 @@
 # Which model does what
 
-Main session runs on **Sonnet**. Work where one wrong claim costs credibility runs on
-**Opus**, pinned with a `model:` line in the agent or skill frontmatter, so it applies
-whatever the main session uses. Change a pin by editing that one line.
+The main session runs on whatever you choose with `/model`. Every agent and most skills that do
+real work are pinned with a `model:` line in their own file, so the pin applies whatever the
+main session uses. Change a pin by editing that one line. Work where one wrong claim costs
+credibility runs on **Opus**; searching and filling templates runs on **Sonnet**.
 
 ## Opus (pinned)
 
 | Where | Type | Why Opus |
 |---|---|---|
 | `copy-reviewer` (`claude-opus-5-6`) | agent | The independent gate for every post, article and script. Catches wrong technical claims, honest-framing slips and content-limit problems. |
-| `topic-scout` | agent | Topic research and validation; has to judge sources and depth. |
-| `video-scout` | agent | Concept deep-dives that the script is built on. |
 | `blog-writer` | skill | Articles and social copy; voice, accuracy and altitude. |
 | `video-scriptwriter` | skill | Video and Short scripts. |
 
@@ -22,13 +21,24 @@ whatever the main session uses. Change a pin by editing that one line.
 | Visual review of a Short (frames, max 3 rounds) | fresh agent launched with model Opus |
 | Trend research for formats (e.g. what works in Shorts now) | fresh agent launched with model Opus |
 
-## Sonnet (main session, no pin)
+## Sonnet (pinned: `claude-sonnet-5-6`)
 
 | Where | Type | Why Sonnet is enough |
 |---|---|---|
+| `topic-scout` | agent | Searches and summarises; you pick the topic, and `copy-reviewer` checks the claims later. |
+| `video-scout` | agent | Same, for videos. |
 | `blog-images` | skill | Deterministic SVG templates; layout work, not judgment. |
 | `video-thumbnail` | skill | Fixed HTML template render. |
-| `video-shorts` | skill | Writing the diagram spec and rendering; quality is checked by the Opus visual reviewer. |
+| `video-shorts` | skill | Writes the diagram spec and renders; the Opus visual reviewer checks the result. |
+
+Start the three skills in a fresh chat. Changing the model in the middle of a long chat makes
+Claude read the whole chat again.
+
+## Built-in agents
+
+`general-purpose` uses the main session's model unless `CLAUDE_CODE_SUBAGENT_MODEL` names another,
+for example in the `env` block of `.claude/settings.local.json`. A `model:` line in an agent file, or
+a model named when the agent is started, comes first. `Explore` and `Plan` ignore that variable.
 
 ## When to switch the main session to Opus yourself (`/model`)
 
@@ -42,4 +52,4 @@ Changing `copy-reviewer`'s model changes the judge every draft passes through. R
 the evals in [`evals/copy-reviewer/`](../evals/copy-reviewer/README.md) before and
 after, and keep the change only if no case that should fail gets through.
 
-Last updated 14 Nov 2026.
+Last updated 24 Dec 2026.

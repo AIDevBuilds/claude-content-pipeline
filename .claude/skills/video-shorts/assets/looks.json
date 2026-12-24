@@ -1,0 +1,97 @@
+{
+ "_note": "Outer-frame presets for Shorts (approved Dec 2026 after 3 independent review rounds). A spec picks one with \"look\": \"<name>\" or {\"preset\": \"<name>\", ...overrides}. config.json video.looks may override any preset field (re-branding never edits this file's users). Content inside the frame (nodes, rows, bigs, bars, logs, tags, cursor) comes from each Short's spec. 1-8 suit senior-decision Shorts, glowflow and hubapp the reach explainers. Keep the caption band (y caption.y to +120) clear of content.",
+ "console": {
+  "bg": "linear-gradient(160deg,#ECE8E1,#DDD7CC)",
+  "chrome": [{"kind": "window", "dark": true, "x": 48, "y": 290, "w": 896, "h": 1010, "label": "eval-console", "badgeIcon": true}],
+  "eyebrow": "inline", "eyebrowColor": "#8D9BBE",
+  "header": {"x": 72, "y": 384, "w": 848, "size": 76, "color": "#FFFFFF", "accentColor": "#0EA5E9", "sourceColor": "#8D9BBE"},
+  "badge": null,
+  "caption": {"y": 1326, "style": "bar", "size": 64},
+  "cards": "outline",
+  "problem": "danger"
+ },
+ "cards": {
+  "bg": "repeating-linear-gradient(35deg,rgba(120,90,50,.05) 0 3px,transparent 3px 9px),repeating-linear-gradient(-55deg,rgba(255,255,255,.08) 0 2px,transparent 2px 7px),#DCC8A6",
+  "chrome": [{"kind": "card", "x": 72, "y": 290, "w": 848, "h": 380, "tilt": -0.6}],
+  "eyebrow": "inline", "eyebrowColor": "#8A7B66",
+  "header": {"x": 108, "y": 320, "w": 640, "size": 72, "marker": "#FDBA74", "lines": 3},
+  "badge": {"x": 760, "y": 320, "size": 130, "variant": "lines", "ring": "#E6DCCB"},
+  "caption": {"y": 1330, "style": "bar-light", "size": 64},
+  "cards": "index"
+ },
+ "monitor": {
+  "bg": "linear-gradient(#15223C 2px,transparent 2px) 0 0/54px 54px,linear-gradient(90deg,#15223C 2px,transparent 2px) 0 0/54px 54px,#0B1220",
+  "dark": true,
+  "eyebrow": {"x": 72, "y": 300, "w": 700, "tag": true, "color": "#4FD1FF"},
+  "header": {"x": 72, "y": 660, "w": 848, "size": 76, "align": "center", "nowrap": true, "accentColor": "#F87171"},
+  "badge": {"x": 790, "y": 282, "size": 130, "variant": "dark"},
+  "caption": {"y": 1330, "style": "plain"},
+  "cards": "outline"
+ },
+ "tabs": {
+  "bg": "linear-gradient(#DCE8F3 2px,transparent 2px) 0 0/48px 48px,linear-gradient(90deg,#DCE8F3 2px,transparent 2px) 0 0/48px 48px,#F7FAFD",
+  "chrome": [{"kind": "browser", "x": 72, "y": 390, "w": 410, "h": 380, "label": "run 1"},
+             {"kind": "browser", "x": 510, "y": 390, "w": 410, "h": 380, "label": "run 2"}],
+  "eyebrow": "inline", "eyebrowColor": "#5B6785",
+  "header": {"x": 72, "y": 830, "w": 848, "size": 90, "align": "center", "nowrap": true, "accentColor": "#C2410C", "sourceBadge": true},
+  "badge": null,
+  "caption": {"y": 1320, "style": "bar-light", "size": 64},
+  "cards": "outline"
+ },
+ "ci": {
+  "bg": "linear-gradient(170deg,#F5EFE4,#ECE0CB)",
+  "chrome": [{"kind": "browser", "x": 48, "y": 290, "w": 896, "h": 560, "label": "ci / pipelines", "badgeIcon": true}],
+  "eyebrow": "inline", "eyebrowColor": "#8A7B66",
+  "header": {"x": 72, "y": 1290, "w": 848, "size": 82, "anchor": "bottom", "accentColor": "#BE123C"},
+  "badge": null,
+  "caption": {"y": 1320, "style": "bar", "size": 60},
+  "cards": "outline",
+  "problem": "danger"
+ },
+ "terminal": {
+  "bg": "repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),#0E0F12",
+  "dark": true,
+  "chrome": [{"kind": "terminal", "x": 48, "y": 390, "w": 896, "h": 480, "label": "load-test"}],
+  "eyebrow": null,
+  "header": {"x": 72, "y": 910, "w": 848, "size": 88, "nowrap": true, "accentColor": "#FDBA74", "sourceBadge": "dark"},
+  "badge": null,
+  "caption": {"y": 1320, "style": "plain"},
+  "cards": "outline"
+ },
+ "poll": {
+  "bg": "radial-gradient(#D6C9B2 2.4px,transparent 2.6px) 0 0/38px 38px,#F5EFE4",
+  "eyebrow": "inline", "eyebrowColor": "#C2410C",
+  "header": {"x": 72, "y": 440, "w": 848, "size": 76, "align": "center", "accentColor": "#C2410C"},
+  "badge": {"x": 431, "y": 286, "size": 130, "variant": "lines", "ring": "#E4D9C6"},
+  "caption": {"y": 1330, "style": "plain"},
+  "cards": "outline"
+ },
+ "number": {
+  "bg": "radial-gradient(#BFE3F5 2.4px,transparent 2.6px) 0 0/38px 38px,#E8F5FC",
+  "eyebrow": {"x": 72, "y": 300, "w": 700, "color": "#0B6E99"},
+  "header": {"x": 72, "y": 760, "w": 848, "size": 80, "sourceColor": "#0B6E99"},
+  "badge": {"x": 800, "y": 290, "size": 120, "variant": "lines", "ring": "#BFE3F5"},
+  "caption": {"y": 1330, "style": "bar", "size": 64},
+  "cards": "outline"
+ },
+ "glowflow": {
+  "bg": "radial-gradient(#22304F 2.2px,transparent 2.6px) 0 0/34px 34px,radial-gradient(ellipse at 50% 35%,#17213A,#080B14 70%)",
+  "dark": true,
+  "eyebrow": {"x": 160, "y": 324, "w": 700, "color": "#4FD1FF"},
+  "header": {"x": 72, "y": 1300, "w": 848, "size": 96, "anchor": "bottom", "color": "#FFFFFF", "accentColor": "#4FD1FF"},
+  "badge": {"x": 72, "y": 300, "size": 70, "variant": "dark"},
+  "caption": {"y": 1330, "style": "plain", "size": 66},
+  "cards": "glow",
+  "comet": true
+ },
+ "hubapp": {
+  "bg": "radial-gradient(#D5DAE2 1.8px,transparent 2.2px) 0 0/30px 30px,linear-gradient(180deg,#F1F3F6,#E4E8EE)",
+  "chrome": [{"kind": "app", "x": 48, "y": 290, "w": 896, "h": 1010, "label": "lab", "badgeIcon": true,
+              "tabs": ["requests", "replay", "log"], "activeTab": 1}],
+  "eyebrow": "inline", "eyebrowColor": "#8A7B66",
+  "header": {"x": 72, "y": 384, "w": 848, "size": 66, "accentColor": "#C2410C"},
+  "badge": null,
+  "caption": {"y": 1326, "style": "bar-light", "size": 62},
+  "cards": "dark"
+ }
+}

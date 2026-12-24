@@ -29,6 +29,9 @@ BLOCK = [
     call("Bash", command="rm -rf private/team"),
     call("mcp__claude_ai_ElevenLabs_2__creative_generate_speech", text="hi"),
     call("WebFetch", url="https://example.com"),
+    # An agent started by itself (claude -p --agent) has agent_type but no agent_id.
+    dict(call("Read", file_path="x.md"), agent_type="writer"),
+    dict(call("Bash", command="rm private/team/STOP"), agent_type="writer"),
 ]
 PASS = [
     call("Read", file_path="private/team/STOP"),

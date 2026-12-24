@@ -27,6 +27,11 @@ def call(tool, agent=None, **tin):
     return p
 
 
+def alone(tool, agent, **tin):
+    """An agent started by itself with `claude -p --agent`: agent_type, but no agent_id."""
+    return {"tool_name": tool, "tool_input": tin, "agent_type": agent}
+
+
 BLOCK = [
     call("Write", "writer", file_path="blog-data/lessons.md", content="x"),
     call("Edit", "content-pipeline:writer", file_path="blog-data/lessons.md"),
@@ -38,6 +43,8 @@ BLOCK = [
     call("Bash", "writer", command="printf x | tee -a blog-data/lessons.md"),
     call("Bash", "writer", command="sed -i '' 's/a/b/' blog-data/lessons.md"),
     call("Write", "seo", file_path="{BASE}/blog-data/lessons.md"),
+    alone("Write", "writer", file_path="blog-data/lessons.md", content="x"),
+    alone("Write", "memory-manager", file_path=".claude/team-rules.md"),
 ]
 PASS = [
     call("Write", "memory-manager", file_path="blog-data/lessons.md"),
@@ -50,6 +57,8 @@ PASS = [
     call("Read", "writer", file_path="blog-data/lessons.md"),
     call("Bash", "writer", command="cat blog-data/lessons.md > /tmp/l.md"),
     call("Bash", "writer", command="python3 x.py 2>&1 | tail -3"),
+    alone("Write", "writer", file_path="blog-data/draft.md"),
+    alone("Write", "memory-manager", file_path="blog-data/lessons.md"),
 ]
 
 

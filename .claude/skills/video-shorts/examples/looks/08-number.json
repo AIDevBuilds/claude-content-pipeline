@@ -1,0 +1,665 @@
+{
+ "look": "number",
+ "eyebrow": "Think in systems / retries",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "load on a failing database."
+  },
+  {
+   "at": 8.6,
+   "title": "Retry at one layer only."
+  }
+ ],
+ "nodes": {
+  "l1": {
+   "icon": "repeat",
+   "label": "×3",
+   "sub": "layer 1",
+   "kind": "tile",
+   "tone": "a"
+  },
+  "l2": {
+   "icon": "repeat",
+   "label": "×3",
+   "sub": "layer 2",
+   "kind": "tile",
+   "tone": "a"
+  },
+  "l3": {
+   "icon": "repeat",
+   "label": "×3",
+   "sub": "layer 3",
+   "kind": "tile",
+   "tone": "a"
+  },
+  "l4": {
+   "icon": "repeat",
+   "label": "×3",
+   "sub": "layer 4",
+   "kind": "tile",
+   "tone": "a"
+  },
+  "l5": {
+   "icon": "repeat",
+   "label": "×3",
+   "sub": "layer 5",
+   "kind": "tile",
+   "tone": "a"
+  },
+  "db": {
+   "icon": "database",
+   "label": "Database",
+   "sub": "healthy",
+   "tone": "ok"
+  }
+ },
+ "states": [
+  {
+   "at": 0,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true,
+     "sub": "down",
+     "tone": "b",
+     "glow": true
+    }
+   }
+  },
+  {
+   "at": 1.4,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true
+    }
+   }
+  },
+  {
+   "at": 2.2,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": true
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true,
+     "sub": "3 calls"
+    }
+   }
+  },
+  {
+   "at": 3.0,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": true
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true,
+     "sub": "9 calls"
+    }
+   }
+  },
+  {
+   "at": 3.8000000000000003,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": true
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true,
+     "sub": "27 calls"
+    }
+   }
+  },
+  {
+   "at": 4.6000000000000005,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": true
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.3,
+     "glow": false
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true,
+     "sub": "81 calls",
+     "tone": "warn"
+    }
+   }
+  },
+  {
+   "at": 5.4,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": false
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1,
+     "glow": true
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true,
+     "sub": "243 calls",
+     "tone": "b",
+     "glow": true
+    }
+   }
+  },
+  {
+   "at": 8.6,
+   "nodes": {
+    "l1": {
+     "x": 150,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 1
+    },
+    "l2": {
+     "x": 325,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.25
+    },
+    "l3": {
+     "x": 500,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.25
+    },
+    "l4": {
+     "x": 675,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.25
+    },
+    "l5": {
+     "x": 850,
+     "y": 1060,
+     "w": 124,
+     "h": 150,
+     "opacity": 0.25
+    },
+    "db": {
+     "x": 496,
+     "y": 1250,
+     "w": 600,
+     "h": 96,
+     "row": true,
+     "sub": "recovering",
+     "tone": "ok"
+    }
+   }
+  }
+ ],
+ "source": "Per **a public engineering article**: 3 tries at each of 5 layers",
+ "bigs": [
+  {
+   "at": 0,
+   "x": 72,
+   "y": 400,
+   "w": 848,
+   "size": 330,
+   "font": "serif",
+   "tone": "b",
+   "steps": [
+    {
+     "at": 0,
+     "text": "243×",
+     "tone": "b"
+    },
+    {
+     "at": 1.4,
+     "text": "1×",
+     "tone": "muted"
+    },
+    {
+     "at": 2.2,
+     "text": "3×",
+     "tone": "a"
+    },
+    {
+     "at": 3.0,
+     "text": "9×",
+     "tone": "a"
+    },
+    {
+     "at": 3.8,
+     "text": "27×",
+     "tone": "a"
+    },
+    {
+     "at": 4.6,
+     "text": "81×",
+     "tone": "warn"
+    },
+    {
+     "at": 5.4,
+     "text": "243×",
+     "tone": "b"
+    },
+    {
+     "at": 8.6,
+     "text": "3×",
+     "tone": "ok"
+    }
+   ]
+  }
+ ],
+ "packets": [
+  {
+   "path": [
+    "l1",
+    "l2"
+   ],
+   "start": 2.2,
+   "end": 2.6500000000000004
+  },
+  {
+   "path": [
+    "l1",
+    "l2"
+   ],
+   "start": 2.3600000000000003,
+   "end": 2.8100000000000005
+  },
+  {
+   "path": [
+    "l1",
+    "l2"
+   ],
+   "start": 2.52,
+   "end": 2.97
+  },
+  {
+   "path": [
+    "l2",
+    "l3"
+   ],
+   "start": 3.0,
+   "end": 3.45
+  },
+  {
+   "path": [
+    "l2",
+    "l3"
+   ],
+   "start": 3.16,
+   "end": 3.6100000000000003
+  },
+  {
+   "path": [
+    "l2",
+    "l3"
+   ],
+   "start": 3.32,
+   "end": 3.77
+  },
+  {
+   "path": [
+    "l3",
+    "l4"
+   ],
+   "start": 3.8000000000000003,
+   "end": 4.25
+  },
+  {
+   "path": [
+    "l3",
+    "l4"
+   ],
+   "start": 3.9600000000000004,
+   "end": 4.41
+  },
+  {
+   "path": [
+    "l3",
+    "l4"
+   ],
+   "start": 4.12,
+   "end": 4.57
+  },
+  {
+   "path": [
+    "l4",
+    "l5"
+   ],
+   "start": 4.6000000000000005,
+   "end": 5.050000000000001
+  },
+  {
+   "path": [
+    "l4",
+    "l5"
+   ],
+   "start": 4.760000000000001,
+   "end": 5.210000000000001
+  },
+  {
+   "path": [
+    "l4",
+    "l5"
+   ],
+   "start": 4.920000000000001,
+   "end": 5.370000000000001
+  },
+  {
+   "path": [
+    "l5",
+    "db"
+   ],
+   "start": 5.4,
+   "end": 5.9
+  },
+  {
+   "path": [
+    "l5",
+    "db"
+   ],
+   "start": 5.550000000000001,
+   "end": 6.050000000000001
+  },
+  {
+   "path": [
+    "l5",
+    "db"
+   ],
+   "start": 5.7,
+   "end": 6.2
+  }
+ ],
+ "camera": [
+  {
+   "at": 5.4,
+   "x": 540,
+   "y": 1100,
+   "scale": 1.04
+  },
+  {
+   "at": 7.4,
+   "x": 540,
+   "y": 960,
+   "scale": 1
+  },
+  {"at": 9.4, "x": 540, "y": 1100, "scale": 1.04},
+  {"at": 10.6, "x": 540, "y": 960, "scale": 1}
+ ]
+}

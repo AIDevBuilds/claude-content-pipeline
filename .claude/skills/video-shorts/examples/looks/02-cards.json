@@ -1,0 +1,354 @@
+{
+ "look": "cards",
+ "eyebrow": "Think in systems / AI-written code",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "Where does the ==credit-limit rule== live?"
+  },
+  {
+   "at": 9.6,
+   "title": "The rule lives in ==one card.=="
+  }
+ ],
+ "nodes": {
+  "c": {
+   "icon": "send",
+   "label": "Controller",
+   "sub": "POST /orders"
+  },
+  "s": {
+   "icon": "shield-check",
+   "label": "Service",
+   "sub": "OrderService.place()",
+   "tone": "b"
+  },
+  "r": {
+   "icon": "table",
+   "label": "Repository",
+   "sub": "orders table"
+  }
+ },
+ "states": [
+  {
+   "at": 0,
+   "nodes": {
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "pill": {
+      "text": "credit ≤ limit",
+      "tone": "b"
+     }
+    }
+   }
+  },
+  {
+   "at": 1.2,
+   "edges": [
+    [
+     "c",
+     "s"
+    ]
+   ],
+   "nodes": {
+    "c": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 780,
+     "enter": "down"
+    },
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "pill": {
+      "text": "credit ≤ limit",
+      "tone": "b"
+     }
+    }
+   }
+  },
+  {
+   "at": 1.9,
+   "edges": [
+    [
+     "c",
+     "s"
+    ]
+   ],
+   "nodes": {
+    "c": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 780,
+     "pill": {
+      "text": "here?",
+      "tone": "muted"
+     }
+    },
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "pill": {
+      "text": "credit ≤ limit",
+      "tone": "b"
+     }
+    }
+   }
+  },
+  {
+   "at": 2.8,
+   "edges": [
+    [
+     "c",
+     "s"
+    ]
+   ],
+   "nodes": {
+    "c": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 780,
+     "opacity": 0.5,
+     "pill": {
+      "text": "not here",
+      "tone": "muted"
+     }
+    },
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "glow": true,
+     "pill": {
+      "text": "credit ≤ limit",
+      "tone": "b"
+     }
+    }
+   }
+  },
+  {
+   "at": 3.6,
+   "edges": [
+    [
+     "c",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ]
+   ],
+   "nodes": {
+    "c": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 780
+    },
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "pill": {
+      "text": "credit ≤ limit",
+      "tone": "b"
+     }
+    },
+    "r": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 1200,
+     "enter": "up",
+     "pill": {
+      "text": "MySQL",
+      "tone": "muted"
+     }
+    }
+   }
+  },
+  {
+   "at": 5.8,
+   "edges": [
+    [
+     "c",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ]
+   ],
+   "nodes": {
+    "c": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 780,
+     "opacity": 0.4
+    },
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "opacity": 0.4,
+     "pill": {
+      "text": "credit ≤ limit",
+      "tone": "b"
+     }
+    },
+    "r": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 1200,
+     "glow": true,
+     "pill": {
+      "text": "MySQL",
+      "tone": "muted"
+     }
+    }
+   }
+  },
+  {
+   "at": 6.6,
+   "edges": [
+    [
+     "c",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ]
+   ],
+   "nodes": {
+    "c": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 780,
+     "opacity": 0.4
+    },
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "opacity": 0.4,
+     "pill": {
+      "text": "credit ≤ limit",
+      "tone": "b"
+     }
+    },
+    "r": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 1200,
+     "glow": true,
+     "pill": {
+      "text": "Postgres",
+      "tone": "a"
+     },
+     "sub": "swap the DB: **only this card**"
+    }
+   }
+  },
+  {
+   "at": 8.0,
+   "edges": [
+    [
+     "c",
+     "s"
+    ],
+    [
+     "s",
+     "r"
+    ]
+   ],
+   "nodes": {
+    "c": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 780
+    },
+    "s": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 990,
+     "pill": {
+      "text": "unchanged ✓",
+      "tone": "ok"
+     }
+    },
+    "r": {
+     "x": 496,
+     "w": 760,
+     "h": 130,
+     "y": 1200,
+     "pill": {
+      "text": "Postgres",
+      "tone": "a"
+     },
+     "sub": "swap the DB: **only this card**"
+    }
+   }
+  }
+ ],
+ "source": "From the article **a sample post**",
+ "packets": [
+  {
+   "path": [
+    "c",
+    "s",
+    "r"
+   ],
+   "start": 4.3,
+   "end": 5.4
+  },
+  {
+   "path": [
+    "c",
+    "s",
+    "r"
+   ],
+   "start": 8.6,
+   "end": 9.6
+  }
+ ],
+ "camera": [
+  {
+   "at": 5.8,
+   "x": 496,
+   "y": 1240,
+   "scale": 1.05
+  },
+  {
+   "at": 7.8,
+   "x": 540,
+   "y": 960,
+   "scale": 1
+  }
+ ]
+}

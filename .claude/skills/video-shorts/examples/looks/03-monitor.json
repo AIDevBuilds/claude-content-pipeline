@@ -1,0 +1,186 @@
+{
+ "look": "monitor",
+ "eyebrow": "pg-monitor / primary",
+ "text": "This is a silent sample to check the frame, the motion and the timing of every part. Nothing here is a real claim. The captions follow an estimated voice track, word by word, until the end.",
+ "duration": 12,
+ "emphasis": [
+  "silent"
+ ],
+ "headers": [
+  {
+   "at": 0,
+   "title": "One report query.",
+   "accent": "Cleanup waits for it."
+  },
+  {
+   "at": 9.6,
+   "title": "Kill the query.",
+   "accent": "Then VACUUM runs."
+  }
+ ],
+ "nodes": {},
+ "states": [
+  {
+   "at": 0,
+   "nodes": {}
+  }
+ ],
+ "source": "Per **the PostgreSQL docs** on VACUUM",
+ "bigs": [
+  {
+   "at": 0,
+   "x": 72,
+   "y": 440,
+   "w": 848,
+   "size": 126,
+   "font": "mono",
+   "align": "center",
+   "glow": true,
+   "label": "REPORT QUERY RUNNING FOR",
+   "count": {
+    "from": 7200,
+    "to": 9360,
+    "dur": 9.0,
+    "format": "clock"
+   },
+   "steps": [
+    {
+     "at": 9.0,
+     "text": "KILLED",
+     "tone": "ok",
+     "label": "REPORT QUERY 4121 AT 02:36"
+    }
+   ]
+  }
+ ],
+ "logs": [
+  {
+   "at": 0,
+   "x": 72,
+   "y": 888,
+   "w": 848,
+   "h": 136,
+   "style": "rule",
+   "size": 28,
+   "newestFirst": true,
+   "cps": 50,
+   "lines": [
+    {
+     "at": 1.4,
+     "text": "autovacuum: 0 dead rows removed",
+     "stamp": "02:08"
+    },
+    {
+     "at": 3.8,
+     "text": "autovacuum: 0 dead rows removed",
+     "stamp": "02:19",
+     "tone": "warn"
+    },
+    {
+     "at": 6.2,
+     "text": "autovacuum: blocked by xmin of query 4121",
+     "stamp": "02:30",
+     "tone": "b"
+    },
+    {
+     "at": 9.0,
+     "text": "pg_terminate_backend(4121)",
+     "stamp": "02:36",
+     "tone": "ok"
+    },
+    {
+     "at": 9.8,
+     "text": "autovacuum: 170k dead rows removed",
+     "stamp": "02:37",
+     "tone": "ok"
+    }
+   ]
+  }
+ ],
+ "bars": [
+  {
+   "at": -1.4,
+   "x": 72,
+   "y": 1030,
+   "w": 848,
+   "h": 270,
+   "kind": "columns",
+   "label": "DEAD ROW VERSIONS",
+   "values": [
+    20,
+    35,
+    50,
+    68,
+    86,
+    105,
+    125,
+    148,
+    170
+   ],
+   "stagger": 0.85,
+   "grow": 0.8,
+   "threshold": 100,
+   "thresholdLabel": "cleanup keeps up below here",
+   "settle": {
+    "at": 9.9,
+    "values": [
+     20,
+     24,
+     22,
+     18,
+     16,
+     14,
+     12,
+     10,
+     8
+    ]
+   }
+  }
+ ],
+ "tags": [
+  {
+   "at": 6.6,
+   "until": 9.2,
+   "x": 400,
+   "y": 1050,
+   "w": 300,
+   "text": "VACUUM ✕ can't remove",
+   "style": "pill",
+   "size": 28
+  },
+  {
+   "at": 9.4,
+   "x": 400,
+   "y": 1050,
+   "w": 300,
+   "text": "VACUUM ✓ removed",
+   "style": "pill",
+   "size": 28,
+   "tone": "ok"
+  },
+  {
+   "at": 8.0,
+   "until": 9.4,
+   "x": 96,
+   "y": 1222,
+   "w": 300,
+   "text": "170k DEAD",
+   "style": "stamp",
+   "size": 28
+  }
+ ],
+ "camera": [
+  {
+   "at": 7.0,
+   "x": 496,
+   "y": 1290,
+   "scale": 1.05
+  },
+  {
+   "at": 8.4,
+   "x": 540,
+   "y": 960,
+   "scale": 1
+  }
+ ]
+}

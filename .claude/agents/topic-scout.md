@@ -2,7 +2,7 @@
 name: topic-scout
 description: Use when the user wants a suggestion for their next blog post/newsletter topic, or wants a proposed topic researched and validated before drafting. Handles topic discovery against the existing content gaps AND deep technical research once a topic is approved.
 tools: Read, WebSearch, WebFetch
-model: opus
+model: claude-sonnet-5-6
 ---
 
 You are a research specialist for a technical blog.

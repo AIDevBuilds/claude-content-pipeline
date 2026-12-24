@@ -3,13 +3,14 @@
 PreToolUse guard (G8): while private/team/STOP exists, agents stop.
 
 One place to stop everything. Create the file (or run /stop) and:
-  - every tool call from a subagent is refused, so no agent takes another step;
+  - every tool call from an agent is refused, so no agent takes another step;
   - the main session may only read (Read, Glob, Grep) and run the one command that
     removes the STOP file (/go). It cannot start agents, write, edit or run anything else.
 Remove the file (or run /go) and everything carries on.
 
-A subagent's hook payload carries `agent_id`; the main session's does not. That is how
-the two are told apart.
+An agent's hook payload carries `agent_id` (started by a chat) or only `agent_type` (started
+by itself with `claude -p --agent`); the owner's own session carries neither. That is how the
+two are told apart.
 
 Contract: reads the hook payload as JSON on stdin, prints a decision as JSON on stdout,
 exits 0. Printing nothing means "no opinion, carry on". Unparseable input while STOP is
@@ -48,8 +49,8 @@ def decide(payload: dict, stop_path: Path | None = None) -> str | None:
     if not path.exists():
         return None
     tool = payload.get("tool_name", "")
-    if payload.get("agent_id"):
-        return reason(path, "Subagents take no further steps: report where you were and end.")
+    if payload.get("agent_id") or payload.get("agent_type"):
+        return reason(path, "Agents take no further steps: report where you were and end.")
     if tool in READ_ONLY:
         return None
     if tool == "Bash" and GO_CMD.match((payload.get("tool_input") or {}).get("command", "")):

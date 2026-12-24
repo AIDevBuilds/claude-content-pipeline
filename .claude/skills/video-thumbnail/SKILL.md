@@ -1,91 +1,69 @@
 ---
 name: video-thumbnail
-description: Renders a branded 1280x720 YouTube thumbnail PNG from a fixed HTML template via headless Chromium — not an AI image generator. Called by video-scriptwriter once the thumbnail text and visual direction are decided, or standalone: "generate the thumbnail for this video."
+description: Use when a YouTube video's thumbnail text is decided and the image is needed, or for "generate the thumbnail for this video". Renders a branded 1280x720 PNG from a fixed HTML template, never with an AI image model. Not for blog or social images; that is blog-images.
+model: claude-sonnet-5-6
 ---
 
-# Video Thumbnail
+# Video thumbnail
 
-## Why a template, not an AI image generator
-Same reasoning as the `blog-images` skill: generated images drift in style between
-runs, and a channel's thumbnails have to look like a set. A fixed HTML template
-with configurable text slots produces the same visual language every time. Do not
-substitute an AI image generator even if one is available.
+A channel's thumbnails have to look like a set. An AI image model changes style between runs; a fixed template with text slots
+doesn't. Keep it that way, even when an image model is available.
 
-## Setup (once per machine)
-```bash
-./setup.sh          # from the repo root — creates .venv and fetches Chromium
+Paths below use `video-data/`. If `output.videoDir` in config names another folder, use that.
+
+**Setup, once per machine:** `./setup.sh` from the repo root creates `.venv` and fetches Chromium. The template, the font and an
+example (`examples/example-output.png`) are in this folder.
+
+## Read first
+
+1. `config.json`: `brand.thumbnail` and `identity.brandName`. A new colour or brand name goes there, never into the template.
+   Positions and sizes belong in `assets/template.html`.
+2. `video-data/youtube-seo.md`: the overlay text and visual direction, already decided. If the file doesn't exist, stop and have
+   it written first (`video-scriptwriter`): a thumbnail made apart from its title works against it.
+
+## Steps
+
+### 1. Check the text
+- **Title:** two lines at most, 2 to 4 words each. A headline, not a sentence.
+- **Highlight:** the one phrase that carries the tension.
+- **Not the video's title again.** The title carries the search words, the thumbnail carries the hook.
+- **No hype:** no "!!!", no "SHOCKING". The channel's credibility is the product.
+- **Badge number:** a real number from the video, such as bugs found or minutes taken.
+
+Done when: each line follows these rules, and the badge number is in the script.
+
+### 2. Pick the right-hand panel
+- **Code**, when the payoff is one line: 4 to 6 short lines, 10 at most, with the bad line marked (`bugline`).
+- **Screenshot**, for a face or a real editor window.
+
+Done when: one of the two is chosen.
+
+### 3. Render it
+Write the settings to `video-data/images/<video>.thumb.json`:
+```json
+{"video": "01", "tag": "SYSTEM DESIGN", "prefix": "// when the cache lies", "title": "STALE\nREADS", "highlight": "STALE",
+ "subtitle": "Cache-aside · TTLs · invalidation", "tools": ["Redis", "PostgreSQL", "Python"], "active-tool": "Redis",
+ "badge-number": "2", "badge-label": "fixes\nshown",
+ "code": "def get(key):\n  v = cache.get(key)\n  if v is None:\n    v = db.read(key)\n    cache.set(key, v)\n  return v",
+ "bugline": "cache.set(key, v)"}
 ```
-Everything else is already in the skill folder: `assets/template.html` and the
-embedded Inter webfont under `assets/fonts/`. The script is `scripts/render_thumbnail.py`;
-`examples/example-output.png` shows what it produces.
-
-## What is configurable, and where
-Brand colours and the channel tag come from `brand.thumbnail` and
-`identity.brandName` in `config.json` at the repo root. `assets/template.html` reads them
-as CSS custom properties, so **re-branding means editing `config.json`, never the
-template**. Layout changes (positions, sizes, which panels show) do belong in
-`assets/template.html`.
-
-## Workflow
-
-Paths below use the default output folder `video-data/`; if `output.videoDir` in
-config names another folder, use that instead.
-
-**1. Get the text from the SEO package.** `video-scriptwriter` already decides the
-overlay text and visual direction and writes them into `video-data/youtube-seo.md`.
-Use those values rather than inventing new ones. If that file does not exist yet,
-stop and generate it first — a thumbnail written independently of the title tends
-to fight it.
-
-**2. Choose the right panel.** Two options, and the choice matters:
-- `--code` renders a syntax-styled code snippet, with `--bugline` highlighting the
-  offending line in the bug colour. Use this when the video's payoff is a specific
-  line of code. Keep it to 4-6 short lines; 10 is the hard cap and anything dense
-  turns to mush at sidebar size.
-- `--screenshot` drops in an image instead. Use for a face cam frame or a real
-  editor screenshot.
-
-**3. Render:**
 ```bash
-.venv/bin/python .claude/skills/video-thumbnail/scripts/render_thumbnail.py \
-    --video 01 \
-    --tag "SYSTEM DESIGN" \
-    --prefix "// when the cache lies" \
-    --title "STALE\nREADS" \
-    --highlight "STALE" \
-    --subtitle "Cache-aside · TTLs · invalidation" \
-    --tools "Redis,PostgreSQL,Python" \
-    --active-tool "Redis" \
-    --badge-number "2" \
-    --badge-label "fixes\nshown" \
-    --code "def get(key):\n  v = cache.get(key)\n  if v is None:\n    v = db.read(key)\n    cache.set(key, v)\n  return v" \
-    --bugline "cache.set(key, v)"
+.venv/bin/python .claude/skills/video-thumbnail/scripts/render_thumbnail.py --spec video-data/images/01.thumb.json
 ```
-Output lands at `video-data/images/thumbnail-<video>.png` at exactly 1280x720.
+Each key is also a command-line option (`--title "..."`), and an option wins over the file.
+Done when: `video-data/images/thumbnail-<video>.png` exists at 1280x720.
 
-**4. Check it at real size.** Read the PNG back and judge it scaled down to roughly
-320px wide, which is how most viewers meet it. If the headline is unreadable there,
-it is too long — cut words rather than shrinking the font.
+### 4. Look at it at real size
+Read the PNG and judge it at about 320 pixels wide, as most viewers meet it. If the headline doesn't read, cut words; the font
+stays as it is.
+Done when: the headline and the highlight read at that size.
 
-**5. Report back**: the output path, the exact text used, and one line on whether
-it holds up at sidebar size.
+### 5. Report
+Give the path, the exact text used, and one line on how it holds up small.
+Done when: the author can approve it from the report and the image.
 
-## Copy rules for the overlay text
-- `--title`: 2-4 words per line, 2 lines max. It is a headline, not a sentence.
-- `--highlight`: the single phrase carrying the tension. Highlighting everything
-  highlights nothing.
-- Never restate the video title verbatim. The thumbnail and title should do
-  different work: title carries the search keywords, thumbnail carries the hook.
-- No hype punctuation. No "!!!", no "SHOCKING". The channel's credibility is the
-  product; a clickbait thumbnail spends it.
-- `--badge-number` should be a real number from the video (bugs found, minutes
-  taken). Never invent one to make the badge look better.
-
-## Rendering notes worth preserving
-These are deliberate and should survive future edits:
-- Rendered at `device_scale_factor=2` then LANCZOS-downsampled to 1280x720, so
-  YouTube skips its own softer downscaler and only applies JPEG compression.
-- The background grid and glow layers are disabled on purpose. Fine lines and soft
-  gradients waste YouTube's ~14KB grid-thumbnail JPEG budget and blur the headline.
-- The headline carries a hard multi-directional text outline rather than a soft
-  shadow, because soft shadows smear through recompression.
+## Leave these as they are
+They look like mistakes and aren't:
+- It renders at double size and is scaled down to 1280x720, so YouTube skips its own softer scaling.
+- The background grid and glow are off: fine lines and gradients use up YouTube's small JPEG budget and blur the headline.
+- The headline has a hard outline, not a soft shadow, because soft shadows smear when compressed.

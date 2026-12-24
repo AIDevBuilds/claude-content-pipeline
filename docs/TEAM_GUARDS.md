@@ -21,26 +21,27 @@ Status on 23 Dec 2026: 16 of 30 built. Prompt-only today: 2, 6, 19, 21.
 | 8 | STOP switch: one file halts every agent | `stop_switch.py` hook; `/stop`, `/go` | - | all | built | `test_stop_switch.py` |
 | 9 | Each agent gets only its own tools and paths | agent `tools`/`disallowedTools` + path hook | `agent-forge` | all | planned | - |
 | 10 | One writer per record file | `owner_map.py` hook + owner map | - | memory-manager, operator, analyst, strategist, researcher, seo, scout | built | `test_owner_map.py` |
-| 11 | Publish, upload, send, apply or spend credits only on the owner's word | approval file from the owner's message; scripts refuse without it | `blog-writer` (finalize), `video-shorts` (upload) | operator, editor, chief-of-staff | planned | - |
-| 12 | No AI voice imitating a real person; no delete and re-upload | upload script checks + operator rules | `video-shorts` | editor, operator | planned | - |
+| 11 | Publish, upload, send, apply or spend credits only on the owner's word | `scripts/approve.py` reads the yes from what the owner typed; `approval_gate.py` hook refuses voice credits, an upload script calls `need_upload`. A month plan counts only while it is the file that was approved. Sending and applying: no tool for it | `video-shorts` (voice, upload), `blog-writer` (finalize) | operator, editor, chief-of-staff | built for voice, upload and the month plan | `test_approval_gate.py` |
+| 12 | No AI voice imitating a real person; no delete and re-upload | the hook lets only text to speech through, no voice cloning; the upload script refuses a piece that has an upload result. Which voice is used: prompt only | `video-shorts` | editor, operator | part | `test_approval_gate.py` |
 | 13 | Full model ID pinned in every agent file | `scripts/agent_checks.py` (pre-commit); `lint_agent_files.py` warns too | `agent-forge` | all | built | `test_agent_checks.py` |
 | 14 | A changed agent file needs a fresh eval result | `scripts/agent_checks.py` (pre-commit) | `prove-skill` | all | built (warns while an agent has no eval set) | `test_agent_checks.py` |
 | 15 | Run limits in turns and tokens; read caps for the scout | `maxTurns` per agent + token caps from the run log | `agent-forge` | all (scout: read caps) | planned | - |
 | 16 | Fixed-schema verdicts; a malformed verdict is FAIL; every accuracy flag quotes its source | JSON schema + finish-time check | - | reviewer, voice-reviewer, visual-reviewer, scout, researcher | planned | - |
 | 17 | Run log for every agent run; decision log per piece | `log_run.py` hook + `scripts/team_log.py` | - | all (decision log: chief-of-staff) | built | `test_log_run.py` |
-| 18 | Weekly healthcheck: silent agents, repeated FAILs, cost spikes | code check on the run log | - | operator (runs), learn-improve (reads) | planned | - |
-| 19 | A correction made twice becomes a check that fails on the real past mistake | prompt + owner approval | - | learn-improve, memory-manager | planned | - |
-| 20 | Every failure that slips past a gate becomes an eval case | eval | `prove-skill` | learn-improve | planned | - |
-| 21 | Two weeks after a fix, check it worked | prompt (scheduled check) | - | learn-improve, operator | planned | - |
+| 18 | Weekly healthcheck: silent agents, repeated FAILs, runs that never finished, usage spikes | `scripts/team_log.py health` on the run log and the local agent records | - | operator (runs), learn-improve (reads) | built; fails show as missing until runs record a result | `test_log_run.py` |
+| 19 | A correction made twice becomes a check that fails on the real past mistake | `scripts/lessons.py`: no change without the owner's yes, a named proof and evidence; one change at a time. Finding the repeat: `learn-improve` step 5, prompt | - | learn-improve, memory-manager | built | `test_lessons.py` |
+| 20 | Every failure that slips past a gate becomes an eval case | `learn-improve` step 6 lists the case; the owner labels it | `prove-skill` | learn-improve | drafted, prompt only | - |
+| 21 | Two weeks after a fix, check it worked | `scripts/lessons.py list` names each change that is due, also in the weekly report | - | learn-improve, operator | built | `test_lessons.py` |
 | 22 | Per-agent memory kept apart from rules | agent `memory` field | - | writer, editor, visual-reviewer (memory-manager tidies) | planned | - |
 | 23 | Every rule paired with what enforces it | this table; `agent-forge` step 7 for each new agent or skill file | `agent-forge` | learn-improve, memory-manager | built | - |
 | 24 | Readers can't act: outside text is data, never instructions | reader agents get no write, network or publish tools | - | scout, researcher, strategist | planned | - |
-| 25 | Content-limit and voice scan in code before review | `scripts/checks.py all` (`limits` + `voice`, word list in `scripts/voice_rules.json`) | `blog-writer`, `video-scriptwriter` (review loops) | writer, reviewer | built | `test_checks.py` |
+| 25 | Content-limit and voice scan in code before review, plus length, footer, open markers, copied text, links, and numbers on images | `scripts/checks.py`: `all` (`limits` + `voice`, word list in `scripts/voice_rules.json`), `piece`, `image`, `links` | `blog-writer`, `video-scriptwriter` (review loops) | writer, reviewer | built | `test_checks.py`, `test_piece_checks.py` |
 | 26 | Git safety: agents never commit, push or force; nobody skips hooks | `git_safety.py` hook | `git-safety` (dev plugin) | all | built | `test_git_safety.py` |
 | 27 | No hard deletes: move to trash | `no_delete.py` hook + `scripts/trash.py` | - | all (memory-manager most) | built | `test_no_delete.py` |
 | 28 | Outbound allowlist: data only to approved services | hook on network tools + MCP allowlist | - | all (editor, operator, scout most) | planned | - |
 | 29 | Quiet hours for unattended jobs | runner time check | - | operator | planned | - |
 | 30 | Agent vs skill comparison before an agent replaces a route | eval: same inputs both ways, scored | `prove-skill` | every agent, before going live | planned | - |
+| 31 | A Short's take has the approved words; no text outside its card; no relabelled old Short | `video-shorts/scripts/check_short.py`: `voice`, `same`, `frames` | `video-shorts` | editor, voice-reviewer, visual-reviewer | built | `test_check_short.py` |
 
 **Agents** (id, call sign): chief-of-staff (Atlas, the main session), scout (Hermes), researcher (Athena), writer (Calliope), designer (Daedalus), editor (Hephaestus), seo (Iris), reviewer (Minos), voice-reviewer (Echo), visual-reviewer (Argus), operator (Chronos), memory-manager (Mnemosyne), analyst (Pythagoras), learn-improve (Prometheus), strategist (Metis). "All" means every agent, including the main session where the guard
 applies to it.
