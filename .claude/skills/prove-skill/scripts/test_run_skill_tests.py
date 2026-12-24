@@ -43,7 +43,7 @@ class RunnerTest(unittest.TestCase):
         (skill / "tests/rushed.md").write_text(BEHAVIOUR)
         (skill / "tests/pick-me.md").write_text(TRIGGER)
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
-        (self.root / ".gitignore").write_text("private/\n")
+        (self.root / ".gitignore").write_text("evals/local/\n")
         (self.root / ".claude/skills/draft-post").mkdir(parents=True)
         (self.root / ".claude/skills/draft-post/SKILL.md").write_text(OTHER)
 
@@ -132,13 +132,13 @@ class RunnerTest(unittest.TestCase):
             self.run_cli("new", "tidy-notes", "second-case")
         self.run_cli("new", "tidy-notes", "secret-case", "--private", "--kind", "trigger")
         self.assertIn("kind: trigger",
-                      (self.root / "private/evals/tidy-notes/scenarios/secret-case.md").read_text())
+                      (self.root / "evals/local/tidy-notes/scenarios/secret-case.md").read_text())
 
     def test_private_refused_when_not_ignored(self):
         (self.root / ".gitignore").write_text("")
         with self.assertRaises(SystemExit):
             self.run_cli("new", "tidy-notes", "secret-two", "--private")
-        self.assertFalse((self.root / "private").exists())
+        self.assertFalse((self.root / "evals/local").exists())
 
     def test_skills_in_another_folder(self):
         other = self.root / "plugins/kit/skills/tidy-notes"
@@ -152,7 +152,7 @@ class RunnerTest(unittest.TestCase):
         self.assertNotIn("draft-post", rst.skill_list(self.root, "plugins/kit/skills"))
 
     def test_report_write_and_results_override(self):
-        custom = self.root / "private/out"
+        custom = self.root / "evals/local/out"
         rst.main(["--root", str(self.root), "--results", str(custom), "record", "tidy-notes", "rushed",
                   "--mode", "baseline", "--verdicts", "FAIL,FAIL,FAIL", "--model", "m"])
         self.assertTrue((custom / "runs.jsonl").is_file())

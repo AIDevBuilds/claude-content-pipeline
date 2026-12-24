@@ -3,7 +3,8 @@ paths:
   - ".claude/skills/blog-images/**"
   - ".claude/skills/video-thumbnail/**"
   - ".claude/skills/video-shorts/**"
-  - "content/active/**/images/**"
+  - "workspace/active/**/images/**"
+  - "workspace/active/**/working-files/**"
 ---
 
 # Images

@@ -30,7 +30,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True      # nothing is written into the skill folder
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from shorts import earlier, number, slug  # noqa: E402
+from shorts import earlier, find, home, number, slug  # noqa: E402
 MAX_WORDS, LENGTH = 110, (30, 45)
 PAUSE_IN, PAUSE_STOP = 0.8, 1.3                 # seconds of silence inside a sentence, and after its end
 LUFS, LUFS_TOL, PEAK = -15, 1.5, -1.0
@@ -125,7 +125,7 @@ def pace(words: list[dict]) -> float:
 
 # ── the other Shorts ──────────────────────────────────────────────────────────
 def spec_of(folder: Path) -> dict | None:
-    f = folder / f"{slug(folder)}.json"
+    f = find(folder, f"{slug(folder)}.json")
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
@@ -167,8 +167,8 @@ def cmd_voice(a, r: Report) -> None:
             if gap > (PAUSE_STOP if stop else PAUSE_IN):
                 (r.note if stop else r.fail)(f'{gap:.1f} s of silence after "{word}" at {timed[i]["end"]:.1f} s')
         mine, others = pace(timed), []
-        for d in earlier(a.script.resolve().parent, 5):
-            f = d / f"{slug(d)}.words.json"
+        for d in earlier(home(a.script.resolve()), 5):
+            f = find(d, f"{slug(d)}.words.json")
             if f.exists(): others.append((pace(heard_words(f)), f"#{number(d)}" if number(d) else slug(d)))
         said = f"pace {mine:.2f} words a second" + (", the last ones " + ", ".join(f"{n} {p:.2f}" for p, n in others) if others else "")
         usual = sorted(p for p, _ in others)[len(others) // 2] if others else mine
@@ -231,7 +231,7 @@ def look(spec: dict | None) -> str | None:
 
 
 def thumb(folder: Path) -> int | None:
-    f = folder / f"{slug(folder)}-thumb.png"
+    f = find(folder, f"{slug(folder)}-thumb.png")
     if not f.exists(): return None
     from PIL import Image
     im = Image.open(f).convert("L").resize((9, 8))
@@ -240,7 +240,7 @@ def thumb(folder: Path) -> int | None:
 
 
 def title(folder: Path) -> str | None:
-    f = folder / f"{slug(folder)}.upload.md"
+    f = find(folder, f"{slug(folder)}.upload.md")
     m = re.search(r"^## Title\s*\n+```\w*\n(.+?)\n```", f.read_text(encoding="utf-8"), re.M | re.S) if f.exists() else None
     return m[1].strip() if m else None
 
@@ -251,7 +251,7 @@ def shape(t: str) -> str:
 
 
 def cmd_same(a, r: Report) -> None:
-    folder, text = a.file.resolve().parent, spoken(a.file)
+    folder, text = home(a.file.resolve()), spoken(a.file)
     if not text: return r.open(f"no [VOICEOVER] text in {a.file.name}")
     mine = json.loads(a.file.read_text(encoding="utf-8")) if a.file.suffix == ".json" else spec_of(folder)
     n = len(text.split())
@@ -321,7 +321,7 @@ def cmd_frames(a, r: Report) -> None:
             (r.fail if len(at) > 1 or at == [0] else r.note)(said)
         if not seen: r.ok(f"{len(frames)} frames: every text is inside its box and the safe area")
 
-    video = a.spec.with_suffix(".mp4")
+    video = find(home(a.spec.resolve()), f"{a.spec.stem}.mp4")
     if not video.exists(): return r.note("no video yet: still stretches are not checked")
     if video.stat().st_mtime < a.spec.stat().st_mtime: r.note("the video is older than the spec")
     bottom = (json.loads(Path(props).read_text(encoding="utf-8")).get("look") or {}).get("caption", {}).get("y", 1330) - 12

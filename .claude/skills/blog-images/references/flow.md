@@ -8,7 +8,7 @@ looping GIF or MP4.
 
 ```bash
 .venv/bin/python .claude/skills/blog-images/scripts/render_flow.py \
-    <folder>/flow.json <folder>/flow.html --png <folder>/flow.png \
+    <piece>/working-files/<slug>.flow.json <piece>/working-files/<slug>.html --png <piece>/artifacts/images/<slug>.png \
     [--gif <folder>/flow.gif --gif-width 1200] [--mp4 <folder>/flow.mp4]
 ```
 

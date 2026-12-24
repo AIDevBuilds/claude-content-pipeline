@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manifest.json: the facts of one piece, in its folder under workspace/",
+  "description": "What nobody knows is null, never a guess. Checked by scripts/file-management/content_index.py.",
+  "type": "object",
+  "required": ["type", "title", "status", "date", "link", "related"],
+  "additionalProperties": false,
+  "properties": {
+    "type": {"enum": ["article", "newsletter", "short", "video", "x", "linkedin"]},
+    "number": {"type": ["integer", "null"], "description": "Shorts and newsletter issues"},
+    "title": {"type": ["string", "null"]},
+    "status": {"enum": ["active", "parked", "published"]},
+    "date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d\\d-\\d\\d$", "description": "The day it went out"},
+    "time": {"type": ["string", "null"]},
+    "link": {"type": ["string", "null"], "pattern": "^https?://"},
+    "target": {"type": ["string", "null"], "description": "The 7-day target it was given"},
+    "metric": {"type": ["string", "null"]},
+    "related": {"type": "array", "items": {"type": "string"}, "description": "Folders of pieces made from this one, or that it was made from"},
+    "said": {"type": ["string", "null"], "description": "The owner's own words that it is out"},
+    "changed_by_author": {"type": ["boolean", "null"]},
+    "idea": {"type": ["string", "null"]},
+    "source": {"type": ["string", "null"]},
+    "review": {"type": ["string", "null"]},
+    "card": {"type": ["string", "null"]},
+    "alt": {"type": ["string", "null"]},
+    "tags": {"type": "object", "additionalProperties": {"type": "string"}}
+  }
+}

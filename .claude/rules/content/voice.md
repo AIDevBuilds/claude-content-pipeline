@@ -1,6 +1,6 @@
 ---
 paths:
-  - "content/active/**"
+  - "workspace/active/**"
 ---
 
 # Voice: how every piece sounds
@@ -31,7 +31,7 @@ it shows the writer misjudged them.
    10–20 is fine.
 7. **No hype.** No exclamation marks for excitement, no sales words.
 
-The blocked words and phrases are in `scripts/voice_rules.json`, and `scripts/checks.py voice <file>` finds them. Don't
+The blocked words and phrases are in `scripts/voice_rules.json`, and `scripts/validation/checks.py voice <file>` finds them. Don't
 copy that list anywhere.
 
 ## Substance
@@ -77,6 +77,6 @@ For Shorts and videos, the same rules, and:
 
 ## Before handing it over
 
-1. Run `scripts/checks.py voice <file>` and fix every `BLOCK`.
+1. Run `scripts/validation/checks.py voice <file>` and fix every `BLOCK`.
 2. Read the piece once as a stranger scrolling fast. Where would they stop, and why?
 3. Read each paragraph's last line. If it only sounds good, cut it.

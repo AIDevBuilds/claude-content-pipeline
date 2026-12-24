@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PreToolUse guard (G8): while private/team/STOP exists, agents stop.
+PreToolUse guard (G8): while config/STOP exists, agents stop.
 
 One place to stop everything. Create the file (or run /stop) and:
   - every tool call from an agent is refused, so no agent takes another step;
@@ -25,12 +25,12 @@ import re
 import sys
 from pathlib import Path
 
-STOP_REL = Path("private") / "team" / "STOP"
+STOP_REL = Path("config") / "STOP"
 READ_ONLY = {"Read", "Glob", "Grep", "LS"}
 # The one shell command the main session may run while stopped: removing the STOP file.
 GO_CMD = re.compile(
     r"^\s*rm\s+(-f\s+)?(\"|')?(\$CLAUDE_PROJECT_DIR/|\$\{CLAUDE_PROJECT_DIR\}/|\./)?"
-    r"private/team/STOP(\"|')?\s*$"
+    r"config/STOP(\"|')?\s*$"
 )
 
 

@@ -13,7 +13,7 @@ body. Write the description for that choice.
    "compose") are one situation: pick the word the user is most likely to type. Two different
    situations ("writing a post" and "replying to a comment") get a clause each.
 3. **Name the neighbour.** When another skill covers the next-door case, say so: "Not for
-   topic research; that is topic-scout." This is what stops two skills fighting over a request.
+   topic research; that is researcher." This is what stops two skills fighting over a request.
 4. **Third person, no "I" or "you".** The description is read as a label, not a conversation.
 5. **Short.** House budget 300 characters; the hard limit for skills is 1,024.
 6. **Nothing the body says better.** Process detail belongs in the steps. The description
@@ -21,7 +21,7 @@ body. Write the description for that choice.
 
 | Weak | Better |
 |---|---|
-| A helpful assistant for blog content. | Use when outlining or drafting a blog post or newsletter issue. Not for topic research; that is topic-scout. |
+| A helpful assistant for blog content. | Use when outlining or drafting a blog post or newsletter issue. Not for topic research; that is researcher. |
 | Reviews things. | Use before anything is published: reads the text cold and returns PASS or a numbered list of changes. Never edits. |
 
 ## The name
@@ -31,7 +31,7 @@ folder; an agent's name matches its file name.
 
 ## Pointers in always-loaded files
 A `CLAUDE.md` line that names another file is a trigger too: it says when to open that file.
-"Workflow guides are in docs/" gets ignored; "To make a Short, follow docs/HOW_TO_MAKE_A_SHORT.md"
+"Workflow guides are in docs/" gets ignored; "To make a Short, follow workflows/short.md"
 gets followed. Lead with the situation, then the path.
 
 ## Lines that cost more than they give

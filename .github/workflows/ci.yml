@@ -29,7 +29,7 @@ jobs:
       # permission rule in it, malformed frontmatter stops a skill loading, and a
       # hardcoded brand value would be inherited by everyone who forks this.
       - name: Validate config, settings, frontmatter and identity
-        run: python3 scripts/validate.py
+        run: python3 scripts/validation/validate.py
 
       # The credential guard is a security control, so it gets real tests.
       - name: Test every guard hook and script

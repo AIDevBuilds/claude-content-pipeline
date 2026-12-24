@@ -2,9 +2,9 @@
 """
 PostToolUse note: after a file moves, name the untracked files that still use its old path.
 
-Searches that respect .gitignore (`git grep`, the Grep tool) never see private/, content/
+Searches that respect .gitignore (`git grep`, the Grep tool) never see knowledge/, workspace/
 or the memory notes, so a rename there leaves old paths behind without anyone
-noticing. After a Bash `mv`, `git mv` or `scripts/trash.py`, this hook looks for the old path
+noticing. After a Bash `mv`, `git mv` or `scripts/file-management/trash.py`, this hook looks for the old path
 in files git does not track and in this project's memory folder, and tells Claude which lines
 to look at. Tracked files are left out: a normal search already finds those.
 
@@ -95,7 +95,7 @@ def moved_paths(cmd: str, cwd: Path, base: Path) -> list[str]:
             continue
         if dest is not None and not dest.exists():
             continue
-        if dest is None and not any((base / "private/trash").glob(f"*/{glob.escape(rel)}")):
+        if dest is None and not any((base / "trash").glob(f"*/{glob.escape(rel)}")):
             continue  # trash.py did not take it: a typo, or words that only follow its name
         found.append(rel)
     return found[:MAX_MOVED]

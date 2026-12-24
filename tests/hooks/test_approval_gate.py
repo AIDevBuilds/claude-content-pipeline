@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for approval_gate.py and scripts/approve.py. Run with:  python3 tests/hooks/test_approval_gate.py
+"""Tests for approval_gate.py and scripts/pipeline/approve.py. Run with:  python3 tests/hooks/test_approval_gate.py
 Nothing is spent or sent: only made-up files in a temporary folder."""
 import datetime as dt
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[2] / ".claude" / "hooks"
-sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts")]
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts/pipeline"), str(HERE.parents[1] / "scripts/validation")]
 import approve as A  # noqa: E402
 from approval_gate import decide  # noqa: E402
 
@@ -39,10 +39,11 @@ def refused(f, *a):
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    d = root / "content/active/short-retry-storm"; d.mkdir(parents=True)
-    script = d / "retry-storm.script.md"; script.write_text(f"[VOICEOVER]: {WORDS}\n[ON SCREEN]: a chain\n")
-    (d / "retry-storm.mp4").write_bytes(b"video"); (d / "retry-storm-thumb.png").write_bytes(b"png")
-    pack = d / "retry-storm.upload.md"; pack.write_text("## Title\n```\nRetry\n```\n\n## Thumbnail\nUpload `retry-storm-thumb.png`.\n")
+    d = root / "workspace/active/short-retry-storm"
+    for s in ("artifacts", "drafts"): (d / s).mkdir(parents=True)
+    script = d / "drafts/retry-storm.script.md"; script.write_text(f"[VOICEOVER]: {WORDS}\n[ON SCREEN]: a chain\n")
+    (d / "artifacts/retry-storm.mp4").write_bytes(b"video"); (d / "artifacts/retry-storm-thumb.png").write_bytes(b"png")
+    pack = d / "artifacts/retry-storm.upload.md"; pack.write_text("## Title\n```\nRetry\n```\n\n## Thumbnail\nUpload `retry-storm-thumb.png`.\n")
     chat = root / "chat.jsonl"
 
     def ask(kind, what, **k):
@@ -102,16 +103,16 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("a script with an open marker can't be asked for", "NEEDS" in refused(ask, "voice", script))
 
     # ── upload ──
-    content = lambda **k: A.upload_content(pack, d / "retry-storm.mp4", d / "retry-storm-thumb.png", k.get("privacy", "private"), k.get("publish_at"))
+    content = lambda **k: A.upload_content(pack, d / "artifacts/retry-storm.mp4", d / "artifacts/retry-storm-thumb.png", k.get("privacy", "private"), k.get("publish_at"))
     ask("upload", d)
     ok("asked is not approved", "no approval" in refused(A.need_upload, root, d, content()))
     ok("answered yes", not answer("upload", "publish"))
     ok("the approved upload passes", not refused(A.need_upload, root, d, content()))
     ok("private was approved, not public", "privacy" in refused(A.need_upload, root, d, content(privacy="public")))
     ok("another time was not approved", "publish_at" in refused(A.need_upload, root, d, content(publish_at="2026-12-29T18:00")))
-    (d / "retry-storm.mp4").write_bytes(b"video 2")
+    (d / "artifacts/retry-storm.mp4").write_bytes(b"video 2")
     ok("a new render needs a new yes", "video" in refused(A.need_upload, root, d, content()))
-    (d / "retry-storm.mp4").write_bytes(b"video")
+    (d / "artifacts/retry-storm.mp4").write_bytes(b"video")
     A.used(root, A.need_upload(root, d, content()), "id")
     ok("an approval works once", refused(A.need_upload, root, d, content()))
 
@@ -175,12 +176,12 @@ Nothing.
 
     # ── the files and agents ──
     ok("a Short is known by its number, from its record", A.names({"folder": "short-retry-storm", "number": 12}, "yes, publish #12") and not A.names({"folder": "short-retry-storm", "number": 12}, "yes, publish #1") and not A.names({"folder": "short-retry-storm"}, "yes, publish the short"))
-    f = "private/team/approvals/12-x-upload.json"
+    f = "logs/approvals/12-x-upload.json"
     ok("nobody writes an approval by hand", decide(call("Write", file_path=str(root / f)), root) and decide(call("Bash", command=f"echo x > {f}"), root))
     ok("other files are free", decide(call("Write", file_path=str(root / "a.md")), root) is None and decide(call("Bash", command="ls"), root) is None)
-    ok("an agent can't upload", decide(call("Bash", "editor", command=".venv/bin/python x/upload_short.py content/active/short-x --upload"), root))
-    ok("an agent can't approve", decide(call("Bash", "editor", command="python3 scripts/approve.py grant 12-x-upload"), root))
-    r = subprocess.run([sys.executable, str(HERE.parents[1] / "scripts/approve.py"), "list"], env={**os.environ, "FACTORY_RUN_ID": "1"}, capture_output=True, text=True)
+    ok("an agent can't upload", decide(call("Bash", "editor", command=".venv/bin/python x/upload_short.py workspace/active/short-x --upload"), root))
+    ok("an agent can't approve", decide(call("Bash", "editor", command="python3 scripts/pipeline/approve.py grant 12-x-upload"), root))
+    r = subprocess.run([sys.executable, str(HERE.parents[1] / "scripts/pipeline/approve.py"), "list"], env={**os.environ, "FACTORY_RUN_ID": "1"}, capture_output=True, text=True)
     ok("an automatic run can't approve", r.returncode == 1 and "automatic run" in r.stdout)
     (root / A.FOLDER / "broken.json").write_text("{")
     r = subprocess.run([sys.executable, str(HERE / "approval_gate.py")], input=json.dumps(call(SPEECH, prompt=WORDS)), env={**os.environ, "CLAUDE_PROJECT_DIR": str(root)}, capture_output=True, text=True)

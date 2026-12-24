@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Tests for scripts/agent_checks.py (G13, G14). Run with:  python3 tests/scripts/test_agent_checks.py
-
-Lives with the hook tests so CI and setup-github.sh run it in the same loop."""
+"""Tests for scripts/validation/agent_checks.py (G13, G14). Run with:  python3 tests/scripts/test_agent_checks.py"""
 
 import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/validation"))
 from agent_checks import check, sha  # noqa: E402
 
 
@@ -19,9 +17,9 @@ def main() -> int:
     results = []
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)
-        (repo / "private" / "evals" / "reviewer" / "results").mkdir(parents=True)
+        (repo / "evals" / "local" / "reviewer" / "results").mkdir(parents=True)
         good = agent("claude-opus-5-5")
-        (repo / "private" / "evals" / "reviewer" / "results" / "2026-12-20.md").write_text(
+        (repo / "evals" / "local" / "reviewer" / "results" / "2026-12-20.md").write_text(
             f"# run\nagent-file-sha256: {sha(good)}\n0 false PASS\n")
 
         def probs(files):

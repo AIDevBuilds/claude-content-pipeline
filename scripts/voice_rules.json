@@ -1,7 +1,7 @@
 {
   "about": [
     "Words and phrases checked before anything is published. One list, two readers:",
-    "scripts/checks.py voice finds the exact matches, and the copy-reviewer agent judges what they mean.",
+    "scripts/validation/checks.py voice finds the exact matches, and the copy-reviewer agent judges what they mean.",
     "level 'block': never in published copy. level 'note': shown, never a failure by itself.",
     "min: how many matches it takes, per paragraph or per piece (scope). sign false: wordy, but not a sign of AI writing.",
     "Terms are regular expressions; a space also matches a line break. Ids are stable: never reuse one."

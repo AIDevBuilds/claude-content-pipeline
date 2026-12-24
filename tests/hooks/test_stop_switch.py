@@ -20,33 +20,33 @@ def call(tool: str, agent: bool = False, **tin) -> dict:
 # With STOP on.
 BLOCK = [
     call("Read", agent=True, file_path="x.md"),
-    call("Bash", agent=True, command="rm private/team/STOP"),
-    call("Write", file_path="content/active/article-x/draft.md", content="x"),
+    call("Bash", agent=True, command="rm config/STOP"),
+    call("Write", file_path="workspace/active/article-x/draft.md", content="x"),
     call("Edit", file_path="a.md"),
     call("Agent", prompt="write the post"),
     call("Bash", command="ls"),
-    call("Bash", command="rm private/team/STOP && git push"),
-    call("Bash", command="rm -rf private/team"),
+    call("Bash", command="rm config/STOP && git push"),
+    call("Bash", command="rm -rf config"),
     call("mcp__claude_ai_ElevenLabs_2__creative_generate_speech", text="hi"),
     call("WebFetch", url="https://example.com"),
     # An agent started by itself (claude -p --agent) has agent_type but no agent_id.
     dict(call("Read", file_path="x.md"), agent_type="writer"),
-    dict(call("Bash", command="rm private/team/STOP"), agent_type="writer"),
+    dict(call("Bash", command="rm config/STOP"), agent_type="writer"),
 ]
 PASS = [
-    call("Read", file_path="private/team/STOP"),
+    call("Read", file_path="config/STOP"),
     call("Grep", pattern="x"),
     call("Glob", pattern="*.md"),
-    call("Bash", command="rm private/team/STOP"),
-    call("Bash", command="rm -f private/team/STOP"),
-    call("Bash", command='rm "$CLAUDE_PROJECT_DIR/private/team/STOP"'),
+    call("Bash", command="rm config/STOP"),
+    call("Bash", command="rm -f config/STOP"),
+    call("Bash", command='rm "$CLAUDE_PROJECT_DIR/config/STOP"'),
 ]
 
 
 def main() -> int:
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
-        stop = Path(tmp) / "private" / "team" / "STOP"
+        stop = Path(tmp) / "config" / "STOP"
         # STOP off: nothing is refused, subagents included.
         for p in BLOCK + PASS:
             if decide(p, stop):

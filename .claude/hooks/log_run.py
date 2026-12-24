@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Run log hook (G17): lines in private/team/runs.jsonl for every agent run.
+Run log hook (G17): lines in logs/runs.jsonl for every agent run.
 
 - PreToolUse on the Agent tool: {"event": "agent_start", "agent_type", "task"} (the task
   description and agent type the run is started with).
@@ -9,7 +9,7 @@ Run log hook (G17): lines in private/team/runs.jsonl for every agent run.
 A stop without an agent type is a helper of Claude Code itself, not an agent, and is not logged.
 Every line also has "ts" and "session_id". Nothing is read from transcripts and nothing
 leaves the machine. Never blocks: any error is swallowed so a logging fault can't
-stop an agent. Add result, tokens or a note with `python3 scripts/team_log.py run ...`.
+stop an agent. Add result, tokens or a note with `python3 scripts/reporting/team_log.py run ...`.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hooklib import project_dir, read_payload  # noqa: E402
 
-LOG_REL = Path("private") / "team" / "runs.jsonl"
+LOG_REL = Path("logs") / "runs.jsonl"
 
 
 def start_entry(payload: dict) -> dict:

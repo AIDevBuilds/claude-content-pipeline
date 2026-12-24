@@ -13,9 +13,9 @@ their prompts identical and does the bookkeeping. No API key, no network.
 
 Skills:    .claude/skills/ under the git top level; put --skills-dir DIR before the command for
            another folder, for example --skills-dir plugins/dev/skills.
-Scenarios: SKILL/tests/*.md there, and private/evals/SKILL/scenarios/*.md (must be git-ignored).
+Scenarios: SKILL/tests/*.md there, and evals/local/SKILL/scenarios/*.md (must be git-ignored).
 Results:   evals/skills/SKILL/results/ (runs.jsonl, and DATE.md from report --write);
-           --results DIR puts them elsewhere, for example under private/.
+           --results DIR puts them elsewhere, for example under evals/local/.
 
 Pass bar: a behaviour scenario is OK when the baseline fails at least 2 of its last 3 runs
 and the with-skill runs pass 3 of 3; a trigger scenario is OK when 3 of 3 answers match.
@@ -94,7 +94,7 @@ class Suite:
         self.skill_dir = root / self.skills_dir / skill
         if not (self.skill_dir / "SKILL.md").is_file():
             raise SystemExit(f"no skill at {self.skill_dir.relative_to(root)}")
-        self.dirs = [self.skill_dir / "tests", root / "private" / "evals" / skill / "scenarios"]
+        self.dirs = [self.skill_dir / "tests", root / "evals" / "local" / skill / "scenarios"]
         self.results = results or root / "evals" / "skills" / skill / "results"
 
     def scenarios(self) -> dict[str, tuple[Path, dict]]:
@@ -212,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("new"); p.add_argument("skill"); p.add_argument("id")
     p.add_argument("--kind", choices=["behaviour", "trigger"], default="behaviour")
-    p.add_argument("--private", action="store_true", help="write under private/evals/SKILL/scenarios/")
+    p.add_argument("--private", action="store_true", help="write under evals/local/SKILL/scenarios/")
     p = sub.add_parser("list"); p.add_argument("skill")
     p = sub.add_parser("prompt"); p.add_argument("skill"); p.add_argument("id")
     p.add_argument("--mode", required=True, choices=["baseline", "with", "route", "judge"])
@@ -237,8 +237,8 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"{target.relative_to(root)} already exists")
         if args.private and subprocess.run(["git", "check-ignore", "-q", str(target)], cwd=root,
                                            capture_output=True).returncode != 0:
-            raise SystemExit("private/ is not git-ignored here, so this scenario could be committed. "
-                             "Add private/ to .gitignore first.")
+            raise SystemExit("evals/local/ is not git-ignored here, so this scenario could be committed. "
+                             "Add evals/local/ to .gitignore first.")
         target.parent.mkdir(parents=True, exist_ok=True)
         tpl = NEW_TRIGGER if args.kind == "trigger" else NEW_BEHAVIOUR
         target.write_text(tpl.format(id=args.id, skill=args.skill), encoding="utf-8")

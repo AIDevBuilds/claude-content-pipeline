@@ -13,8 +13,8 @@ be copied into `~/.claude/skills/` and still work. Inside a skill: `SKILL.md`,
 `scripts/` (code that runs), `references/` (docs loaded on demand), `assets/` (fonts,
 icons, templates used in output), `examples/` (generic samples). Nothing is written
 into a skill folder at runtime: generated output and render scratch go under
-`content/` (scratch in `content/.cache/`, safe to delete), and
-personal files go in `private/`. Scripts prefer the repo's `.venv` and fall back to
+`workspace/` (scratch in `workspace/.cache/`, safe to delete), and
+personal files go in `knowledge/` or `config/`. Scripts prefer the repo's `.venv` and fall back to
 system `python3`.
 
 - After changing `copy-reviewer`, the review loops that call it, or its model, run

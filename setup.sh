@@ -59,8 +59,7 @@ step "Checking local config"
 if [ -f "$REPO_ROOT/config.json" ]; then
   ok "config.json exists"
 else
-  cp "$REPO_ROOT/config.example.json" "$REPO_ROOT/config.json"
-  ok "created config.json from the example — edit it with your own brand and URLs"
+  printf '  config.json is missing: create it in the repo root with your brand, author, channels and colours\n'
 fi
 
 if [ ! -f "$REPO_ROOT/.env" ] && [ -f "$REPO_ROOT/.env.example" ]; then
@@ -68,4 +67,4 @@ if [ ! -f "$REPO_ROOT/.env" ] && [ -f "$REPO_ROOT/.env.example" ]; then
   ok "created .env from the example (every value in it is optional)"
 fi
 
-printf '\n\033[32m\033[1mSetup complete.\033[0m Next: edit config.json, then open Claude Code here.\n\n'
+printf '\n\033[32m\033[1mSetup complete.\033[0m Next: check config.json, then open Claude Code here.\n\n'

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a Short's custom thumbnail (1080x1920 PNG) from the `thumbnail` block of its spec.
 
-    .venv/bin/python .claude/skills/video-shorts/scripts/render_thumbnail.py content/active/short-<slug>/<slug>.json
+    .venv/bin/python .claude/skills/video-shorts/scripts/render_thumbnail.py workspace/active/short-<slug>/working-files/<slug>.json
 
 `thumbnail` block (see examples/example.json):
     tag        small label above the headline (default: the spec's eyebrow)
@@ -19,7 +19,7 @@
                {"type": "compare", "left": {"icon","label","note"?,"tone"?}, "right": {...}, "vs"?: "vs"}
                {"type": "grid", "cols": 5, "count": 20, "red": [13], "stamp"?: "PASS", "size"?: 130}
 
-Output: <slug>-thumb.png next to the spec, plus <slug>-thumb-small.png (270x480), the size a
+Output: <slug>-thumb.png in the Short's artifacts/, plus <slug>-thumb-small.png (270x480) next to the spec, the size a
 viewer meets it at in the Shorts shelf, for review. Colours come from brand.diagram.light in
 config.json. Icons must be approved ones in assets/icons/. Render scratch goes to
 <output.contentDir>/.cache/shorts/thumb/; nothing is written inside the skill folder.
@@ -32,6 +32,9 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shorts import place  # noqa: E402
 
 SKILL = Path(__file__).resolve().parents[1]
 REPO = SKILL.parents[2]
@@ -57,14 +60,14 @@ def main() -> None:
             sys.exit(f"icon {n} missing: approve it with blog-images/scripts/pick_icon.py and copy it to assets/icons/")
         th["icons"][n] = re.search(r"<svg[^>]*>(.*)</svg>", f.read_text(), re.S).group(1).strip()
 
-    content = config.get("output", {}).get("contentDir", "content")
+    content = config.get("output", {}).get("contentDir", "workspace")
     work = REPO / content / ".cache" / "shorts" / "thumb"
     work.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SKILL / "assets" / "fonts", work / "fonts", dirs_exist_ok=True)
     shutil.copy(SKILL / "assets" / "thumbnail.html", work / "thumbnail.html")
     (work / "spec.js").write_text("window.THUMB = " + json.dumps(th) + ";\n")
 
-    out = spec_path.with_name(spec_path.stem + "-thumb.png")
+    out = place(spec_path, "artifacts", spec_path.stem + "-thumb.png")
     small = spec_path.with_name(spec_path.stem + "-thumb-small.png")
     with sync_playwright() as p:
         b = p.chromium.launch()

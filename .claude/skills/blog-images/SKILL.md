@@ -10,7 +10,7 @@ Images from an AI model drift: another palette, other line work, another feel ea
 fixed palette and fixed layout rules, so every image looks like part of one set. Keep it that way, even when an image model
 is available.
 
-`<piece>` below is the folder of the article or post, `content/active/<type>-<slug>/`. If `output.contentDir` in config names another folder than `content/`, use that.
+`<piece>` below is the folder of the article or post, `workspace/active/<type>-<slug>/`. If `output.contentDir` in config names another folder than `workspace/`, use that.
 
 **Setup, once per machine:** `./setup.sh` from the repo root. It creates `.venv` and checks the cairo library
 (`brew install cairo`, or `apt-get install libcairo2`).
@@ -48,15 +48,15 @@ Done when: one kind is chosen and only its guide is open.
   no icon fonts.
 - Too much text for the template: cut an item or split the image, and say so. Never shrink the type to make it fit.
 
-Done when: the file is in `<piece>/images/` (JSON specs in `specs/`) and every number in it is in the approved text.
+Done when: the file is in `<piece>/working-files/` and every number in it is in the approved text.
 
 ### 4. Render it
 For SVG by hand (the guides hold the commands for cards and flows):
 ```bash
-.claude/skills/blog-images/scripts/render_svg.sh <piece>/images/<slug>.svg <piece>/images/<slug>.png 1600
+.claude/skills/blog-images/scripts/render_svg.sh <piece>/working-files/<slug>.svg <piece>/artifacts/images/<slug>.png 1600
 ```
-An error about text that doesn't fit is about the text: shorten it and render again. Keep the source file next to the PNG, so
-the image can be changed later.
+An error about text that doesn't fit is about the text: shorten it and render again. Create `artifacts/images/` first if it isn't there. The
+source stays in `working-files/`, so the image can be changed later.
 Done when: the PNG exists and the command exited 0.
 
 ### 5. Look at it at reading size
@@ -64,7 +64,7 @@ Read the PNG and judge it at about 700 pixels wide, as it appears in an article 
 Done when: every label reads at that size, nothing is cut or overlaps, and each arrow points the way the text says.
 
 ### 6. Place it
-Add `![alt text](images/<slug>.png)` at its spot in `<piece>/draft.md`, relative to the draft's own folder. The alt text says
+Add `![alt text](../artifacts/images/<slug>.png)` at its spot in `<piece>/drafts/draft.md`, relative to the draft's own folder. The alt text says
 what the image shows, in 8 words or more, for someone who can't see it.
 Done when: the link opens from the draft's folder.
 
@@ -73,7 +73,7 @@ List each image: file, place, alt text, and any wording the author hasn't seen y
 Done when: the author can approve or refuse each image from the list alone.
 
 ## Where images live
-- The images stay in the folder of their piece, also when it moves to `content/published/`. An article sorts them:
-  article diagrams at the top, then `x/`, `linkedin/`, `newsletter/`, `social/` (more than one platform) and `specs/`.
+- The images stay in the folder of their piece, also when it moves to `workspace/published/`. An article sorts them:
+  article diagrams at the top of `artifacts/images/`, then `x/`, `linkedin/`, `newsletter/` and `social/` (more than one platform).
 - An image for a post about an archived article goes straight into that article's platform folder.
-- Banners and avatars go to `<output.brandDir>/<platform>/`, when it is set.
+- Banners go to `<output.brandDir>/banners/`, when it is set.

@@ -11,24 +11,46 @@ credentials.json
 service-account*.json
 
 # ── Local configuration ───────────────────────────────────────────────────────
-# Your identity/brand values. config.example.json is the committed template.
+# Your identity/brand values.
 config.json
 # Personal Claude Code instructions for this project (see Claude Code docs).
 CLAUDE.local.md
 
-# ── Private notes ─────────────────────────────────────────────────────────────
-# Personal notes (e.g. the content-limit files in config). Never commit.
+# Working notes about the agents; the agent files themselves are committed.
+/agent-roles.md
+
+# ── Folders that stay on this machine ─────────────────────────────────────────
+# What agents read first (profile, lessons, brand, research), the STOP switch,
+# numbers, logs, removed files and private test cases. scripts/pre-commit refuses them too. Never commit.
+/knowledge/
+/config/
+/observability/
+/logs/
+/trash/
+/evals/local/
+# The folder that held all of these before: still ignored, for clones that haven't moved their files yet.
 private/
 
 # ── Generated content ─────────────────────────────────────────────────────────
-# This is a tooling repo. Your drafts, scripts and images stay local.
-content/*
-!content/.gitkeep
-# The folders used before content/: still ignored, for clones that haven't moved their files yet.
+# This is a tooling repo. Your drafts, scripts, images and plans stay local.
+/workspace/*
+!/workspace/.gitkeep
+# The folders used before workspace/: still ignored, for clones that haven't moved their files yet.
+/content/
 /blog-data/
 /video-data/
-# Render scratch anywhere (e.g. content/.cache/shorts/). Safe to delete.
+# Render scratch anywhere (e.g. workspace/.cache/shorts/). Safe to delete.
 **/.cache/
+
+# Media and number exports, wherever they land. scripts/pre-commit refuses them too.
+*.mp3
+*.mp4
+*.m4a
+*.mov
+*.wav
+*.csv
+*.xls
+*.xlsx
 
 # ── Python ────────────────────────────────────────────────────────────────────
 .venv/

@@ -11,7 +11,7 @@
       "title": "Scout",
       "icon": "file-search",
       "kind": "a",
-      "text": "topic-scout checks gaps and gathers sources",
+      "text": "scout checks gaps, researcher gathers sources",
       "check": "brief with sources",
       "detail": "Runs as an isolated agent, so its search noise never reaches the writer."
     },

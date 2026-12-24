@@ -8,18 +8,18 @@ Install once per clone (git never copies hooks):
     ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 
 What it refuses, all read from the STAGED version of each file:
-  1. Staged paths that are always private: private/, content/ and the older blog-data/ and
-     video-data/ (except content/.gitkeep), config.json, CLAUDE.local.md, .env files, and media or
-     spreadsheet exports. Add your own globs, one per line, to
-     private/local-only-paths.txt.
+  1. Staged paths that are always private: the local folders (LOCAL_DIRS below, except
+     workspace/.gitkeep), config.json, CLAUDE.local.md, .env files, and media or
+     spreadsheet exports. Add your own paths, one per line, to
+     .git/info/exclude; a forced add of one is refused too.
   2. Personal terms in staged text: values from your config.json (author name,
      role, bio, tagline, channel URLs and handles, newsletter name) plus any line
-     in private/public-denylist.txt. The brand name is allowed; it is public.
+     under "## Words never in public files" in CLAUDE.local.md. The brand name is allowed; it is public.
   3. A staged agent file without a full model ID or a fresh eval result
-     (scripts/agent_checks.py, guards G13 and G14).
+     (scripts/validation/agent_checks.py, guards G13 and G14).
   4. A new agent or skill file that fails lint_agent_files.py --strict, or a changed one
      with lint errors (warnings on changed files are printed, not blocking).
-  5. A failing scripts/validate.py.
+  5. A failing scripts/validation/validate.py.
 
 Bypass on purpose only: git commit --no-verify
 Standard library only, so it runs with any python3.
@@ -35,12 +35,13 @@ REPO = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"],
                            capture_output=True, text=True, check=True).stdout.strip())
 
 ALWAYS_PRIVATE = [
-    "private/*", "config.json", "CLAUDE.local.md",
+    "config.json", "CLAUDE.local.md",
     ".env", ".env.*", "*.pem", "*.key",
     "*.xlsx", "*.xls", "*.csv", "*.mp3", "*.wav", "*.m4a", "*.mp4", "*.mov",
 ]
-DATA_DIRS = ("content/", "blog-data/", "video-data/")
-ALLOWED = {".env.example", "content/.gitkeep"}
+LOCAL_DIRS = ("workspace/", "knowledge/", "config/", "observability/", "logs/", "trash/", "evals/local/",
+              "private/", "content/", "blog-data/", "video-data/")  # the last four: names used before
+ALLOWED = {".env.example", "workspace/.gitkeep"}
 TEXT_SUFFIXES = {"", ".md", ".json", ".py", ".sh", ".ts", ".tsx", ".js", ".html",
                  ".css", ".txt", ".yml", ".yaml", ".toml", ".svg"}
 
@@ -67,6 +68,13 @@ def read_lines(rel: str) -> list[str]:
         return []
     return [l.strip() for l in f.read_text(encoding="utf-8").splitlines()
             if l.strip() and not l.lstrip().startswith("#")]
+
+
+def private_words() -> list[str]:
+    """The "- " lines under "## Words never in public files" in CLAUDE.local.md."""
+    f = REPO / "CLAUDE.local.md"
+    part = re.search(r"(?ms)^## Words never in public files[^\n]*\n(.*?)(?=^## |\Z)", f.read_text(encoding="utf-8")) if f.is_file() else None
+    return [l[2:].strip() for l in part[1].splitlines() if l.startswith("- ")] if part else []
 
 
 def config_terms() -> list[str]:
@@ -123,15 +131,15 @@ def main() -> int:
         return 0
     problems: list[str] = []
 
-    globs = ALWAYS_PRIVATE + read_lines("private/local-only-paths.txt")
+    globs = ALWAYS_PRIVATE + read_lines(".git/info/exclude")
     for p in paths:
         if p in ALLOWED:
             continue
-        if p.startswith(DATA_DIRS) or any(fnmatch.fnmatch(p, g) or fnmatch.fnmatch(Path(p).name, g)
+        if p.startswith(LOCAL_DIRS) or any(fnmatch.fnmatch(p, g) or fnmatch.fnmatch(Path(p).name, g)
                                           or p.startswith(g.rstrip("*").rstrip("/") + "/") for g in globs):
             problems.append(f"{p}: private path, must not be committed")
 
-    terms = config_terms() + read_lines("private/public-denylist.txt")
+    terms = config_terms() + private_words()
     patterns = [(t, re.compile(re.escape(t), re.IGNORECASE)) for t in dict.fromkeys(terms)]
     for p in paths:
         text = staged_text(p)
@@ -150,7 +158,7 @@ def main() -> int:
             problems.append(f"commit author email <{email}> contains personal term '{term}'"
                             " (use a noreply address: git config user.email ...)")
 
-    agents = REPO / "scripts" / "agent_checks.py"
+    agents = REPO / "scripts" / "validation" / "agent_checks.py"
     if agents.is_file():
         run = subprocess.run([sys.executable, str(agents), "staged"], capture_output=True, text=True, cwd=REPO)
         if run.stderr:
@@ -161,11 +169,11 @@ def main() -> int:
     if lint.is_file():
         problems += lint_staged(lint)
 
-    validator = REPO / "scripts" / "validate.py"
+    validator = REPO / "scripts" / "validation" / "validate.py"
     if validator.is_file():
         run = subprocess.run([sys.executable, str(validator)], capture_output=True, text=True, cwd=REPO)
         if run.returncode != 0:
-            problems.append("scripts/validate.py failed:\n" + run.stdout[-1500:])
+            problems.append("scripts/validation/validate.py failed:\n" + run.stdout[-1500:])
 
     if problems:
         print("pre-commit: commit refused, nothing was committed.\n", file=sys.stderr)

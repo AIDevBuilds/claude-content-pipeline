@@ -1,6 +1,6 @@
 ---
 paths:
-  - "content/active/**"
+  - "workspace/active/**"
 ---
 
 # Openings: titles, first lines and hooks

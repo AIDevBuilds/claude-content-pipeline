@@ -14,7 +14,7 @@ folder measures it. It answers four questions you should ask of any LLM judge:
 The cases in `cases/` are generic examples that show the format. Replace and
 extend them with cases from your own drafts: text you rejected, text you published,
 and anything the reviewer got wrong. Keep cases that quote real people or replies in
-a gitignored folder (for example `private/evals/`), not here.
+a gitignored folder (for example `evals/local/`), not here.
 
 ## Case format
 
@@ -29,7 +29,7 @@ case, Claude spawns a fresh `copy-reviewer` agent with the text, platform and co
 (never the expected verdict), records the verdict and finding categories, and writes
 `results/<date>.md`.
 The results file starts with `agent-file-sha256: <hash>` (from
-`python3 scripts/agent_checks.py hash .claude/agents/copy-reviewer.md`): pre-commit only
+`python3 scripts/validation/agent_checks.py hash .claude/agents/copy-reviewer.md`): pre-commit only
 accepts a changed agent file that has a results file for its exact hash.
 
 ## Reading the result
