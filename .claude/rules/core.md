@@ -1,5 +1,8 @@
 # Team rules
 
+Claude Code loads this file at the start of every session. "Agent" here means a subagent or an agent started by a script. In the owner's
+own chat the owner is present and decides; there, `CLAUDE.md` says what needs a yes.
+
 Every agent in this repo reads this file first, before config, before any skill and before any content.
 Then it reads `config.json` and every file in `contentLimits.files`, and, if it exists,
 `private/team/rules-local.md` (the owner's own terms and paths; it adds to these rules, never relaxes them).
@@ -59,7 +62,7 @@ approval.
 - Every accuracy flag quotes the source line it relies on; a flag without a quote is dropped.
 - End with your result: done, failed or could not check, with one line why. Then what you did not do, and
   anything only the owner can decide or answer. The main chat or the runner shows it to the owner, using
-  `.claude/shared/hand-over.md`.
+  `.claude/playbooks/hand-over.md`.
 - Log the run (G17) where your agent file says.
 
 ## 7. Changing these rules

@@ -1,7 +1,7 @@
 # Team guards (G1 to G30)
 
 Every guard the agent team runs under, in number order: what it does, what enforces it, which skills use it
-and which agents need it. The rules themselves, as agents read them, are in `.claude/team-rules.md`.
+and which agents need it. The rules themselves, as agents read them, are in `.claude/rules/core.md`.
 
 Enforcement, strongest first: **made impossible** (a tool limit), **a hook** (refused before it runs), **a code
 check** (pre-commit, CI, a script), **an eval**, and last **a prompt** (a written rule only). Prompt-only guards
@@ -12,7 +12,7 @@ Status on 23 Dec 2026: 16 of 30 built. Prompt-only today: 2, 6, 19, 21.
 | # | What it does | Enforced by | Skills that use it | Agents that need it | Status | Test |
 |---|---|---|---|---|---|---|
 | 1 | Never read credentials (environment files, keys, credential files) | `permissions.deny` + `guard_secrets.py` hook | - | all | built | `test_guard_secrets.py` |
-| 2 | Read `team-rules.md`, config and the content-limit files before anything else | prompt (`.claude/team-rules.md`) | `agent-forge` (makes the pointer mandatory) | all | built (prompt only) | - |
+| 2 | Read `core.md`, config and the content-limit files before anything else | prompt (`.claude/rules/core.md`) | `agent-forge` (makes the pointer mandatory) | all | built (prompt only) | - |
 | 3 | No private paths or personal terms in a commit | `scripts/pre-commit` | `release`, `smart-commit` (dev plugin); publish script | none (only the owner commits) | built | runs on every commit |
 | 4 | CI on every push to the public repo | `scripts/validate.py` + GitHub Actions | - | none | built | CI |
 | 5 | Reviewer evals after any change to a reviewer, a review loop or its model; zero false PASS | eval set | `prove-skill` | reviewer, voice-reviewer, visual-reviewer | built (reviewer) | the eval set |
