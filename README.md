@@ -145,8 +145,8 @@ evals/               eval cases for the copy-reviewer judge
 scripts/             validate.py (CI checks), pre-commit, setup-github.sh
 config.example.json  template for your config.json
 CHANGELOG.md         what changed in each release
-blog-data/           your posts and diagrams     (gitignored)
-video-data/          your scripts, thumbnails, Shorts; .cache/ is render scratch (gitignored)
+content/             your posts, scripts, images and videos: active/, parked/, published/,
+                     library/, tracking/; .cache/ is render scratch (gitignored)
 private/             your own rule files and notes (gitignored)
 ```
 
@@ -167,7 +167,7 @@ Two independent layers stop an agent reading credentials, both in
    permission rules alone leave open. It has its own test suite, run in CI.
 
 A third layer protects what you publish: **`scripts/pre-commit`** refuses a commit
-that stages a private path (`private/`, `blog-data/`, `video-data/`, `config.json`)
+that stages a private path (`private/`, `content/`, `config.json`)
 or any personal term: your values from `config.json` plus anything you list in
 `private/public-denylist.txt`. Git never copies hooks, so install it once per clone:
 

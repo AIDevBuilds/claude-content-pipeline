@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The owner's word, recorded: no voice credits and no upload without it (G11).
 
-    python3 scripts/approve.py ask voice video-data/shorts/12-x/x.script.md
-    python3 scripts/approve.py ask upload video-data/shorts/12-x [--privacy public | --publish-at 2026-12-29T18:00]
+    python3 scripts/approve.py ask voice content/active/short-x/x.script.md
+    python3 scripts/approve.py ask upload content/active/short-x [--privacy public | --publish-at 2026-12-29T18:00]
     python3 scripts/approve.py ask plan private/planning/month-plan-2027-01.md --hours 9.5
-    python3 scripts/approve.py grant 12-x-voice
+    python3 scripts/approve.py grant short-x-voice
     python3 scripts/approve.py plan [2027-01]      the approved month plan, if it is still the file that was approved
     python3 scripts/approve.py list
 
@@ -167,8 +167,9 @@ def has(pattern: str, text: str) -> bool:
 
 
 def names(rec: dict, text: str) -> bool:
-    n, _, slug = rec["folder"].partition("-")
-    return has("both|all", text) or bool(re.search(rf"#\s?0*{int(n)}\b", text) if n.isdigit() else False) or slug.replace("-", " ") in text.lower().replace("-", " ")
+    kind, _, slug = rec["folder"].partition("-")
+    n = rec.get("number") or (int(kind) if kind.isdigit() else None)
+    return has("both|all", text) or bool(n and re.search(rf"#\s?0*{n}\b", text)) or slug.replace("-", " ") in text.lower().replace("-", " ")
 
 
 def yes_in(rec: dict, said: list[tuple[str, str]], others: list[dict]) -> tuple[str, str]:
@@ -233,6 +234,8 @@ def ask(root: Path, a) -> dict:
         content = upload_content(package, video, thumb, "private" if a.publish_at else a.privacy, a.publish_at)
         show = f"{video.name}, {'public at ' + a.publish_at if a.publish_at else a.privacy + ' at once'}"
     rec = {"id": f"{folder.name}-{a.kind}", "kind": a.kind, "folder": folder.name, "status": "asked", "asked_at": stamp(now()), "show": show, "content": content}
+    try: rec["number"] = json.loads((folder / "record.json").read_text(encoding="utf-8")).get("number")
+    except (OSError, ValueError, AttributeError): pass  # a piece without a number is asked for by its name
     save(root, rec)
     return rec
 

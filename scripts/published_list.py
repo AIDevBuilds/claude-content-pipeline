@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Writes <blogDir>/published-list.md: everything already published, so the Scout doesn't suggest it again.
+"""Writes <contentDir>/tracking/published-list.md: everything already published, so the Scout doesn't suggest it again.
 
     .venv/bin/python scripts/published_list.py [--posts <folder of post folders> ...]
 
 Blog and Medium come from their feeds, YouTube videos and Shorts from yt-dlp (no API key), all addresses from config.json.
---posts adds own X or LinkedIn posts: one folder per post, <date>-<slug>/, with posted.md or a .txt. A folder that ends in
-"-unused", or holds only a draft, is skipped.
+Own X and LinkedIn posts come from <contentDir>/published/x and linkedin, or from --posts: one folder per post, <date>-<slug>/,
+with posted.md or a .txt. A folder that holds only a draft is skipped.
 
 A source that doesn't answer is never shown as empty: its last known rows stay, marked with their date, and the exit code
 is 2. Exit 0 means every source answered. Needs the repo's .venv for yt-dlp only.
@@ -68,8 +68,6 @@ def feed_rows(url: str, feed) -> list[tuple[str, str, str]]:
 def post_rows(folder: Path) -> list[tuple[str, str]]:
     rows = []
     for d in sorted(folder.glob("20??-??-??-*"), reverse=True):
-        if d.name.endswith("-unused"):
-            continue
         files = [d / "posted.md"] if (d / "posted.md").is_file() else sorted(d.glob("*.txt"))
         text = files[0].read_text(encoding="utf-8", errors="replace") if files else ""
         first = next((line for line in text.splitlines() if line.strip()), None)
@@ -90,7 +88,9 @@ def main(argv: list[str] | None = None, root: Path = REPO, feed=read_feed, tube=
     today = today or dt.date.today().isoformat()
     config = json.loads((root / "config.json").read_text(encoding="utf-8"))
     ch = config.get("channels", {})
-    out = root / config.get("output", {}).get("blogDir", "blog-data") / "published-list.md"
+    content = root / config.get("output", {}).get("contentDir", "content")
+    out = content / "tracking" / "published-list.md"
+    a.posts = a.posts or [d for d in (content / "published" / "x", content / "published" / "linkedin") if d.is_dir()]
     old = dict(re.findall(r"(?ms)^## ([^\n]+)\n(.*?)(?=^## |\Z)", out.read_text(encoding="utf-8"))) if out.is_file() else {}
 
     jobs = {}

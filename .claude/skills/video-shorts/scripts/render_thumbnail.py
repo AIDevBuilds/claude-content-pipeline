@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a Short's custom thumbnail (1080x1920 PNG) from the `thumbnail` block of its spec.
 
-    .venv/bin/python .claude/skills/video-shorts/scripts/render_thumbnail.py video-data/shorts/<NN>-<slug>/<slug>.json
+    .venv/bin/python .claude/skills/video-shorts/scripts/render_thumbnail.py content/active/short-<slug>/<slug>.json
 
 `thumbnail` block (see examples/example.json):
     tag        small label above the headline (default: the spec's eyebrow)
@@ -22,7 +22,7 @@
 Output: <slug>-thumb.png next to the spec, plus <slug>-thumb-small.png (270x480), the size a
 viewer meets it at in the Shorts shelf, for review. Colours come from brand.diagram.light in
 config.json. Icons must be approved ones in assets/icons/. Render scratch goes to
-<output.videoDir>/.cache/shorts/thumb/; nothing is written inside the skill folder.
+<output.contentDir>/.cache/shorts/thumb/; nothing is written inside the skill folder.
 """
 import base64
 import json
@@ -57,8 +57,8 @@ def main() -> None:
             sys.exit(f"icon {n} missing: approve it with blog-images/scripts/pick_icon.py and copy it to assets/icons/")
         th["icons"][n] = re.search(r"<svg[^>]*>(.*)</svg>", f.read_text(), re.S).group(1).strip()
 
-    video_dir = config.get("output", {}).get("videoDir", "video-data")
-    work = REPO / video_dir / ".cache" / "shorts" / "thumb"
+    content = config.get("output", {}).get("contentDir", "content")
+    work = REPO / content / ".cache" / "shorts" / "thumb"
     work.mkdir(parents=True, exist_ok=True)
     shutil.copytree(SKILL / "assets" / "fonts", work / "fonts", dirs_exist_ok=True)
     shutil.copy(SKILL / "assets" / "thumbnail.html", work / "thumbnail.html")

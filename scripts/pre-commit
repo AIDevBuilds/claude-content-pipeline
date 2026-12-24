@@ -8,8 +8,8 @@ Install once per clone (git never copies hooks):
     ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 
 What it refuses, all read from the STAGED version of each file:
-  1. Staged paths that are always private: private/, blog-data/, video-data/
-     (except .gitkeep), config.json, CLAUDE.local.md, .env files, and media or
+  1. Staged paths that are always private: private/, content/ and the older blog-data/ and
+     video-data/ (except content/.gitkeep), config.json, CLAUDE.local.md, .env files, and media or
      spreadsheet exports. Add your own globs, one per line, to
      private/local-only-paths.txt.
   2. Personal terms in staged text: values from your config.json (author name,
@@ -39,8 +39,8 @@ ALWAYS_PRIVATE = [
     ".env", ".env.*", "*.pem", "*.key",
     "*.xlsx", "*.xls", "*.csv", "*.mp3", "*.wav", "*.m4a", "*.mp4", "*.mov",
 ]
-DATA_DIRS = ("blog-data/", "video-data/")
-ALLOWED = {".env.example", "blog-data/.gitkeep", "video-data/.gitkeep"}
+DATA_DIRS = ("content/", "blog-data/", "video-data/")
+ALLOWED = {".env.example", "content/.gitkeep"}
 TEXT_SUFFIXES = {"", ".md", ".json", ".py", ".sh", ".ts", ".tsx", ".js", ".html",
                  ".css", ".txt", ".yml", ".yaml", ".toml", ".svg"}
 

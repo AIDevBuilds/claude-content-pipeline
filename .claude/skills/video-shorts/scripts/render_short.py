@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render a branded vertical Short from a voiceover and a spec.
 
-    .venv/bin/python .claude/skills/video-shorts/scripts/render_short.py video-data/shorts/<NN>-<slug>/<slug>.json
+    .venv/bin/python .claude/skills/video-shorts/scripts/render_short.py content/active/short-<slug>/<slug>.json
 
 Spec (JSON):
     eyebrow       series name shown in the top band, e.g. "What AI Gets Wrong"
@@ -27,7 +27,7 @@ identity.brandName and the URL from channels.blog.url, so re-branding never touc
 the template.
 
 Nothing is written inside the skill folder. Render scratch (a copy of the voiceover,
-the fonts, the props file) goes to <output.videoDir>/.cache/shorts/, which is safe to
+the fonts, the props file) goes to <output.contentDir>/.cache/shorts/, which is safe to
 delete; Remotion reads it through --public-dir.
 """
 import json
@@ -36,6 +36,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shorts import earlier  # noqa: E402
 
 SKILL = Path(__file__).resolve().parents[1]
 REPO = SKILL.parents[2]
@@ -449,24 +452,17 @@ def resolve_look(spec: dict, looks: dict) -> dict | None:
 
 
 def previous_look(spec_path: Path) -> str | None:
-    """The preset of the Short published just before this one (folders are numbered)."""
-    me = spec_path.parent
-    m = re.match(r"(\d+)-", me.name)
-    if not m:
-        return None
-    for d in sorted(me.parent.glob("*-*"), reverse=True):
-        n = re.match(r"(\d+)-", d.name)
-        if n and int(n.group(1)) < int(m.group(1)):
-            for f in d.glob("*.json"):
-                try:
-                    data = json.loads(f.read_text())
-                except (json.JSONDecodeError, UnicodeDecodeError):
-                    continue
-                if not isinstance(data, dict) or "states" not in data:
-                    continue  # word timings, upload results, thumbnail specs: not the Short's spec
-                lk = data.get("look")
-                return lk if isinstance(lk, str) else (lk or {}).get("preset") if lk else None
-            return None
+    """The preset of the Short just before this one."""
+    for d in earlier(spec_path.parent, 1):
+        for f in d.glob("*.json"):
+            try:
+                data = json.loads(f.read_text())
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                continue
+            if not isinstance(data, dict) or "states" not in data:
+                continue  # word timings, upload results, thumbnail specs: not the Short's spec
+            lk = data.get("look")
+            return lk if isinstance(lk, str) else (lk or {}).get("preset") if lk else None
     return None
 
 
@@ -505,8 +501,8 @@ def main() -> None:
     phrases = chunk_by_spec(words, spec["chunks"]) if spec.get("chunks") else to_phrases(words)
     for w in caption_warnings(phrases):
         print("warning: " + w, file=sys.stderr)
-    video_dir = config.get("output", {}).get("videoDir", "video-data")
-    cache = REPO / video_dir / ".cache" / "shorts"
+    content = config.get("output", {}).get("contentDir", "content")
+    cache = REPO / content / ".cache" / "shorts"
     public = cache / "public"
     (public / "audio").mkdir(parents=True, exist_ok=True)
     shutil.copytree(SKILL / "assets" / "fonts", public / "fonts", dirs_exist_ok=True)

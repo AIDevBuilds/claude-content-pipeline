@@ -44,7 +44,7 @@ def transcript(words, at=None, gap=0.0):
 
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    me = root / "12-retry"; me.mkdir()
+    me = root / "active/short-retry"; me.mkdir(parents=True)
     script = me / "retry.script.md"; script.write_text(SCRIPT)
     take = me / "take1.transcript.words.json"
 
@@ -108,7 +108,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # ── same ──
     old = json.loads((SKILL / "examples/looks/08-number.json").read_text())
     old["text"] = TEXT
-    d = root / "11-old"; d.mkdir(); (d / "old.json").write_text(json.dumps(old))
+    d = root / "published/shorts/2026-12-11-old"; d.mkdir(parents=True); (d / "old.json").write_text(json.dumps(old))
     copy = json.loads(json.dumps(old))
     copy["text"] = (TEXT.replace("retry policy", "cache rule").replace("database", "gateway").replace("tries", "reads").replace("layers", "pages")
                     .replace("uptime", "freshness").replace("order", "session").replace("calls", "misses").replace("layer", "page").replace("Retry", "Cache"))

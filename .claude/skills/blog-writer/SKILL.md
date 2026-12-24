@@ -13,7 +13,7 @@ content series. **Never hardcode any of those into a draft or into this file** �
 if a value you need is missing from config, say so rather than inventing one.
 
 Fields this skill uses: `identity.brandName`, `identity.author`, `channels.*`,
-`series[]`, `positioning`, `output.blogDir`.
+`series[]`, `positioning`, `output.contentDir`.
 
 ## Positioning, when configured
 If config has a `positioning` block, the author is writing to show expertise at
@@ -46,7 +46,7 @@ everything above. In every case:
 - If unsure whether something is allowed, leave it out and ask.
 
 ## Lessons log and success targets
-**Before writing**, read `<output.blogDir>/lessons.md` if it exists and follow every
+**Before writing**, read `content/tracking/lessons.md` if it exists and follow every
 lesson that applies. It holds process lessons from earlier work, newest first.
 
 **Every piece handed over gets one target.** End each article, social post and
@@ -55,7 +55,7 @@ newsletter issue you hand over with a line:
 Base it on the measured history (the weekly tracker at `output.trackerFile`, if set,
 and the platform logs); with no history, write `first baseline` instead of a guess. One
 number, not a wish list. The target exists to learn from, so don't inflate it.
-Append a row to `<output.blogDir>/targets.md` (date, piece, platform, metric, target,
+Append a row to `content/tracking/targets.md` (date, piece, platform, metric, target,
 actual at 7 days, met?, lesson); leave actual and met blank. The weekly tracker fills them.
 
 **Write lessons down.** When the author corrects the process, a review or eval reveals
@@ -64,20 +64,15 @@ a failure, or a target misses or beats for a reason you can name, add a dated li
 no detail from the author's job, no names from private conversations.
 
 ## Output location
-Every file this skill produces goes under the directory named by `output.blogDir`
-in config (`blog-data/` by default), not the repo root: `blog-data/outline.md`,
-`blog-data/draft.md`, `blog-data/seo-and-publish.md`. Images generated via the
-`blog-images` skill live alongside them at `blog-data/images/`. Wherever the steps
-below say "produce `outline.md`", write it to that path.
-
-`blog-data/images/` holds only the article currently being written. Once an article
-is published, archive everything that belongs to it in
-`blog-data/archive/<YYYY-MM-DD>-<slug>/` (publish date, short slug):
+Every article has one folder, `content/active/article-<slug>/`; a newsletter issue has
+`content/active/newsletter-issue-NN/`. `content/` is the default; if `output.contentDir` in
+config names another folder, use that. Nothing goes in the repo root or loose in `content/`.
+File names in the steps below (`draft.md`, `images/`) are inside the piece's folder:
 
 ```
-archive/<date>-<slug>/
-  outline.md  draft.md  research-brief.md  author-angle.md  seo-and-publish.md  medium.html
-  review-log.md       the review-loop record, author-notes.md and any other file made for this article
+article-<slug>/
+  draft.md  author-angle.md  seo-and-publish.md  medium.html
+  work/               outline.md, research-brief.md, review-log.md, author-notes.md and any other file made for this article
   images/             inline diagrams the article itself uses (draft paths stay images/<file>)
   images/x/           images made for X posts about the article (launch, drip)
   images/linkedin/    images made for LinkedIn posts about the article
@@ -86,15 +81,15 @@ archive/<date>-<slug>/
   images/specs/       the JSON specs the card-grid images were rendered from
 ```
 
-**Nothing of a published article stays loose in `blog-data/`.** Archiving means moving
-(not copying): the working files (outline, draft, research brief, author's angle, review log, author notes,
-`seo-and-publish.md`, `medium.html`) and the images leave the `blog-data/` root, so it
-holds only the article in progress. Temporary files made along the way (scratch notes, test
-renders, one-off lists) are deleted at the same time. Do this at the finalize step, as soon
-as the article is live.
+**Once the article is live, move the whole folder** (don't copy) to
+`content/published/articles/<YYYY-MM-DD>-<slug>/` (publish date, short slug), at the finalize
+step. Temporary files made along the way (scratch notes, test renders, one-off lists) go to the
+trash first. Write its `record.json` (type, number, title, status, date, link, target, related;
+what isn't known is null) and run `python3 scripts/content_index.py`. An article that won't be
+published goes to `content/parked/`.
 
-Images made later for posts about an already-archived article go straight into
-that article's platform folder, not into `blog-data/images/`. After any move,
+Images made later for posts about a published article go straight into
+that article's platform folder. After any move,
 update every path that points at the moved files: any schedule or tracker that
 links to them, newsletter block files and `seo-and-publish.md`. Brand
 images that belong to no article (banners, profile and publication social images)
@@ -183,7 +178,7 @@ judges the hook against it rather than in general.
 ### Step 0: The author's angle (articles only, before the outline)
 The outline is built on what the author thinks, so ask before writing it, not after.
 
-1. Read `<output.blogDir>/author-angle.md`. If it covers this article, use it and go to Step 1.
+1. Read `author-angle.md` in the article's folder. If it covers this article, use it and go to Step 1.
 2. Otherwise read the research brief, then ask **one round of 3 to 5 numbered questions and
    stop**. Do not write the outline in the same turn. Ask only what the author alone can answer:
    - where the sources disagree: which side they take, and what would change their mind
@@ -210,7 +205,7 @@ is a `[NEEDS: ...]` marker. If a source contradicts an answer, say so to the aut
 bending either one.
 
 ### Step 1: Outline (from a research brief and the author's angle)
-Given a research brief (from topic-scout, or pasted in directly), produce `blog-data/outline.md`:
+Given a research brief (from topic-scout, or pasted in directly), produce `work/outline.md`:
 - Working title: 3 to 4 options in different patterns from "Hooks and packaging",
   each with one line on what the article must deliver to pay it off. Recommend one.
 - Series tag
@@ -232,7 +227,7 @@ author what the reviewer changed and anything it still objects to.
 Stop after the outline. Wait for approval or edits before drafting.
 
 ### Step 2: Detailed Draft
-Once the outline is approved, write `blog-data/draft.md`, full article, following the voice rules above. Structure:
+Once the outline is approved, write `draft.md`, full article, following the voice rules above. Structure:
 - Hook opening: a specific scenario or claim, not a generic definition. The first
   sentence is part of the hook, the first example proves the title's claim (not a
   neighbouring one), and the thesis is stated by about word 150.
@@ -294,14 +289,14 @@ declined.
 
 **What the loop is not.** It makes the writing better and more accurate. It does not
 change who wrote it. Where a platform bans AI-written posts or requires disclosure
-(see `blog-data/reddit-rules.md`: r/softwarearchitecture bans AI-generated posts,
+(see `content/tracking/reddit-rules.md`: r/softwarearchitecture bans AI-generated posts,
 r/ExperiencedDevs requires disclosure, r/LLMDevs asks for attribution), give the
 user notes and a structure to write from, and run the loop on *their* draft. Never
 present a Claude-written body as ready to post on those platforms. Medium allows
 AI-assisted articles but requires a disclosure (see the Medium section of Step 3).
 
 ### Newsletter issues are written in the template's block format
-For any newsletter issue, write the content in the order and shape of the newsletter's template, so every piece pastes straight into its block. Follow the newsletter template at `<output.blogDir>/newsletter/TEMPLATE.md` if you keep one: one fenced block per piece of text, a block-by-block paste file named `blog-data/newsletter/issue-NN-blocks.md` (subject options, preview text, send date, image paths with alt text, links, a before-you-send checklist). Render any card images as landscape cards in the paper theme via `blog-images`. The copy-reviewer loop applies to the content and again to anything added when laying it out. Never promise a schedule beyond "once a month".
+For any newsletter issue, write the content in the order and shape of the newsletter's template, so every piece pastes straight into its block. Follow the newsletter template at `content/library/templates/newsletter.md` if you keep one: one fenced block per piece of text, a block-by-block paste file named `issue-NN-blocks.md` (subject options, preview text, send date, image paths with alt text, links, a before-you-send checklist). Render any card images as landscape cards in the paper theme via `blog-images`. The copy-reviewer loop applies to the content and again to anything added when laying it out. Never promise a schedule beyond "once a month".
 
 Subject options (3) follow the hooks rubric: a claim or a decision question, never a
 contents label ("Two articles on..."), front-loaded. Preview text extends the subject
@@ -311,10 +306,10 @@ clicks, not opens.
 
 ### Step 3: Finalize
 Before producing SEO details, confirm two things and flag rather than silently finalizing if either is missing:
-- Every image the post needs has been generated (via `blog-images`) and is referenced in `blog-data/draft.md`.
-- The newsletter CTA block is present at the end of `blog-data/draft.md` with the subscribe link intact, followed by the disclaimer footer if `identity.disclaimer` is set.
+- Every image the post needs has been generated (via `blog-images`) and is referenced in `draft.md`.
+- The newsletter CTA block is present at the end of `draft.md` with the subscribe link intact, followed by the disclaimer footer if `identity.disclaimer` is set.
 
-When the user says the draft is ready (after their own edits), produce `blog-data/seo-and-publish.md` containing:
+When the user says the draft is ready (after their own edits), produce `seo-and-publish.md` containing:
 
 **Primary blog** (the platform named in `channels.blog.platform`, published at `channels.blog.url`)
 - Display Title (≤60 chars recommended, 140 max)
@@ -411,7 +406,7 @@ Articles keep their series rule (not interview prep).
   engagement bait.
 - Has no link and no "from my latest post". If a reader wants more, the pinned post and bio do that job.
 - Uses a varied shape across the set, so the feed doesn't read as one post repeated: a flat claim, a before/after, a short "A vs B" contrast, a question the article answers, a code snippet of 5 lines or fewer, a diagram post.
-- Names an image from `blog-data/images/` when one fits (diagram posts do well); at least two posts in the set should use one. Never reference an image that doesn't exist.
+- Names an image from `images/` when one fits (diagram posts do well); at least two posts in the set should use one. Never reference an image that doesn't exist.
 - Is labelled with a suggested day (`Day 1`, `Day 2`, `Day 4`, ...), spaced so there is roughly one per day with a couple of gaps.
 
 **Track balance across drips.** A drip fills two weeks of X posts with one article's
@@ -438,7 +433,7 @@ Longer and more context-setting than X, but the same anti-hype voice. Ready-to-p
 - Close with a genuine question to invite comments, then the link last so the final call to action is the click.
 - 3 to 5 hashtags at the very end.
 - No engagement bait ("Agree? 👇", "Thoughts??"), no emoji bullets.
-- Name the image to attach: the hero diagram from `blog-data/images/` if one exists. A text post with only a link preview card is the weakest LinkedIn format.
+- Name the image to attach: the hero diagram from `images/` if one exists. A text post with only a link preview card is the weakest LinkedIn format.
 
 After the launch post, write **two native follow-up posts** for the following week, with no link at all. Each takes one idea from the article (ideally the diagram plus a short explanation of it) and stands completely on its own. Label them "LinkedIn follow-up 1 (suggested day N)" and "LinkedIn follow-up 2 (suggested day N)". Each follow-up gets its own first-line hook under the same rubric, in a different pattern from the launch post.
 
@@ -481,7 +476,7 @@ If the article has no such list, say so and skip it rather than forcing one.
 
 Platform feeds won't send readers to an account with no audience yet; communities will, when the post is written for them. Produce one ready-to-paste entry per community below, and only where the post genuinely fits:
 
-- **Reddit:** pick at most two subreddits whose audience matches the post's topic and `positioning.audienceSeniority` (for architecture and AI-systems posts, communities such as r/softwarearchitecture, r/ExperiencedDevs, r/LLMDevs, or r/ClaudeAI for Claude Code topics). For each: a plain, non-clickbait title, and a native text body of 150 to 300 words that delivers the core idea on its own, ending with the canonical link as "longer write-up, with the worked example: <url>". Add a line reminding the user to read that subreddit's self-promotion rules before posting; some ban links to your own blog outright, and a removed post costs more than a skipped one. Where the subreddit bans AI-written posts or requires disclosure (per `<output.blogDir>/reddit-rules.md`, if present), give the title, the core point and the supporting facts as notes for the user to write from, not a finished body.
+- **Reddit:** pick at most two subreddits whose audience matches the post's topic and `positioning.audienceSeniority` (for architecture and AI-systems posts, communities such as r/softwarearchitecture, r/ExperiencedDevs, r/LLMDevs, or r/ClaudeAI for Claude Code topics). For each: a plain, non-clickbait title, and a native text body of 150 to 300 words that delivers the core idea on its own, ending with the canonical link as "longer write-up, with the worked example: <url>". Add a line reminding the user to read that subreddit's self-promotion rules before posting; some ban links to your own blog outright, and a removed post costs more than a skipped one. Where the subreddit bans AI-written posts or requires disclosure (per `content/tracking/reddit-rules.md`, if present), give the title, the core point and the supporting facts as notes for the user to write from, not a finished body.
 - **Hacker News:** only if the post makes a substantive, non-obvious technical argument. Give the submission title (the plain descriptive title, no clickbait, no "I"), and say "skip" with a reason when it doesn't fit. One submission per post, never resubmitted.
 - **Medium publication:** remind the user that distribution on Medium comes mostly from publications, not from an author profile with no followers. Suggest searching Medium for publications that ran similar topics in the last few months and submitting there. Do not name a specific publication as accepting submissions unless you've verified it.
 

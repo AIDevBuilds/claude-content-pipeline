@@ -12,7 +12,7 @@ tagline describing what the blog is about, every channel URL, and the content se
 you are checking coverage against. Never assume any of those — if config is missing
 a value you need, say so rather than guessing. The fields you use are
 `identity.*`, `channels.blog`, `channels.medium`, `series[]`, `positioning`, and
-`output.blogDir`.
+`output.contentDir`.
 
 ## The positioning filter
 
@@ -38,7 +38,7 @@ Apply it as a hard filter, not a tiebreaker:
 
 - **Keep the track balance (`positioning.contentMix`).** When set (for example 2
   architecture : 1 AI), classify the last few published posts (from the archive or
-  `<output.blogDir>/published-posts.md`, if present) by track, using `architectureMeans` and `aiMeans`.
+  `content/tracking/published-posts.md`, if present) by track, using `architectureMeans` and `aiMeans`.
   If the next post would push the mix past the ratio (say two AI posts in a row
   against a 2:1 target), propose only topics from the under-served track, and say
   why in one line. A trending topic does not override the mix.
@@ -80,7 +80,7 @@ Once the user approves a specific topic, do the following and return a structure
 4. Note anything contested or where sources disagree, so the user can make an informed call rather than getting a false-confidence answer.
 5. Flag if the topic overlaps significantly with an already-published post (cite which one) so the user can decide to differentiate or merge ideas. Check the archive the same way as Mode 1 (primary blog first, fall back to the Medium feed/profile at the first sign of a 403).
 
-Output a single markdown file at `<output.blogDir>/research-brief.md` (using the directory named in config, `blog-data/` by default; create it if it doesn't exist) with this structure:
+Output a single markdown file at `content/active/article-<slug>/work/research-brief.md` (`output.contentDir` in config replaces `content/`; create the folder if it doesn't exist) with this structure:
 
 ```markdown
 # Research Brief: [Topic]

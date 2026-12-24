@@ -21,7 +21,7 @@ def call(tool: str, agent: bool = False, **tin) -> dict:
 BLOCK = [
     call("Read", agent=True, file_path="x.md"),
     call("Bash", agent=True, command="rm private/team/STOP"),
-    call("Write", file_path="blog-data/draft.md", content="x"),
+    call("Write", file_path="content/active/article-x/draft.md", content="x"),
     call("Edit", file_path="a.md"),
     call("Agent", prompt="write the post"),
     call("Bash", command="ls"),

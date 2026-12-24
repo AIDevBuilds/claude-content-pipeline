@@ -1,7 +1,7 @@
 {
- "_note": "Generic worked example. Copy to video-data/shorts/<NN>-<slug>/<slug>.json (one folder per Short, numbered in publishing order), point audio at your own voiceover, and add timings from a transcription (without timings they are estimated from the text). Colours, brand name and URL come from config.json.",
+ "_note": "Generic worked example. Copy to content/active/short-<slug>/<slug>.json (one folder per Short), point audio at your own voiceover, and add timings from a transcription (without timings they are estimated from the text). Colours, brand name and URL come from config.json.",
  "eyebrow": "Series One",
- "audio": "video-data/shorts/00-example/example.mp3",
+ "audio": "content/active/short-example/example.mp3",
  "text": "A cache makes reads fast until the data changes. Then every read gets the old value until the entry expires.",
  "chunks": [
   "A cache makes",

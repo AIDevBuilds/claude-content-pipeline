@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE))
 from move_pointers import memory_dir, note  # noqa: E402
 
 FILES = {
-    ".gitignore": "private/\nblog-data/\n",
+    ".gitignore": "private/\ncontent/\n",
     "README.md": "See docs/old.md\n",
     "docs/new.md": "x\n",
     "private/plan.md": "# Plan\nRead docs/old.md first\n",
@@ -25,11 +25,11 @@ FILES = {
     "private/prose.md": "words such as it, listed and lines\n",
     "private/secrets/x.md": "docs/old.md\n",
     "private/api-token.json": '"docs/old.md"\n',
-    "blog-data/archive/a/x.md": "docs/old.md\n",
-    "blog-data/archive/a/one.png": "x",
-    "blog-data/archive/a/two.png": "x",
-    "blog-data/seo.md": "![a](blog-data/images/one.png)\nfolder blog-data/drafts/ here\n",
-    "blog-data/kept/x.md": "x\n",
+    "content/archive/a/x.md": "docs/old.md\n",
+    "content/archive/a/one.png": "x",
+    "content/archive/a/two.png": "x",
+    "content/seo.md": "![a](content/images/one.png)\nfolder content/drafts/ here\n",
+    "content/kept/x.md": "x\n",
 }
 
 
@@ -69,9 +69,9 @@ def main() -> int:
             ("mv, >> file 2>&1", run("mv docs/old.md docs/new.md >>log.txt 2>&1"), live, never + ["log.txt"]),
             ("mv, &>/dev/null", run("mv docs/old.md docs/new.md &>/dev/null"), live, never),
             ("redirect first", run("mv 2>/dev/null docs/old.md docs/new.md"), live, never),
-            ("glob into archive", run("mv blog-data/images/*.png blog-data/archive/a/"),
-             ["blog-data/seo.md:1"], ["seo.md:2"]),
-            ("folder", run("mv blog-data/drafts blog-data/kept"), ["blog-data/seo.md:2"], ["seo.md:1"]),
+            ("glob into archive", run("mv content/images/*.png content/archive/a/"),
+             ["content/seo.md:1"], ["seo.md:2"]),
+            ("folder", run("mv content/drafts content/kept"), ["content/seo.md:2"], ["seo.md:1"]),
         ]
         for name, got, want, unwanted in cases:
             total += 1

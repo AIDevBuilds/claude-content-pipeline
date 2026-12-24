@@ -5,10 +5,10 @@
 | # | Step | Who | Result |
 |---|---|---|---|
 | 1 | Suggest 2 or 3 topics and recommend one, after `.venv/bin/python scripts/published_list.py`. **Stop: topic** | Script, then Scout | Topic |
-| 2 | Research with sources, public examples and points where sources disagree | Researcher | `research-brief.md` |
+| 2 | Research with sources, public examples and points where sources disagree | Researcher | `work/research-brief.md` |
 | 3 | Check the sources, as for a post | Script, else Lead | Pass, fail or could not check |
 | 4 | Ask for the owner's angle, unless `author-angle.md` covers it. **Stop: angle** | Lead | `author-angle.md` |
-| 5 | Outline, then the review loop. **Stop: outline** | Writer, Reviewer | `outline.md` |
+| 5 | Outline, then the review loop. **Stop: outline** | Writer, Reviewer | `work/outline.md` |
 | 6 | Draft from the approved outline | Writer | `draft.md` |
 | 7 | Diagrams where the structure needs one | Designer, Visual Reviewer | `images/` |
 | 8 | Review loop on the draft | Reviewer | Record |
@@ -16,13 +16,13 @@
 | 10 | Publishing file and the Medium copy; the social posts get their own review | Writer, Reviewer | `seo-and-publish.md`, `medium.html` |
 | 11 | Hand over. **Stop: publish** | Lead | Message to the owner |
 | 12 | Publish on the main blog, say "done" | **Owner** | Live address |
-| 13 | Add the address to `published-posts.md`, plan the social posts, archive the files | Script, else Lead | Archive folder |
+| 13 | Add the address to `published-posts.md`, plan the social posts, move the folder to `content/published/articles/` | Script, else Lead | Published folder |
 | 14 | Two days later: the Dev.to and Medium copies go out; check both are live and link back to the original | Owner; Lead checks | Live copies |
 
 **Step 10, once the owner calls the draft final:**
 - Write every section before publishing. The live address is known in advance: the blog address in config plus the slug.
   After publishing, confirm that it matches.
-- Build `medium.html` only now, never while the draft still changes. Move the previous one to its article's archive first.
+- Build `medium.html` only now, never while the draft still changes. The previous one is in its own article's folder.
   What it holds is in the publishing guide of `blog-writer`.
 
 **Step 14, why two days:** search engines should index the original first. Schedule both copies for publish day + 2. A

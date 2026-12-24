@@ -2,7 +2,7 @@
 
 A content pipeline for a technical blog and YouTube channel, built as Claude Code
 agents and skills. There is no application to run: the deliverables are markdown
-files and images under `blog-data/` and `video-data/`.
+files and images under `content/`.
 
 ## Hard rules
 
@@ -65,7 +65,8 @@ writing it well at the wrong level.
 | Making a Short from a link, text or a screenshot | `docs/HOW_TO_MAKE_A_SHORT.md` |
 | Checks, approvals, lessons, logs, trash | `scripts/`, each with `--help` or a header that explains it |
 | Tests of the reviewer and of skills | `evals/` |
-| Posts and diagrams; scripts, Shorts and thumbnails | `blog-data/`; `video-data/` (`.cache/` is scratch). Both gitignored |
+| A piece in work, parked or published | `content/active/`, `content/parked/`, `content/published/<type>/`; the list of all: `content/index.md`. Gitignored |
+| Lessons, targets, logs; research and templates | `content/tracking/`; `content/library/`. Gitignored |
 | The owner's rule files, numbers and notes | `private/` (gitignored) |
 | Brand, author and channels | `config.json` (gitignored; shape in `config.example.json`) |
 

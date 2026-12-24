@@ -11,7 +11,7 @@ Before writing anything, read `config.json` at the repo root for the channel
 identity, author bio, channel URLs and handles, and the sharing configuration.
 **Never hardcode any of those** — if a value you need is missing, say so rather than
 inventing one. Fields used here: `identity.*`, `channels.*`, `sharing.*`,
-`positioning`, `output.videoDir`.
+`positioning`, `output.contentDir`.
 
 ## Positioning, when configured
 If config has a `positioning` block, the creator is showing expertise at the level in
@@ -40,16 +40,16 @@ handing over the script, list anything close to the line and any technique or co
 that might be novel rather than publicly known, so the creator can clear it.
 
 ## Lessons log and success targets
-**Before writing**, read `<output.blogDir>/lessons.md` if it exists and follow every
+**Before writing**, read `content/tracking/lessons.md` if it exists and follow every
 lesson that applies. It holds process lessons from earlier work, newest first.
 
 **Every piece handed over gets one target.** End each script, Short and upload package you
 hand over with a line:
 `Target (7 days): <one number on a metric the platform reports>, because <why>`.
-Base it on the measured history (`video-data/shorts-log.md` and the weekly tracker at
+Base it on the measured history (`content/tracking/shorts-log.md` and the weekly tracker at
 `output.trackerFile`, if set); for a Short the metric is usually "stayed to watch" %; with no history, write `first baseline` instead of a guess. One
 number, not a wish list. The target exists to learn from, so don't inflate it.
-Append a row to `<output.blogDir>/targets.md` (date, piece, platform, metric, target,
+Append a row to `content/tracking/targets.md` (date, piece, platform, metric, target,
 actual at 7 days, met?, lesson); leave actual and met blank. The weekly tracker fills them.
 
 **Write lessons down.** When the author corrects the process, a review or eval reveals
@@ -58,19 +58,17 @@ a failure, or a target misses or beats for a reason you can name, add a dated li
 no detail from the author's job, no names from private conversations.
 
 ## Output location
-Every file this skill produces goes under the directory named by `output.videoDir`
-in config (`video-data/` by default), not the repo root: `video-data/script.md`,
-`video-data/coding-prompts.md`, `video-data/youtube-seo.md`,
-`video-data/shorts-package.md`, `video-data/sharing-posts.md`. Wherever the steps
-below say "produce `script.md`", write it to that path.
+A long video has one folder, `content/active/video-<slug>/`, for `script.md`, `coding-prompts.md`,
+`youtube-seo.md`, `shorts-package.md`, `sharing-posts.md` and its thumbnails in `images/`. A Short has
+`content/active/short-<slug>/`. `content/` is the default; if `output.contentDir` in config names another
+folder, use that. File names in the steps below are inside the piece's folder, never in the repo root.
 
-The top of `video-data/` holds only the long video in progress. Once it is published
-(Step 5, when the author gives the live URL), move everything made for it, including its
-thumbnails from `video-data/images/`, into `video-data/archive/<YYYY-MM-DD>-<slug>/`
-(publish date, short slug), and delete scratch files made along the way. A script the
-author decides not to record goes to `video-data/drafts/<YYYY-MM-DD>-<slug>/` instead,
-with a line in `video-data/drafts/README.md` saying why. Shorts keep their own
-per-Short folders under `video-data/shorts/` and are not archived.
+Once a long video is published (Step 5, when the author gives the live URL), move its folder to
+`content/published/videos/<YYYY-MM-DD>-<slug>/` (publish date, short slug), a published Short to
+`content/published/shorts/<YYYY-MM-DD>-<slug>/`, and scratch files made along the way to the trash. Write its
+`record.json` (type, number, title, status, date, link, target, related; what isn't known is null) and run
+`python3 scripts/content_index.py`. A script the author decides not to record goes to
+`content/parked/video-<slug>/`, with a line in its `brief.md` saying why.
 
 ## Channel identity (the SEO/tone reference)
 Build it from `identity.brandName`, `identity.tagline`, and `identity.author.bio`
@@ -168,7 +166,7 @@ come from everything else:
   that is the creator's own angle.
 - **Vary across the last five videos:** hook pattern, title pattern, opening frame,
   diagram shape and closing line. Before the script gate, list the last five
-  published Shorts' hooks and titles (from `video-data/shorts-log.md`) and confirm
+  published Shorts' hooks and titles (from `content/tracking/shorts-log.md`) and confirm
   the new one is not a near-copy. If the log does not exist yet, create it.
 - **Cadence comes from the publishing schedule,** never from how fast Shorts can be generated.
   Never batch-produce Shorts to publish daily, and never delete and re-upload a
@@ -188,7 +186,7 @@ nothing of the writer's reasoning):
    round of fixes. Then `copy-reviewer` checks accuracy, honest framing,
    content limits, the hook against the rubric in "Hooks and packaging" (send the
    alternatives too), pacing (about 2.6 words per second), originality against the
-   last five Shorts in `video-data/shorts-log.md`, and anything that sounds
+   last five Shorts in `content/tracking/shorts-log.md`, and anything that sounds
    generated. Fix only what it flags; stop at PASS.
 2. **Voice gate, max 2 rounds.** After the ElevenLabs take exists, transcribe it and
    send the transcript with word timings, plus the approved script, to a fresh
@@ -208,17 +206,17 @@ If working from a `concept-deepdive.md` (a genuinely new topic, not from an exis
 
 **The creator's own angle, full videos only.** The script header needs it, and it has to come from
 the creator:
-- **From an article:** read `author-angle.md` in that article's folder under `<output.blogDir>/archive/`
-  (or in `<output.blogDir>/` if it isn't published yet) and use those answers. Don't ask again.
+- **From an article:** read `author-angle.md` in that article's folder under `content/published/articles/`
+  (or `content/active/` if it isn't published yet) and use those answers. Don't ask again.
 - **No such file:** ask one round of 3 to 5 questions and stop until they answer: which side they
   take where the sources disagree and what would change their mind, the common advice they think is
   wrong, what a viewer should decide differently. List known positions with who holds them, never
   which to pick. Never ask about the creator's job. Save the answers, in their words, to
-  `video-data/author-angle.md`.
+  `author-angle.md` in the video's folder.
 - **They skip it:** leave a `[NEEDS: ...]` marker. Never write an opinion for them.
 
 ### Step 1: Full Script
-Produce `video-data/script.md`:
+Produce `script.md`:
 
 ```markdown
 # [Working Title]
@@ -258,10 +256,10 @@ Put a re-hook at the start of each body section.
 Leave `[NEEDS: ...]` markers for anything only the creator would know — a personal opinion, a public source to cite, a detail from their personal projects. Never ask for an internal or work example, metric or incident. Do not invent specifics to fill gaps.
 
 ### Step 2: Coding Prompts (only if the video includes a live build)
-Produce `video-data/coding-prompts.md` — the exact sequence of prompts to type into Claude Code / Cursor / Copilot while recording, in the order they appear in the script, each one labeled with which script beat it belongs to. Write these as realistic prompts a person would actually type, not artificially polished ones — the video's credibility depends on this looking like real usage.
+Produce `coding-prompts.md` — the exact sequence of prompts to type into Claude Code / Cursor / Copilot while recording, in the order they appear in the script, each one labeled with which script beat it belongs to. Write these as realistic prompts a person would actually type, not artificially polished ones — the video's credibility depends on this looking like real usage.
 
 ### Step 3: Finalize — YouTube SEO & Thumbnail
-Produce `video-data/youtube-seo.md`:
+Produce `youtube-seo.md`:
 
 **Titles** — 5 options, hook-driven, honest (no overpromising), most under 60 characters so they don't truncate in search/suggested results. Mark which one pairs with the thumbnail text and the cold open as a single promise (see "Hooks and packaging"), and check the title pattern against the last five videos so the channel doesn't repeat one formula.
 
@@ -283,7 +281,7 @@ Produce `video-data/youtube-seo.md`:
 **Tags** — 15-20, mixing broad (software architecture, AI coding tools) and specific (bounded context, FastAPI, Claude Code) terms.
 
 ### Step 4: Shorts Package (if applicable)
-Identify the single most compelling ~30-45 second moment from the full script (or the article) — usually the reveal beat or a sharp takeaway line — then write a new hook for it under "Hooks and packaging"; a mid-video line rarely works as a first line. Produce `video-data/shorts-package.md`:
+Identify the single most compelling ~30-45 second moment from the full script (or the article) — usually the reveal beat or a sharp takeaway line — then write a new hook for it under "Hooks and packaging"; a mid-video line rarely works as a first line. Produce `shorts-package.md`:
 - The creator's own angle, track (architecture or AI) and the 4 hook options with the chosen one marked
 - Short script (voiceover + on-screen text overlay cues — Shorts rely heavily on captions since many are watched muted)
 - Its own hook title (shorter and punchier than the main video's, not the same words as the on-screen hook)
@@ -291,10 +289,10 @@ Identify the single most compelling ~30-45 second moment from the full script (o
 - **Related video** to set in Studio (the full video or, if none, the closest long video) and a **pinned comment** pointing to the article or newsletter, so Short viewers have a next step
 - Its own tags
 - Thumbnail frame: which frame to pick (the hook frame with the full headline visible), and 2-3 words of thumbnail text
-- After publishing, append a row to `video-data/shorts-log.md`: date, title, hook pattern, hook line, track, URL. After 7 days, add viewed vs swiped away, average % viewed and subscribers gained from Studio, so later hooks are chosen from what actually held viewers.
+- After publishing, append a row to `content/tracking/shorts-log.md`: date, title, hook pattern, hook line, track, URL. After 7 days, add viewed vs swiped away, average % viewed and subscribers gained from Studio, so later hooks are chosen from what actually held viewers.
 
 ### Step 5: Post-Publish Sharing Kit (once the video is live)
-Trigger: the creator has uploaded the video and gives you the live URL (`youtu.be/...` or `youtube.com/watch?v=...`), asking for the links/posts to share it. Produce `video-data/sharing-posts.md` with ready-to-paste posts for exactly the channels listed in `sharing.enabledChannels` in config (X, WhatsApp and Reddit by default) — no others. Blog cross-posting (Medium, Dev.to, and the primary blog) is deliberately not handled here; the `blog-writer` skill already covers it per-post when a video ties to an article.
+Trigger: the creator has uploaded the video and gives you the live URL (`youtu.be/...` or `youtube.com/watch?v=...`), asking for the links/posts to share it. Produce `sharing-posts.md` with ready-to-paste posts for exactly the channels listed in `sharing.enabledChannels` in config (X, WhatsApp and Reddit by default) — no others. Blog cross-posting (Medium, Dev.to, and the primary blog) is deliberately not handled here; the `blog-writer` skill already covers it per-post when a video ties to an article.
 
 Use only facts already established in `script.md` and `youtube-seo.md` (the hook, the specific finding, the tools/versions named) — never invent a number, feature, or claim that isn't already in those files. Apply the same voice rules as the rest of this skill: direct, no hype, no "check out my new video."
 

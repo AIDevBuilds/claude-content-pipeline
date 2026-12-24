@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How a lesson becomes a rule, so that <blogDir>/lessons.md stays a short list of open points and not a second rule book.
+"""How a lesson becomes a rule, so that <contentDir>/tracking/lessons.md stays a short list of open points and not a second rule book.
 
     python3 scripts/lessons.py list                              open lessons, changes made, what is due. Exit 1: something to look at
     python3 scripts/lessons.py ask article-target proposal.txt   checks the proposal and writes down what the owner is asked
@@ -46,7 +46,7 @@ FIELDS = "Lesson|File|Now|New|Build|Why|Against|Fix level|Proof|Check on|Covered
 def lessons_file(root: Path) -> Path:
     cfg = root / "config.json"
     out = json.loads(cfg.read_text(encoding="utf-8")).get("output", {}) if cfg.is_file() else {}
-    return root / out.get("blogDir", "blog-data") / "lessons.md"
+    return root / out.get("contentDir", "content") / "tracking" / "lessons.md"
 
 
 def read_lessons(text: str) -> list[dict]:

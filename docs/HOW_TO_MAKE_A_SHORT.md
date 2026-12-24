@@ -60,18 +60,18 @@ The reviewers are separate agents that read the work cold. Every Short gets its 
 
 ## 5. Where the files land
 
-Each Short gets its own folder, numbered in publishing order: `video-data/shorts/<NN>-<slug>/`
+Each Short gets its own folder: `content/active/short-<slug>/`
 (for example `04-mcp-or-skill/`).
 
 | File | Where |
 |---|---|
-| Script | `video-data/shorts/<NN>-<slug>/<slug>.script.md` |
-| Voiceover (chosen take) | `video-data/shorts/<NN>-<slug>/<slug>.mp3` (other takes in `video-data/.cache/`) |
-| Word timings | `video-data/shorts/<NN>-<slug>/<slug>.words.json` |
-| Diagram spec | `video-data/shorts/<NN>-<slug>/<slug>.json` |
-| **Finished video** | `video-data/shorts/<NN>-<slug>/<slug>.mp4` |
-| Thumbnail | `video-data/shorts/<NN>-<slug>/<slug>-thumb.png` |
-| Title, description, tags, pinned comment | `video-data/shorts/<NN>-<slug>/<slug>.upload.md` |
+| Script | `content/active/short-<slug>/<slug>.script.md` |
+| Voiceover (chosen take) | `content/active/short-<slug>/<slug>.mp3` (other takes in `content/.cache/`) |
+| Word timings | `content/active/short-<slug>/<slug>.words.json` |
+| Diagram spec | `content/active/short-<slug>/<slug>.json` |
+| **Finished video** | `content/active/short-<slug>/<slug>.mp4` |
+| Thumbnail | `content/active/short-<slug>/<slug>-thumb.png` |
+| Title, description, tags, pinned comment | `content/active/short-<slug>/<slug>.upload.md` |
 
 A worked example: `.claude/skills/video-shorts/examples/example.json`.
 
@@ -83,9 +83,9 @@ A worked example: `.claude/skills/video-shorts/examples/example.json`.
 - [ ] Credit any source that isn't yours.
 - [ ] Add it to the **Shorts** playlist and to its series playlist.
 - [ ] Set the **related video** and post the **pinned comment** from the Shorts package.
-- [ ] Upload the custom thumbnail `video-data/shorts/<NN>-<slug>/<slug>-thumb.png` (Claude renders it with the Short and has it reviewed).
+- [ ] Upload the custom thumbnail `content/active/short-<slug>/<slug>-thumb.png` (Claude renders it with the Short and has it reviewed).
 - [ ] Publish on the day your schedule says. Never delete and re-upload a Short that underperforms.
-- [ ] After 7 days, read the Short's numbers in YouTube Studio (views, stayed to watch vs swiped away, average view duration, likes, comments, subscribers) and add them to the log (`video-data/shorts-log.md`).
+- [ ] After 7 days, read the Short's numbers in YouTube Studio (views, stayed to watch vs swiped away, average view duration, likes, comments, subscribers) and add them to the log (`content/tracking/shorts-log.md`).
 
 ## 7. Costs and limits
 

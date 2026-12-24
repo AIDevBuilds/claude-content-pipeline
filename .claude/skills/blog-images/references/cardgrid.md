@@ -6,12 +6,12 @@ at phone width earns more attention than a landscape diagram.
 
 ```bash
 python3 .claude/skills/blog-images/scripts/render_cardgrid.py \
-    blog-data/images/specs/<slug>.json blog-data/images/<slug>.svg
+    <piece>/images/specs/<slug>.json <piece>/images/<slug>.svg
 .claude/skills/blog-images/scripts/render_svg.sh \
-    blog-data/images/<slug>.svg blog-data/images/<slug>.png 1080   # 1600 for landscape
+    <piece>/images/<slug>.svg <piece>/images/<slug>.png 1080   # 1600 for landscape
 ```
 
-Keep the JSON spec in `blog-data/images/specs/`; it is the editable source, the same
+Keep the JSON spec in `<piece>/images/specs/`; it is the editable source, the same
 way the SVG is for hand-written diagrams. The spec format is documented at the top
 of `scripts/render_cardgrid.py`.
 

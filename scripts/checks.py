@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Code checks run before the Reviewer sees a piece.
 
-    python3 scripts/checks.py all blog-data/draft.md          # both checks; what the review loops run
-    python3 scripts/checks.py limits blog-data/draft.md video-data/shorts/12-x/script.md
+    python3 scripts/checks.py all content/active/article-x/draft.md          # both checks; what the review loops run
+    python3 scripts/checks.py limits content/active/article-x/draft.md content/active/short-x/x.script.md
     cat reply.txt | python3 scripts/checks.py voice -
     python3 scripts/checks.py piece --channel x post.md       # both checks, plus what this channel needs
     python3 scripts/checks.py image x.card.json --approved post.md --alt "..."   # an image's text, before it is rendered
-    python3 scripts/checks.py links blog-data/draft.md        # opens every link, and refuses blocked sources
+    python3 scripts/checks.py links content/active/article-x/draft.md        # opens every link, and refuses blocked sources
     python3 scripts/checks.py target --platform X --metric impressions
 
 `limits` (G25): the content-limit scan. Every line of every file is matched against the
@@ -27,7 +27,7 @@ blocks with a programming language are skipped; plain blocks are read, because p
 `piece`: `limits` and `voice`, then the measured length, open [NEEDS: ...] markers, the footer (closes articles and
 newsletters, never on posts or video descriptions), the newsletter link in an article, opinions with no saved line from the
 author (--words) and eight words in a row copied from a source (--sources). In a post file with plain code blocks, each block
-is one post. `target`: the median of the last six 7-day results of the same kind, from blog-data/targets.md.
+is one post. `target`: the median of the last six 7-day results of the same kind, from content/tracking/targets.md.
 
 `image`: every number in the image and its alt text must be in the approved text. Words that aren't there are a note.
 
@@ -449,7 +449,7 @@ def main(argv: list[str] | None = None, fetch=fetch_page) -> int:
     tar.add_argument("--metric", required=True)
     tar.add_argument("--like", help="only rows that match this pattern, e.g. card")
     tar.add_argument("--unlike", help="leave out rows that match this pattern")
-    tar.add_argument("--file", type=Path, default=REPO / "blog-data" / "targets.md")
+    tar.add_argument("--file", type=Path, default=REPO / "content" / "tracking" / "targets.md")
     pla = sub.add_parser("plan", help="a month plan: complete, hours add up, targets from past results")
     pla.add_argument("files", nargs=1, help="the plan file")
     pla.add_argument("--hours", type=float, required=True, help="hours a week the owner has")

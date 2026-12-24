@@ -22,11 +22,12 @@ private/
 
 # ── Generated content ─────────────────────────────────────────────────────────
 # This is a tooling repo. Your drafts, scripts and images stay local.
-blog-data/*
-!blog-data/.gitkeep
-video-data/*
-!video-data/.gitkeep
-# Render scratch anywhere (e.g. video-data/.cache/shorts/). Safe to delete.
+content/*
+!content/.gitkeep
+# The folders used before content/: still ignored, for clones that haven't moved their files yet.
+/blog-data/
+/video-data/
+# Render scratch anywhere (e.g. content/.cache/shorts/). Safe to delete.
 **/.cache/
 
 # ── Python ────────────────────────────────────────────────────────────────────

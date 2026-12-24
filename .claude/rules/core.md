@@ -52,7 +52,7 @@ approval.
 - **Git (G26):** agents never commit, push, force-push, touch `main`, or skip hooks (`--no-verify`). Only the
   owner commits.
 - **No hard deletes (G27):** move files to `private/trash/<YYYY-MM-DD>/`; only the owner empties it. Scratch
-  folders (`video-data/.cache/`, the session scratchpad) are the exception.
+  folders (`content/.cache/`, the session scratchpad) are the exception.
 - **Outbound (G28):** send data only to the services the owner approved; never the owner's name, email or
   private files to anything else.
 

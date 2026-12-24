@@ -9,7 +9,7 @@ It costs the owner hours, so it stops more often.
 | 1 | Suggest 3 to 5 ideas and recommend one, with the Shorts that could lead to it. **Stop: topic** | Scout, Lead | Topic, and the days for reading, dry run, recording and publishing |
 | 2 | Deep-dive for a new topic; for one from an article, only what a demo needs | Researcher | `concept-deepdive.md` |
 | 3 | Check the sources, then the deep-dive against them | Script, Reviewer | Record |
-| 4 | **Stop: the owner reads the deep-dive,** answers its recall questions without looking, and gives their angle | **Owner** | `author-angle.md` in the video folder |
+| 4 | **Stop: the owner reads the deep-dive,** answers its recall questions without looking, and gives their angle | **Owner** | `author-angle.md` |
 | 5 | Title, thumbnail text and opening as one promise, then the script; coding prompts only for a live build | Writer | `script.md`, `coding-prompts.md` |
 | 6 | Review loop on the script | Reviewer | Record |
 | 7 | Open markers as one list. **Stop: dry run,** answers from real output, approval of the script: `approve.py ask voice` | Lead, **owner** | Approved script |
@@ -23,6 +23,6 @@ It costs the owner hours, so it stops more often.
 | 15 | Upload; in Studio: pin the comment, end screen, cards | Script or **owner** | Live address |
 | 16 | Sharing posts, then their review | Writer, Reviewer | `sharing-posts.md` |
 | 17 | Two Shorts from it, each through the Short steps. They count towards the week's Shorts | Writer | Scripts |
-| 18 | Move its files to `archive/<date>-<slug>/` in the video folder | Script, else Lead | Archive folder |
+| 18 | Move its folder to `content/published/videos/<date>-<slug>/` | Script, else Lead | Published folder |
 
-A script the owner decides not to record goes to `drafts/<date>-<slug>/` in the video folder, with one line on why.
+A script the owner decides not to record goes to `content/parked/video-<slug>/`, with one line on why in its `brief.md`.

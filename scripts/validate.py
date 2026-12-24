@@ -206,7 +206,7 @@ files = [p for p in public_files()
 texts = {p: (REPO / p).read_text(encoding="utf-8", errors="replace") for p in files}
 check("public file list available", bool(files), "git ls-files returned nothing")
 
-PRIVATE_PREFIXES = ("private/", "blog-data/", "video-data/")
+PRIVATE_PREFIXES = ("private/", "content/", "blog-data/", "video-data/")
 leaked_paths = [p for p in public_files()
                 if (p.startswith(PRIVATE_PREFIXES) and not p.endswith(".gitkeep"))
                 or p in ("config.json", "CLAUDE.local.md")]

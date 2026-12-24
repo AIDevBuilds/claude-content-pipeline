@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `scripts/content_index.py`: writes `content/index.md`, one list of every piece, from the `record.json` in each folder, and names folders without one.
 - `.claude/playbooks/`: the steps for each kind of piece, one file each, with `common.md` for what they share and `hand-over.md` for the message to the owner.
 - `.claude/rules/`: `core.md` (before: `.claude/team-rules.md`) loads in every session; `content/` (voice, openings, images) and `engineering/` load when a matching file is opened. `CLAUDE.md` is shorter and points to them.
 - `scripts/approve.py` and `.claude/hooks/approval_gate.py` (G11): spending voice credits, an upload and a month plan need the owner's yes, read from what the owner typed after the question. A changed file needs a new yes. The hook refuses voice generation without it.
@@ -38,6 +39,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `.claude/hooks/guard_plugin_cache.py` (PreToolUse): refuses edits to installed plugin copies under `~/.claude/plugins/`, which are lost on the next update, and points to the source repo. Tests in `test_guard_plugin_cache.py`, run by CI and `setup-github.sh`.
 
 ### Changed
+- **One `content/` folder replaces `blog-data/` and `video-data/`.** Each piece has one folder: `content/active/<type>-<slug>/` while in work, `content/published/<type>/<date>-<slug>/` once it is out, `content/parked/` if it isn't used. Logs are in `content/tracking/`, research and templates in `content/library/`. **If you use this repo:** move your own files (`blog-data/draft.md`, `outline.md` and `images/` into one `content/active/article-<slug>/`, `archive/` into `content/published/articles/`, `lessons.md`, `targets.md` and the logs into `content/tracking/`) and replace `output.blogDir` and `output.videoDir` in `config.json` with `"contentDir": "content"`. The old folders stay ignored by git.
+- A Short's number is in its `record.json`, no longer in the folder name. `video-thumbnail` writes the image next to its `--spec` file, or to `--output`.
 - `blog-images`, `video-shorts` and `video-thumbnail`: rewritten to be shorter, with a "Done when" for each step, and pinned to `claude-sonnet-5-6`. `topic-scout` and `video-scout` use the same pin.
 - The disclaimer goes on articles and newsletter issues only, not on X posts, LinkedIn posts or video descriptions.
 - Hooks also recognise an agent that was started by itself (`claude -p --agent`), so the stop switch and the file owners apply to it. Helpers of Claude Code itself are no longer logged as agent runs.

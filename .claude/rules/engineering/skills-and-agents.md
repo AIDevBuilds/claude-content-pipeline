@@ -13,7 +13,7 @@ be copied into `~/.claude/skills/` and still work. Inside a skill: `SKILL.md`,
 `scripts/` (code that runs), `references/` (docs loaded on demand), `assets/` (fonts,
 icons, templates used in output), `examples/` (generic samples). Nothing is written
 into a skill folder at runtime: generated output and render scratch go under
-`blog-data/` or `video-data/` (scratch in `video-data/.cache/`, safe to delete), and
+`content/` (scratch in `content/.cache/`, safe to delete), and
 personal files go in `private/`. Scripts prefer the repo's `.venv` and fall back to
 system `python3`.
 

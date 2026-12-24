@@ -10,7 +10,7 @@ Images from an AI model drift: another palette, other line work, another feel ea
 fixed palette and fixed layout rules, so every image looks like part of one set. Keep it that way, even when an image model
 is available.
 
-Paths below use `blog-data/`. If `output.blogDir` in config names another folder, use that.
+`<piece>` below is the folder of the article or post, `content/active/<type>-<slug>/`. If `output.contentDir` in config names another folder than `content/`, use that.
 
 **Setup, once per machine:** `./setup.sh` from the repo root. It creates `.venv` and checks the cairo library
 (`brew install cairo`, or `apt-get install libcairo2`).
@@ -48,12 +48,12 @@ Done when: one kind is chosen and only its guide is open.
   no icon fonts.
 - Too much text for the template: cut an item or split the image, and say so. Never shrink the type to make it fit.
 
-Done when: the file is in `blog-data/images/` (JSON specs in `specs/`) and every number in it is in the approved text.
+Done when: the file is in `<piece>/images/` (JSON specs in `specs/`) and every number in it is in the approved text.
 
 ### 4. Render it
 For SVG by hand (the guides hold the commands for cards and flows):
 ```bash
-.claude/skills/blog-images/scripts/render_svg.sh blog-data/images/<slug>.svg blog-data/images/<slug>.png 1600
+.claude/skills/blog-images/scripts/render_svg.sh <piece>/images/<slug>.svg <piece>/images/<slug>.png 1600
 ```
 An error about text that doesn't fit is about the text: shorten it and render again. Keep the source file next to the PNG, so
 the image can be changed later.
@@ -64,7 +64,7 @@ Read the PNG and judge it at about 700 pixels wide, as it appears in an article 
 Done when: every label reads at that size, nothing is cut or overlaps, and each arrow points the way the text says.
 
 ### 6. Place it
-Add `![alt text](images/<slug>.png)` at its spot in `blog-data/draft.md`, relative to the draft's own folder. The alt text says
+Add `![alt text](images/<slug>.png)` at its spot in `<piece>/draft.md`, relative to the draft's own folder. The alt text says
 what the image shows, in 8 words or more, for someone who can't see it.
 Done when: the link opens from the draft's folder.
 
@@ -73,7 +73,7 @@ List each image: file, place, alt text, and any wording the author hasn't seen y
 Done when: the author can approve or refuse each image from the list alone.
 
 ## Where images live
-- `blog-data/images/` holds the article in progress. Once published, they move to `blog-data/archive/<date>-<slug>/images/`:
+- The images stay in the folder of their piece, also when it moves to `content/published/`. An article sorts them:
   article diagrams at the top, then `x/`, `linkedin/`, `newsletter/`, `social/` (more than one platform) and `specs/`.
 - An image for a post about an archived article goes straight into that article's platform folder.
 - Banners and avatars go to `<output.brandDir>/<platform>/`, when it is set.

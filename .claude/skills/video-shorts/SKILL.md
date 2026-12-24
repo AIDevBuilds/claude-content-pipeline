@@ -10,20 +10,20 @@ A channel's Shorts have to look like one set, and still each be its own video: Y
 look interchangeable. So the template is fixed (`src/Short.tsx`), and what goes into it changes every time. Colours, brand name and
 address come from `config.json`; never edit the template to change a brand.
 
-Paths below use `video-data/`, the default. If `output.videoDir` in config names another folder, use that.
+Paths below use `content/`, the default. If `output.contentDir` in config names another folder, use that.
 
 ## Read first
 
 1. [core.md](../../rules/core.md): limits, honest claims, the owner's approvals.
 2. `config.json`: `identity`, `brand`, `video`, `positioning`, `output`. Then every file in `contentLimits.files`.
-3. The approved script, and the specs and thumbnails of the last three Shorts in `video-data/shorts/*/`.
+3. The approved script, and the specs and thumbnails of the last three Shorts in `content/published/shorts/`.
 
 **Once per machine:** `cd .claude/skills/video-shorts && npm install` (never `npm -g`), Chromium from `./setup.sh`, and `ffprobe`.
 
 ## Steps
 
 ### 1. Check what you have
-Each Short has a folder in publishing order, `video-data/shorts/<NN>-<slug>/`, and its files start with `<slug>`. The words come from
+Each Short in work has a folder, `content/active/short-<slug>/`, with its number in `record.json`, and its files start with `<slug>`. The words come from
 the approved script or from a published post, word for word. Never write a claim here.
 ```bash
 C=.claude/skills/video-shorts/scripts/check_short.py
@@ -31,7 +31,7 @@ C=.claude/skills/video-shorts/scripts/check_short.py
 ```
 ```bash
 python3 scripts/approve.py ask voice <slug>.script.md    # then ask the owner in the chat and end the turn
-python3 scripts/approve.py grant <NN>-<slug>-voice       # after the answer; it finds the yes itself
+python3 scripts/approve.py grant short-<slug>-voice       # after the answer; it finds the yes itself
 ```
 Done when: both pass. The next step costs credits, and a hook refuses it without this approval.
 
@@ -68,8 +68,8 @@ Done when: each spoken sentence has its change on screen, and nothing waits long
 R=.claude/skills/video-shorts/scripts
 .venv/bin/python $R/check_short.py same <slug>.json      # now also the picture, the look, the thumbnail
 .venv/bin/python $R/check_short.py frames <slug>.json    # text outside its card or the safe area; after the render also still stretches
-.venv/bin/python $R/render_short.py video-data/shorts/<NN>-<slug>/<slug>.json --still 0,3.5,12   # test frames, seconds
-.venv/bin/python $R/render_short.py video-data/shorts/<NN>-<slug>/<slug>.json                    # the video
+.venv/bin/python $R/render_short.py content/active/short-<slug>/<slug>.json --still 0,3.5,12   # test frames, seconds
+.venv/bin/python $R/render_short.py content/active/short-<slug>/<slug>.json                    # the video
 ```
 `render_short.py` checks the layout first and refuses a spec that breaks it: cards outside the safe area or on top of each other, slanted
 or short arrows, text under 28 px, long headers and captions. Fix the spec; `--no-lint` is only for Shorts older than the check. A
@@ -81,7 +81,7 @@ Done when: both checks pass, also after the render, the frames are clean, and `<
 ### 6. Thumbnail
 Add a `thumbnail` block to the spec, with the fields at the top of `render_thumbnail.py`:
 ```bash
-.venv/bin/python $R/render_thumbnail.py video-data/shorts/<NN>-<slug>/<slug>.json
+.venv/bin/python $R/render_thumbnail.py content/active/short-<slug>/<slug>.json
 ```
 - `hero` is the one word or number that carries the tension, exactly as the video has it. `lines` lead up to it in 2 to 5 words.
 - It makes the promise of the first spoken line. It doesn't repeat the title: the title holds the search words.
@@ -121,7 +121,8 @@ Category · Comments and ratings · Like count · After publishing (comment to p
 
 The owner uploads, or a script does after `approve.py ask upload <folder>` and the owner's yes, on the planned day. A changed file, time
 or privacy needs a new yes. Never several at once, and never delete a weak Short
-to upload it again. Then it gets its row in `video-data/shorts-log.md`.
+to upload it again. Then it gets its row in `content/tracking/shorts-log.md`,
+and its folder moves to `content/published/shorts/<date>-<slug>/`.
 
 ## Not in this skill
 

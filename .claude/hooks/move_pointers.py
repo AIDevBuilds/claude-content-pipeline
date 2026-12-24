@@ -2,8 +2,8 @@
 """
 PostToolUse note: after a file moves, name the untracked files that still use its old path.
 
-Searches that respect .gitignore (`git grep`, the Grep tool) never see private/, blog-data/,
-video-data/ or the memory notes, so a rename there leaves old paths behind without anyone
+Searches that respect .gitignore (`git grep`, the Grep tool) never see private/, content/
+or the memory notes, so a rename there leaves old paths behind without anyone
 noticing. After a Bash `mv`, `git mv` or `scripts/trash.py`, this hook looks for the old path
 in files git does not track and in this project's memory folder, and tells Claude which lines
 to look at. Tracked files are left out: a normal search already finds those.

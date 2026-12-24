@@ -29,6 +29,8 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True      # nothing is written into the skill folder
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from shorts import earlier, number, slug  # noqa: E402
 MAX_WORDS, LENGTH = 110, (30, 45)
 PAUSE_IN, PAUSE_STOP = 0.8, 1.3                 # seconds of silence inside a sentence, and after its end
 LUFS, LUFS_TOL, PEAK = -15, 1.5, -1.0
@@ -122,21 +124,6 @@ def pace(words: list[dict]) -> float:
 
 
 # ── the other Shorts ──────────────────────────────────────────────────────────
-def number(folder: Path) -> int | None:
-    m = re.match(r"(\d+)-", folder.name)
-    return int(m[1]) if m else None
-
-
-def earlier(folder: Path, last: int) -> list[Path]:
-    """The folders of the Shorts before this one, the newest first."""
-    me = number(folder)
-    every = sorted((d for d in folder.parent.iterdir() if d.is_dir() and number(d) is not None), key=number, reverse=True)
-    return [d for d in every if d != folder and (me is None or number(d) < me)][:last]
-
-
-def slug(folder: Path) -> str: return re.sub(r"^\d+-", "", folder.name)
-
-
 def spec_of(folder: Path) -> dict | None:
     f = folder / f"{slug(folder)}.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
@@ -182,8 +169,8 @@ def cmd_voice(a, r: Report) -> None:
         mine, others = pace(timed), []
         for d in earlier(a.script.resolve().parent, 5):
             f = d / f"{slug(d)}.words.json"
-            if f.exists(): others.append((pace(heard_words(f)), d.name[:2]))
-        said = f"pace {mine:.2f} words a second" + (", the last ones " + ", ".join(f"#{n} {p:.2f}" for p, n in others) if others else "")
+            if f.exists(): others.append((pace(heard_words(f)), f"#{number(d)}" if number(d) else slug(d)))
+        said = f"pace {mine:.2f} words a second" + (", the last ones " + ", ".join(f"{n} {p:.2f}" for p, n in others) if others else "")
         usual = sorted(p for p, _ in others)[len(others) // 2] if others else mine
         (r.note if abs(mine / usual - 1) > 0.15 else r.ok)(said)
 
