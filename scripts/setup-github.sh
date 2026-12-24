@@ -23,7 +23,7 @@ OWNER="$(gh api user --jq .login)"
 ok "authenticated as $OWNER"
 
 python3 scripts/validate.py >/dev/null || { echo "validate.py failed, fix before publishing"; exit 1; }
-for t in .claude/hooks/test_*.py; do python3 "$t" >/dev/null || { echo "$t failed"; exit 1; }; done
+for t in tests/*/test_*.py; do python3 "$t" >/dev/null || { echo "$t failed"; exit 1; }; done
 for t in .claude/skills/*/scripts/test_*.py; do python3 "$t" >/dev/null 2>&1 || { echo "$t failed"; exit 1; }; done
 ok "local checks pass"
 

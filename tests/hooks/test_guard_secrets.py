@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tests for guard_secrets.py. Run with:  python3 .claude/hooks/test_guard_secrets.py
+Tests for guard_secrets.py. Run with:  python3 tests/hooks/test_guard_secrets.py
 
 These live in a file rather than an inline shell command on purpose: the guard
 refuses any *command* mentioning a credential path, which would block a test
@@ -11,7 +11,7 @@ by the interpreter, never by a shell.
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".claude" / "hooks"))
 from guard_secrets import decide  # noqa: E402
 
 

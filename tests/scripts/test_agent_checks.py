@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/agent_checks.py (G13, G14). Run with:  python3 .claude/hooks/test_agent_checks.py
+"""Tests for scripts/agent_checks.py (G13, G14). Run with:  python3 tests/scripts/test_agent_checks.py
 
 Lives with the hook tests so CI and setup-github.sh run it in the same loop."""
 

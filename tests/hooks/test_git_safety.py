@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tests for git_safety.py. Run with:  python3 .claude/hooks/test_git_safety.py"""
+"""Tests for git_safety.py. Run with:  python3 tests/hooks/test_git_safety.py"""
 
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".claude" / "hooks"))
 from git_safety import decide  # noqa: E402
 
 

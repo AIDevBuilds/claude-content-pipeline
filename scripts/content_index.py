@@ -2,9 +2,9 @@
 """Writes <contentDir>/index.md: one list of every piece, made from the record.json in each folder. Never edit the list by hand.
 
     python3 scripts/content_index.py           write the list
-    python3 scripts/content_index.py --check   exit 1 if a folder has no readable record, or the list is out of date
+    python3 scripts/content_index.py --check   exit 1 if a folder has no correct record, or the list is out of date
 
-record.json: type, number (Shorts and newsletter issues), title, status (active, parked, published), date, link, target, related.
+The fields of record.json and what they may hold: schemas/record.schema.json.
 What nobody knows is null, and the list shows it as "missing", never as a guess. Standard library only.
 """
 from __future__ import annotations
@@ -14,7 +14,11 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from schema_check import problems  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
+SCHEMA = json.loads((REPO / "schemas" / "record.schema.json").read_text(encoding="utf-8"))
 KINDS = ("article", "newsletter", "short", "video", "x", "linkedin")
 PLACES = {"articles": "article", "newsletters": "newsletter", "shorts": "short", "videos": "video", "x": "x", "linkedin": "linkedin"}
 
@@ -31,6 +35,7 @@ def pieces(content: Path) -> tuple[list[dict], list[str]]:
             if not isinstance(r, dict): raise ValueError("not a record")
         except (OSError, ValueError):
             wrong.append(f"{where}: no readable record.json"); r = {}
+        if r: wrong += [f"{where}/record.json: {p}" for p in problems(r, SCHEMA)]
         kind = kind or (d.name.split("-")[0] if d.name.split("-")[0] in KINDS else None)
         if r and r.get("type") != kind: wrong.append(f"{where}: record.json says type {r.get('type')}, the folder says {kind}")
         if r and r.get("status") != status: wrong.append(f"{where}: record.json says {r.get('status')}, the folder says {status}")

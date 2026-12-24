@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for no_delete.py and scripts/trash.py. Run with:  python3 .claude/hooks/test_no_delete.py"""
+"""Tests for no_delete.py and scripts/trash.py. Run with:  python3 tests/hooks/test_no_delete.py"""
 
 import os
 import subprocess
@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2] / ".claude" / "hooks"
 sys.path.insert(0, str(HERE))
 from no_delete import decide  # noqa: E402
 

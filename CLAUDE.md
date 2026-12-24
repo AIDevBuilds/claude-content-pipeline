@@ -60,11 +60,13 @@ writing it well at the wrong level.
 | The steps for a post, article, newsletter, Short or long video | `.claude/playbooks/`: `common.md`, then the one for the piece |
 | Showing a finished piece to the owner | `.claude/playbooks/hand-over.md` |
 | Who does a job; how a job is done | `.claude/agents/`; `.claude/skills/<skill>/SKILL.md` |
+| Every folder; what one piece contains | `docs/STRUCTURE.md` |
 | Every guard, and what enforces it | `docs/TEAM_GUARDS.md` (hooks in `.claude/hooks/`, wired in `.claude/settings.json`) |
 | Which model each skill and agent uses | `docs/MODELS.md` |
 | Making a Short from a link, text or a screenshot | `docs/HOW_TO_MAKE_A_SHORT.md` |
 | Checks, approvals, lessons, logs, trash | `scripts/`, each with `--help` or a header that explains it |
-| Tests of the reviewer and of skills | `evals/` |
+| Tests of hooks and scripts; tests of the reviewer and of skills | `tests/`; `evals/` |
+| The allowed fields of a data file | `schemas/` |
 | A piece in work, parked or published | `content/active/`, `content/parked/`, `content/published/<type>/`; the list of all: `content/index.md`. Gitignored |
 | Lessons, targets, logs; research and templates | `content/tracking/`; `content/library/`. Gitignored |
 | The owner's rule files, numbers and notes | `private/` (gitignored) |

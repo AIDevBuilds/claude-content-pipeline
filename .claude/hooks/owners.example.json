@@ -10,6 +10,8 @@
     ".claude/*": "owner-only",
     "CLAUDE.md": "owner-only",
     "scripts/*": "owner-only",
+    "tests/*": "owner-only",
+    "schemas/*": "owner-only",
     "evals/*": "owner-only"
   }
 }

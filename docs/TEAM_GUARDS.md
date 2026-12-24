@@ -46,7 +46,7 @@ Status on 23 Dec 2026: 16 of 30 built. Prompt-only today: 2, 6, 19, 21.
 **Agents** (id, call sign): chief-of-staff (Atlas, the main session), scout (Hermes), researcher (Athena), writer (Calliope), designer (Daedalus), editor (Hephaestus), seo (Iris), reviewer (Minos), voice-reviewer (Echo), visual-reviewer (Argus), operator (Chronos), memory-manager (Mnemosyne), analyst (Pythagoras), learn-improve (Prometheus), strategist (Metis). "All" means every agent, including the main session where the guard
 applies to it.
 
-Hooks live in `.claude/hooks/` and are wired in `.claude/settings.json`; every `test_*.py` there runs in CI
+Hooks live in `.claude/hooks/` and are wired in `.claude/settings.json`; their tests in `tests/hooks/`, and those of the scripts in `tests/scripts/`, run in CI
 and in `scripts/setup-github.sh`. Runtime files (`STOP`, the owner map, the run log) live in `private/team/`,
 which is never committed.
 

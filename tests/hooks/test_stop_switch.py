@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Tests for stop_switch.py. Run with:  python3 .claude/hooks/test_stop_switch.py"""
+"""Tests for stop_switch.py. Run with:  python3 tests/hooks/test_stop_switch.py"""
 
 import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".claude" / "hooks"))
 from stop_switch import decide  # noqa: E402
 
 

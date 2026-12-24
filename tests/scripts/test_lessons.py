@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/lessons.py: from a proposal to a changed rule, on made-up files. Run with:  python3 .claude/hooks/test_lessons.py"""
+"""Tests for scripts/lessons.py: from a proposal to a changed rule, on made-up files. Run with:  python3 tests/scripts/test_lessons.py"""
 import datetime as dt
 import json
 import sys
@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2] / ".claude" / "hooks"
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts")]
 import approve as A  # noqa: E402
 import lessons as L  # noqa: E402

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for log_run.py and scripts/team_log.py. Run with:  python3 .claude/hooks/test_log_run.py"""
+"""Tests for log_run.py and scripts/team_log.py. Run with:  python3 tests/hooks/test_log_run.py"""
 
 import argparse
 import datetime as dt
@@ -11,7 +11,7 @@ import tempfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2] / ".claude" / "hooks"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent.parent / "scripts"))
 import log_run  # noqa: E402

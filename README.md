@@ -136,19 +136,18 @@ Step-by-step guides: [blog](docs/WORKFLOW.md), [video](docs/VIDEO_WORKFLOW.md),
 
 ```
 .claude/
-  agents/            research and review agents
-  skills/<skill>/    SKILL.md, scripts/, references/, assets/, examples/
-  hooks/             guard_secrets.py (see Security)
-  settings.json      permission rules and the hook
-docs/                workflow guides
-evals/               eval cases for the copy-reviewer judge
-scripts/             validate.py (CI checks), pre-commit, setup-github.sh
-config.example.json  template for your config.json
-CHANGELOG.md         what changed in each release
-content/             your posts, scripts, images and videos: active/, parked/, published/,
-                     library/, tracking/; .cache/ is render scratch (gitignored)
-private/             your own rule files and notes (gitignored)
+  rules/  playbooks/    what must hold; the steps for each kind of piece
+  agents/  skills/      who does a job; how it is done
+  hooks/  commands/     what enforces the rules; /stop and /go
+schemas/  scripts/      allowed fields of data files; checks, approvals, lists
+tests/  evals/          tests of hooks and scripts; tests of the reviewer and skills
+docs/                   guides
+config.example.json     template for your config.json
+content/                your posts, scripts, images and videos (gitignored)
+private/                your own rule files and notes (gitignored)
 ```
+
+Every folder, and what one piece contains: [docs/STRUCTURE.md](docs/STRUCTURE.md).
 
 Skill folders hold code and fixed assets only; nothing is written into them while
 running. Your content stays in the gitignored data folders: this is a tooling repo.
